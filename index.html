@@ -3,9 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-<title>ბაზების დუელი</title>
-<link rel="icon" href="data:,">
-<meta name="claude:search" content="ბაზების დუელი არის 3D არენის ბარათების თამაში ქართული მითოლოგიის, ზღაპრების და ისტორიის გმირებით: 28 ბარათი სამი იშვიათობით, რვაბარათიანი დასტა, სამი კოშკი თითო მხარეს, მდინარე ორი ხიდით. მოთამაშე ბოტს ებრძვის, იღებს გამოცდილებას და ქეისებს, ხსნის გმირებს ლეველებით და აძლიერებს მათ. Real-time card arena battler with levels, chests with drop odds and card upgrades, on a green field.">
+<title>DidGori: Legends of Georgia</title>
+<!--BRAND-->
+<meta name="description" content="DidGori: Legends of Georgia. ქართული ლეგენდების გმირებით ბარათების ბრძოლა: ბოტთან ან მეგობართან, პირდაპირ ბრაუზერში.">
+<meta name="author" content="Koshki Games">
+<meta property="og:title" content="DidGori: Legends of Georgia">
+<meta property="og:description" content="საქართველოს ლეგენდები ერთ არენაზე: შეკრიბე გმირები, ააწყვე დასტა და გამოიწვიე მეგობარი დუელში.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#1d1a6b">
+<meta name="apple-mobile-web-app-title" content="DidGori">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='a' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%234a6cff'/%3E%3Cstop offset='1' stop-color='%23241f8a'/%3E%3C/linearGradient%3E%3ClinearGradient id='b' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23fff08a'/%3E%3Cstop offset='1' stop-color='%23ff9a1f'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' fill='url(%23a)'/%3E%3Ccircle cx='41' cy='23' r='15' fill='url(%23b)'/%3E%3Cpath d='M-2 50L13 27l8 10 6-7 13 20z' fill='%238fa4ff'/%3E%3Cpath d='M13 27l-5 7.500 4.500-1.500 2.500 3 2-3 3 1z' fill='%23fff'/%3E%3Cpath d='M34 52l12-17 20 17z' fill='%236f86f5'/%3E%3Cpath d='M0 50q32-9 64 0v14H0z' fill='%2317175c'/%3E%3Cpath d='M23 56l1.500-35h15L41 56z' fill='%23fff6dc' stroke='%231c1a7a' stroke-width='2.600' stroke-linejoin='round'/%3E%3Cpath d='M21 22h22v-8H21z' fill='%23ffd53f' stroke='%231c1a7a' stroke-width='2.600' stroke-linejoin='round'/%3E%3Cpath d='M19.500 14.500L32 8.500l12.500 6z' fill='%238d93a8' stroke='%231c1a7a' stroke-width='2.600' stroke-linejoin='round'/%3E%3Cpath d='M26 17.500v2.500M30 17.500v2.500M34 17.500v2.500M38 17.500v2.500' stroke='%231c1a7a' stroke-width='2.200' stroke-linecap='round'/%3E%3Cpath d='M32 28v5M28.500 40v4M35.500 40v4' stroke='%231c1a7a' stroke-width='2.600' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<!--END-BRAND-->
+<meta name="claude:search" content="DidGori: Legends of Georgia არის 3D არენის ბარათების თამაში ქართული მითოლოგიის, ზღაპრების და ისტორიის გმირებით: 28 ბარათი სამი იშვიათობით, რვაბარათიანი დასტა, სამი კოშკი თითო მხარეს, მდინარე ორი ხიდით. მოთამაშე ბოტს ებრძვის, იღებს გამოცდილებას და ქეისებს, ხსნის გმირებს ლეველებით და აძლიერებს მათ. Real-time card arena battler with levels, chests with drop odds and card upgrades, on a green field.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;600;700;800;900&family=Noto+Serif+Georgian:wght@700;900&display=swap" rel="stylesheet">
 <style>
@@ -213,7 +223,7 @@ table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums} th,
 
   <div class="tab" id="tab-battle">
     <div class="wrap">
-      <div class="arena"><h1>ბაზების <span><i class="lt" style="--i:0">დ</i><i class="lt" style="--i:1">უ</i><i class="lt" style="--i:2">ე</i><i class="lt" style="--i:3">ლ</i><i class="lt" style="--i:4">ი</i></span></h1><p id="arenaNote"></p><button type="button" id="lgStrip" data-tab="road" aria-label="ლიგა"></button></div>
+      <div class="arena"><h1 class="dg" aria-label="DidGori: Legends of Georgia"><svg class="dgw" viewBox="0 0 264 70" aria-hidden="true"><defs><linearGradient id="dgG" gradientUnits="userSpaceOnUse" x1="0" y1="8" x2="0" y2="60"><stop offset="0" stop-color="#fff08a"/><stop offset=".5" stop-color="#ffd53f"/><stop offset="1" stop-color="#ff9a1f"/></linearGradient><linearGradient id="dgW" gradientUnits="userSpaceOnUse" x1="0" y1="8" x2="0" y2="60"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#dfe6ff"/></linearGradient></defs><g class="lt" style="--i:0" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M8 10V58M8 10h9a24 24 0 0 1 0 48H8" stroke="#0f0d4a" stroke-width="15" transform="translate(0 4.500)"/><path d="M8 10V58M8 10h9a24 24 0 0 1 0 48H8" stroke="#1c1a7a" stroke-width="15"/><path d="M8 10V58M8 10h9a24 24 0 0 1 0 48H8" stroke="url(#dgW)" stroke-width="9"/></g><g class="lt" style="--i:1" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M59 29V58" stroke="#0f0d4a" stroke-width="15" transform="translate(0 4.500)"/><path d="M59 29V58" stroke="#1c1a7a" stroke-width="15"/><path d="M59 29V58" stroke="url(#dgW)" stroke-width="9"/><path class="dgd" d="M59 6l2.600 5.400 5.400 2.600-5.400 2.600-2.600 5.400-2.600-5.400-5.400-2.600 5.400-2.600z" fill="#ffd53f" stroke="#1c1a7a" stroke-width="2.600" stroke-linejoin="round"/></g><g class="lt" style="--i:2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M72 45a13 13 0 1 0 26 0a13 13 0 1 0-26 0M98 10V58" stroke="#0f0d4a" stroke-width="15" transform="translate(0 4.500)"/><path d="M72 45a13 13 0 1 0 26 0a13 13 0 1 0-26 0M98 10V58" stroke="#1c1a7a" stroke-width="15"/><path d="M72 45a13 13 0 1 0 26 0a13 13 0 1 0-26 0M98 10V58" stroke="url(#dgW)" stroke-width="9"/></g><g class="lt" style="--i:3" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M157 17A24 24 0 1 0 164 34H149" stroke="#0f0d4a" stroke-width="15" transform="translate(0 4.500)"/><path d="M157 17A24 24 0 1 0 164 34H149" stroke="#1c1a7a" stroke-width="15"/><path d="M157 17A24 24 0 1 0 164 34H149" stroke="url(#dgG)" stroke-width="9"/></g><g class="lt" style="--i:4" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M181 45a13 13 0 1 0 26 0a13 13 0 1 0-26 0" stroke="#0f0d4a" stroke-width="15" transform="translate(0 4.500)"/><path d="M181 45a13 13 0 1 0 26 0a13 13 0 1 0-26 0" stroke="#1c1a7a" stroke-width="15"/><path d="M181 45a13 13 0 1 0 26 0a13 13 0 1 0-26 0" stroke="url(#dgG)" stroke-width="9"/></g><g class="lt" style="--i:5" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M225 33V58M225 45a13 13 0 0 1 13-13" stroke="#0f0d4a" stroke-width="15" transform="translate(0 4.500)"/><path d="M225 33V58M225 45a13 13 0 0 1 13-13" stroke="#1c1a7a" stroke-width="15"/><path d="M225 33V58M225 45a13 13 0 0 1 13-13" stroke="url(#dgG)" stroke-width="9"/></g><g class="lt" style="--i:6" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M256 29V58" stroke="#0f0d4a" stroke-width="15" transform="translate(0 4.500)"/><path d="M256 29V58" stroke="#1c1a7a" stroke-width="15"/><path d="M256 29V58" stroke="url(#dgG)" stroke-width="9"/><path class="dgd" d="M256 6l2.600 5.400 5.400 2.600-5.400 2.600-2.600 5.400-2.600-5.400-5.400-2.600 5.400-2.600z" fill="#fff6dc" stroke="#1c1a7a" stroke-width="2.600" stroke-linejoin="round"/></g></svg><span class="dgs">Legends of Georgia</span><span class="dgk">საქართველოს ლეგენდები</span></h1><p id="arenaNote"></p><button type="button" id="lgStrip" data-tab="road" aria-label="ლიგა"></button></div>
       <div id="daily"></div>
       <div><button type="button" class="big" id="fight">ბრძოლა</button><p class="note" id="fightNote" style="text-align:center"></p>
         <details class="rules" id="rules"><summary>წესები მოკლედ</summary><ul>
@@ -1153,9 +1163,178 @@ body.rm #vsx.go .vsc,body.rm #vsx.go>i{animation:none}
 @media (max-width:374px){.frow .pill.x{display:none}.tile .rl svg{display:none}.tile .rl{padding:2px 5px;font-size:8.5px}}
 @media (max-width:339px){#pfNick{display:none}.topbar .xp .num{display:block}.topbar .xp .num span{font-size:9.5px}.coin{padding:6px 7px;gap:4px;font-size:12px}.trc{font-size:12px;padding:4px 6px 4px 4px}.pfh{gap:10px}.pfv th{font-size:9.5px}#vsx .vsc{width:104px}}
 .ghost.sm{font-size:12.5px;min-height:44px;border-color:transparent;background:none}
+
+/* build 7, brand: the DidGori wordmark (home and loading screen), subtitle and Georgian tagline */
+.arena h1.dg,.bootbox h1.dg{display:flex;flex-direction:column;align-items:center;margin:0;font-size:16px;line-height:1.1;letter-spacing:0;text-shadow:none}
+.dgw{display:block;width:min(78vw,300px);height:auto;overflow:visible;filter:drop-shadow(0 10px 14px rgba(10,8,60,.45))}
+.dgw .lt{transform-box:fill-box;transform-origin:50% 100%;animation:alwave 5.2s ease-in-out infinite;animation-delay:calc(var(--i)*70ms)}
+.dgw .dgd{transform-box:fill-box;transform-origin:50% 50%;animation:dgtw 2.6s ease-in-out infinite}
+@keyframes dgtw{0%,100%{transform:scale(.8) rotate(0deg)}50%{transform:scale(1.15) rotate(45deg)}}
+.arena h1.dg span,.bootbox h1.dg span{display:block;color:#fff}
+.arena h1.dg .dgs,.bootbox h1.dg .dgs{margin-top:2px;font:800 clamp(15px,4.6vw,19px)/1.1 var(--body);letter-spacing:.04em;color:#fff;text-shadow:0 2px 0 #1c1a7a,0 5px 12px rgba(10,8,60,.5)}
+.arena h1.dg .dgk,.bootbox h1.dg .dgk{margin-top:3px;font:700 12.5px/1.2 var(--body);color:var(--sun);text-shadow:0 2px 0 rgba(10,8,60,.6)}
+.bootbox h1.dg{margin-bottom:6px}
+.bootbox .dgc{margin:0 0 20px;text-align:center;font-size:11.5px;font-weight:600;color:rgba(255,255,255,.62)}
+@media (max-height:600px){.arena h1.dg .dgw{width:min(62vw,230px)}.arena h1.dg .dgk{display:none}}
+body.rm .dgw .lt,body.rm .dgw .dgd,body.lo .dgw .dgd{animation:none}
+.abt .dgw{width:min(64vw,230px);margin-bottom:4px}
+.abt .abs{font-size:15px;font-weight:800;color:#fff;letter-spacing:.03em}
+.abt .abk{font-size:12px;font-weight:700;color:var(--sun)}
+.abt .abv{margin-top:6px;font-size:12px;font-weight:700;color:rgba(255,255,255,.8)}
+.abc{margin:0;text-align:center;font-size:12px;color:rgba(255,255,255,.7)}
+.crn{margin:0;font-size:13px;line-height:1.4;color:rgba(255,255,255,.85)}
+
+/* build 7, emotes: the button beside the hint, the tray above it, the two bubbles by the king towers, the picker, the result row.
+   Bubbles animate transform / opacity only. body.rm: plain fade, the faces hold still. body.lo: the faces hold still. body.emoff: nothing is shown. */
+#hudBottom #hint{padding-right:58px}
+body.emoff #hudBottom #hint{padding-right:0}
+#emBtn{pointer-events:auto;position:absolute;right:max(14px,env(safe-area-inset-right));top:16px;width:48px;height:48px;padding:0;border:1px solid rgba(255,255,255,.26);border-radius:16px;
+  background:linear-gradient(180deg,rgba(74,88,220,.96),rgba(34,30,128,.96));box-shadow:0 4px 0 rgba(10,8,60,.55),inset 0 1px 0 rgba(255,255,255,.35);display:grid;place-items:center;-webkit-tap-highlight-color:transparent;transition:transform .1s}
+#emBtn svg{width:34px;height:34px;display:block}
+#emBtn:active{transform:translateY(2px) scale(.95)}
+#emBtn[aria-expanded="true"]{background:linear-gradient(180deg,#fff08a,var(--sun) 45%,var(--amber));box-shadow:0 4px 0 #c06a00,inset 0 2px 0 rgba(255,255,255,.8)}
+body.emoff #emBtn,body.emoff #emTray{display:none}
+#emTray{pointer-events:auto;position:absolute;right:max(10px,env(safe-area-inset-right));bottom:calc(100% - 8px);z-index:6;width:258px;max-width:calc(100vw - 20px);padding:10px 10px 6px;border-radius:20px;
+  background:linear-gradient(180deg,#3a50ad,#1d2a6e);box-shadow:0 10px 26px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.25);transform-origin:100% 100%;animation:emtin .16s ease-out}
+#emTray[hidden]{display:none}
+@keyframes emtin{0%{opacity:0;transform:scale(.86)}100%{opacity:1;transform:none}}
+@keyframes emtno{0%,100%{transform:none}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+#emTray.cool{animation:emtno .22s linear}
+#emTray.cool .emg{opacity:.5}
+.emg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.emt{position:relative;min-width:0;height:54px;padding:0;border:1px solid rgba(255,255,255,.2);border-radius:14px;background:linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,.06));box-shadow:0 3px 0 rgba(10,8,60,.45);
+  display:grid;place-items:center;color:#fff;font:inherit;-webkit-tap-highlight-color:transparent;transition:transform .1s}
+.emt:active{transform:translateY(2px) scale(.94)}
+.emt .emo{width:44px;height:44px;display:block;pointer-events:none}
+.emo{overflow:visible}
+.emtx{display:inline-block;font:900 15px/1.15 var(--body);color:#2a1a5e;white-space:nowrap;padding:5px 10px 6px;border-radius:12px;background:#fff6dc;box-shadow:inset 0 -3px 0 rgba(42,26,94,.14);letter-spacing:-.01em}
+.emtx.ca{background:linear-gradient(180deg,#fff08a,#ffc93f)}.emtx.cp{background:linear-gradient(180deg,#ffc0cb,#ff8098)}.emtx.ct{background:linear-gradient(180deg,#b9fff0,#5fe6cf)}.emtx.cs{background:linear-gradient(180deg,#cfe4ff,#86b6ff)}
+.emt .emtx{font-size:8.2px;letter-spacing:-.03em;padding:4px 3px 5px;border-radius:8px;white-space:normal;text-align:center;line-height:1.1;max-width:calc(100% - 6px);pointer-events:none}
+.emm{display:flex;align-items:center;gap:9px;width:100%;min-height:44px;margin-top:6px;padding:0 2px;border:0;border-top:1px solid rgba(255,255,255,.12);background:none;color:#fff;font:inherit;text-align:left}
+.emm svg{width:19px;height:19px;flex:none;color:#cfe0ff}
+.emm b{flex:1;font-size:13.5px;font-weight:700}
+.emm .sw{width:46px;height:28px}.emm .sw i{width:22px;height:22px}.emm .sw.on i{transform:translateX(18px)}
+#emNote{display:block;font-size:11px;line-height:1.3;color:#ffd9a0;padding:0 2px 4px}
+#emNote:empty{display:none}
+/* ----- bubbles ----- */
+#emLayer{position:fixed;top:0;right:0;bottom:0;left:0;z-index:1;pointer-events:none;overflow:hidden}
+.emb{position:absolute;left:0;top:0;display:flex;flex-direction:column;align-items:center;margin:-41px 0 0 -41px;min-width:82px;padding:6px 6px 7px;border-radius:22px;background:#fff6dc;border:3px solid #2a1a5e;
+  box-shadow:0 5px 0 var(--emc,#ff9a1f),0 10px 18px rgba(10,8,60,.4);will-change:transform,opacity;transform-origin:var(--emo,100% 70%)}
+.emb[hidden]{display:none}
+.emb.me{--emc:#ff9a1f;--emo:100% 60%}.emb.fo{--emc:#ff4d6d;--emo:0% 40%}
+.emb .embi{display:block;line-height:0}
+.emb .emo{width:64px;height:64px;display:block}
+.emb .embc{font:900 11.5px/1 var(--body);color:#2a1a5e;margin-top:3px;white-space:nowrap}
+.emb .embt{position:absolute;width:14px;height:14px;background:#fff6dc;border:3px solid #2a1a5e;border-left:0;border-bottom:0;top:50%;margin-top:-4px}
+.emb.me .embt{right:-9.500px;transform:rotate(45deg)}
+.emb.fo .embt{left:-9.500px;transform:rotate(-135deg)}
+.emb.tx{min-width:0;padding:7px 8px 8px;margin:-24px 0 0 -58px}
+.emb.tx .emtx{font-size:16px;padding:6px 11px 7px}
+@keyframes embin{0%{transform:scale(.2) rotate(-14deg);opacity:0}45%{transform:scale(1.16) rotate(5deg);opacity:1}62%{transform:scale(.95) rotate(-4deg)}80%{transform:scale(1.03) rotate(2deg)}100%{transform:none}}
+.emb.go{animation:embin .5s cubic-bezier(.3,1.3,.5,1) both}
+.emb.out{animation:none;opacity:0;transform:scale(.8) translateY(-8px);transition:opacity .24s ease-in,transform .24s ease-in}
+body.rm .emb.go{animation:embfade .2s linear both}
+body.rm .emb.out{transform:none;transition:opacity .18s linear}
+@keyframes embfade{0%{opacity:0}100%{opacity:1}}
+/* result sheet: a row under the two pictures; each bubble sits under the picture of the one who sent it and stays */
+.emsay{display:flex;justify-content:center;gap:16px;width:100%;margin-top:4px}
+.emsy{width:96px;min-height:70px;display:flex;justify-content:center;align-items:flex-start}
+.emsy.me{margin-right:auto}.emsy.fo{margin-left:auto}
+.emsay{max-width:290px}
+.emb.rs{position:relative;left:auto;top:auto;margin:6px 0 0;min-width:68px;padding:4px 4px 5px;border-radius:18px;--emo:50% 0%}
+.emb.rs .emo{width:54px;height:54px}
+.emb.rs .embt{top:-9.500px;left:50%;right:auto;margin:0 0 0 -7px;transform:rotate(-45deg)}
+.emb.rs.tx{margin:14px 0 0;min-width:0;white-space:nowrap}
+.emb.rs.tx .emtx{font-size:13px;padding:5px 8px 6px}
+.emb.rs.still{animation:none}
+.emres{display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px 10px 10px;border-radius:16px;background:rgba(8,8,60,.36);box-shadow:inset 0 1px 0 rgba(255,255,255,.1)}
+.emres small{font-size:12px;font-weight:700;color:rgba(255,255,255,.8)}
+.emres .emold{font-weight:400;color:#ffd9a0}
+.emres .emg{grid-template-columns:repeat(5,1fr);width:100%;max-width:310px}
+.emres{padding-top:4px}.emres>small:first-child{margin-top:4px}
+.emres:empty{display:none}
+/* ----- picker ----- */
+.empn{margin:0;font-size:13px;line-height:1.4;color:rgba(255,255,255,.82)}
+.emsl{display:grid;grid-template-columns:repeat(8,1fr);gap:5px;padding:8px;border-radius:18px;background:linear-gradient(180deg,#3a50ad,#1d2a6e);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 4px 0 rgba(10,8,60,.4)}
+.emsl .emt{height:44px;border-radius:11px}
+.emsl .emt .emo{width:34px;height:34px}
+.emsl .emt .emtx{font-size:7px;padding:2px 2px 3px;border-radius:6px}
+.emsl .emt.on{background:linear-gradient(180deg,#fff08a,var(--sun) 45%,var(--amber));border-color:#fff6dc;box-shadow:0 3px 0 #c06a00,0 0 0 2px rgba(255,213,63,.5);transform:translateY(-3px)}
+.emgr{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:4px 0 6px}
+.emgr .emt{height:76px;border-radius:16px}
+.emgr .emt .emo{width:60px;height:60px}
+.emgr .emt .emtx{font-size:11px;padding:5px 5px 6px;border-radius:10px}
+.emgr .emt.in{border-color:rgba(255,213,63,.85);background:linear-gradient(180deg,rgba(255,213,63,.28),rgba(255,154,31,.1))}
+.emgr .emt>i{position:absolute;right:-4px;top:-5px;min-width:20px;height:20px;border-radius:10px;background:linear-gradient(180deg,#fff08a,var(--amber));color:#5a2a00;font:900 12px/20px var(--body);font-style:normal;text-align:center;box-shadow:0 2px 0 #c06a00}
+@media (max-width:374px){.emsl{gap:3px;padding:6px}.emsl .emt{height:40px}.emsl .emt .emo{width:29px;height:29px}.emgr{gap:6px}.emgr .emt{height:66px}.emgr .emt .emo{width:52px;height:52px}.emgr .emt .emtx{font-size:9.5px}
+  #emBtn{width:46px;height:46px;right:max(10px,env(safe-area-inset-right))}#hudBottom #hint{padding-right:54px}.emb{min-width:74px;margin:-37px 0 0 -37px}.emb .emo{width:56px;height:56px}.emb.tx .emtx{font-size:14px}.emb.tx{margin-left:-50px}}
+@media (orientation:landscape) and (max-height:520px){#emBtn{top:auto;bottom:calc(100% + 4px);right:8px}#emTray{bottom:calc(100% + 58px)}}
+/* ----- the little motions inside a face: they run in a live bubble and on the tile just picked ----- */
+.emo [class^="a-"]{transform-box:fill-box;transform-origin:50% 50%}
+@keyframes eaShake{0%,100%{transform:rotate(-5deg) translateY(0)}50%{transform:rotate(5deg) translateY(1.5px)}}
+@keyframes eaFlyL{0%{transform:translate(4px,-3px) scale(.5);opacity:0}30%{opacity:1}100%{transform:translate(-6px,7px) scale(1.05);opacity:0}}
+@keyframes eaFlyR{0%{transform:translate(-4px,-3px) scale(.5);opacity:0}30%{opacity:1}100%{transform:translate(6px,7px) scale(1.05);opacity:0}}
+@keyframes eaBrow{0%,100%{transform:none}40%{transform:translateY(-3px) rotate(-6deg)}70%{transform:translateY(-1px)}}
+@keyframes eaRage{0%,100%{transform:translateX(-1.2px)}50%{transform:translateX(1.2px)}}
+@keyframes eaPuff{0%{transform:translateY(6px) scale(.4);opacity:0}35%{opacity:1}100%{transform:translateY(-7px) scale(1.15);opacity:0}}
+@keyframes eaBob{0%,100%{transform:none}50%{transform:translateY(1.800px)}}
+@keyframes eaStream{0%{transform:scaleY(.35);opacity:.6}60%{transform:scaleY(1);opacity:1}100%{transform:scaleY(1) translateY(3px);opacity:.75}}
+@keyframes eaPump{0%,100%{transform:none}30%{transform:translateY(-4px) rotate(-7deg)}60%{transform:translateY(1px) rotate(2deg)}}
+@keyframes eaTw{0%,100%{transform:scale(.35) rotate(0deg);opacity:.2}50%{transform:scale(1.1) rotate(45deg);opacity:1}}
+@keyframes eaShk{0%,100%{transform:translateY(-3px)}50%{transform:translateY(3px)}}
+@keyframes eaBurst{0%,100%{opacity:0;transform:translateY(4px) scale(.6)}40%,60%{opacity:1;transform:none}}
+@keyframes eaJump{0%,55%,100%{transform:none}18%{transform:translateY(-8px) rotate(-8deg)}36%{transform:translateY(-3px) rotate(4deg)}}
+@keyframes eaPup{0%,100%{transform:scale(1)}50%{transform:scale(.6)}}
+@keyframes eaGasp{0%,100%{transform:scale(1)}50%{transform:scale(1.18,1.3)}}
+@keyframes eaNod{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(5deg) translateY(2px)}}
+@keyframes eaZz{0%{transform:translate(-6px,8px) scale(.4);opacity:0}30%{opacity:1}100%{transform:translate(3px,-5px) scale(1.1);opacity:0}}
+@keyframes eaBeat{0%,100%{transform:none}25%{transform:scale(1.3)}50%{transform:scale(.95)}}
+@keyframes eaRise{0%{transform:translateY(10px) scale(.4);opacity:0}30%{opacity:1}100%{transform:translateY(-6px) scale(1.1);opacity:0}}
+@keyframes eaClapL{0%,100%{transform:rotate(-16deg) translateX(-3px)}45%,60%{transform:none}}
+@keyframes eaClapR{0%,100%{transform:rotate(16deg) translateX(3px)}45%,60%{transform:none}}
+@keyframes eaTilt{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(6deg) translateY(-2px)}}
+@keyframes eaToast{0%,100%{transform:rotate(7deg)}50%{transform:rotate(-12deg) translateY(-3px)}}
+@keyframes eaWag{0%,100%{transform:rotate(-13deg)}50%{transform:rotate(13deg)}}
+@keyframes eaSlide{0%{transform:translateY(-5px) scale(.6);opacity:0}25%{opacity:1}100%{transform:translateY(12px);opacity:0}}
+@keyframes eaSteam{0%{transform:translateY(5px);opacity:0}40%{opacity:.9}100%{transform:translateY(-5px);opacity:0}}
+@keyframes eaSquish{0%,100%{transform:none}50%{transform:scale(1.05,.93) translateY(2px)}}
+.emb.go .a-shake,.emlive .a-shake{animation:eaShake .26s ease-in-out infinite}
+.emb.go .a-flyl,.emlive .a-flyl{animation:eaFlyL .52s ease-out infinite}
+.emb.go .a-flyr,.emlive .a-flyr{animation:eaFlyR .52s ease-out .26s infinite}
+.emb.go .a-brow,.emlive .a-brow{animation:eaBrow .7s ease-in-out infinite}
+.emb.go .a-rage,.emlive .a-rage{animation:eaRage .09s linear infinite}
+.emb.go .a-st1,.emlive .a-st1{animation:eaPuff .7s ease-out infinite}
+.emb.go .a-st2,.emlive .a-st2{animation:eaPuff .7s ease-out .35s infinite}
+.emb.go .a-bob,.emlive .a-bob{animation:eaBob .5s ease-in-out infinite}
+.emb.go .a-stream,.emlive .a-stream{transform-origin:50% 0;animation:eaStream .6s ease-in infinite}
+.emb.go .a-stream.d2,.emlive .a-stream.d2{animation-delay:.3s}
+.emb.go .a-pump,.emlive .a-pump{transform-origin:30% 90%;animation:eaPump .8s ease-in-out infinite}
+.emb.go .a-tw,.emlive .a-tw{animation:eaTw .8s ease-in-out infinite}
+.emb.go .a-tw.d2,.emlive .a-tw.d2{animation-delay:.4s}
+.emb.go .a-shk,.emlive .a-shk{animation:eaShk .3s ease-in-out infinite}
+.emb.go .a-burst,.emlive .a-burst{animation:eaBurst .6s ease-in-out infinite}
+.emb.go .a-jump,.emlive .a-jump{transform-origin:50% 100%;animation:eaJump 1.1s ease-out infinite}
+.emb.go .a-pup,.emlive .a-pup{animation:eaPup 1.1s ease-in-out infinite}
+.emb.go .a-gasp,.emlive .a-gasp{animation:eaGasp 1.1s ease-in-out infinite}
+.emb.go .a-nod,.emlive .a-nod{transform-origin:50% 90%;animation:eaNod 1.8s ease-in-out infinite}
+.emb.go .a-zz,.emlive .a-zz{animation:eaZz 1.4s ease-out infinite}
+.emb.go .a-zz.d2,.emlive .a-zz.d2{animation-delay:.7s}
+.emb.go .a-beat,.emlive .a-beat{animation:eaBeat .7s ease-in-out infinite}
+.emb.go .a-rise,.emlive .a-rise{animation:eaRise 1.2s ease-out infinite}
+.emb.go .a-rise.d2,.emlive .a-rise.d2{animation-delay:.6s}
+.emb.go .a-clapl,.emlive .a-clapl{transform-origin:40% 100%;animation:eaClapL .34s ease-in-out infinite}
+.emb.go .a-clapr,.emlive .a-clapr{transform-origin:60% 100%;animation:eaClapR .34s ease-in-out infinite}
+.emb.go .a-tilt,.emlive .a-tilt{transform-origin:50% 100%;animation:eaTilt .9s ease-in-out infinite}
+.emb.go .a-toast,.emlive .a-toast{transform-origin:25% 90%;animation:eaToast .9s ease-in-out infinite}
+.emb.go .a-wag,.emlive .a-wag{transform-origin:50% 0;animation:eaWag .22s ease-in-out infinite}
+.emb.go .a-slide,.emlive .a-slide{animation:eaSlide 1s ease-in infinite}
+.emb.go .a-steam,.emlive .a-steam{animation:eaSteam 1.3s ease-out infinite}
+.emb.go .a-steam.d2,.emlive .a-steam.d2{animation-delay:.65s}
+.emb.go .a-squish,.emlive .a-squish{transform-origin:50% 100%;animation:eaSquish .6s ease-in-out infinite}
+body.rm .emo [class^="a-"],body.lo .emo [class^="a-"]{animation:none!important}
 /*END-ALIVE-CSS*/
 </style>
-<div id="boot" role="status" aria-live="polite"><div class="bootbox"><h1>ბაზების <span><i class="lt" style="--i:0">დ</i><i class="lt" style="--i:1">უ</i><i class="lt" style="--i:2">ე</i><i class="lt" style="--i:3">ლ</i><i class="lt" style="--i:4">ი</i></span></h1><p id="bootTxt">იტვირთება გმირები და არენა…</p><div class="track"><div id="bootBar" style="width:4%"><span id="bootRun" aria-hidden="true"></span></div></div><p id="bootPct">0%</p><button type="button" class="ghost" id="bootSkip" hidden>მენიუში შესვლა</button></div></div>
+<div id="boot" role="status" aria-live="polite"><div class="bootbox"><h1 class="dg" aria-label="DidGori: Legends of Georgia"><svg class="dgw" viewBox="0 0 264 70" aria-hidden="true"><defs><linearGradient id="dgG" gradientUnits="userSpaceOnUse" x1="0" y1="8" x2="0" y2="60"><stop offset="0" stop-color="#fff08a"/><stop offset=".5" stop-color="#ffd53f"/><stop offset="1" stop-color="#ff9a1f"/></linearGradient><linearGradient id="dgW" gradientUnits="userSpaceOnUse" x1="0" y1="8" x2="0" y2="60"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#dfe6ff"/></linearGradient></defs><g class="lt" style="--i:0" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M8 10V58M8 10h9a24 24 0 0 1 0 48H8" stroke="#0f0d4a" stroke-width="15" transform="translate(0 4.500)"/><path d="M8 10V58M8 10h9a24 24 0 0 1 0 48H8" stroke="#1c1a7a" stroke-width="15"/><path d="M8 10V58M8 10h9a24 24 0 0 1 0 48H8" stroke="url(#dgW)" stroke-width="9"/></g><g class="lt" style="--i:1" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M59 29V58" stroke="#0f0d4a" stroke-width="15" transform="translate(0 4.500)"/><path d="M59 29V58" stroke="#1c1a7a" stroke-width="15"/><path d="M59 29V58" stroke="url(#dgW)" stroke-width="9"/><path class="dgd" d="M59 6l2.600 5.400 5.400 2.600-5.400 2.600-2.600 5.400-2.600-5.400-5.400-2.600 5.400-2.600z" fill="#ffd53f" stroke="#1c1a7a" stroke-width="2.600" stroke-linejoin="round"/></g><g class="lt" style="--i:2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M72 45a13 13 0 1 0 26 0a13 13 0 1 0-26 0M98 10V58" stroke="#0f0d4a" stroke-width="15" transform="translate(0 4.500)"/><path d="M72 45a13 13 0 1 0 26 0a13 13 0 1 0-26 0M98 10V58" stroke="#1c1a7a" stroke-width="15"/><path d="M72 45a13 13 0 1 0 26 0a13 13 0 1 0-26 0M98 10V58" stroke="url(#dgW)" stroke-width="9"/></g><g class="lt" style="--i:3" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M157 17A24 24 0 1 0 164 34H149" stroke="#0f0d4a" stroke-width="15" transform="translate(0 4.500)"/><path d="M157 17A24 24 0 1 0 164 34H149" stroke="#1c1a7a" stroke-width="15"/><path d="M157 17A24 24 0 1 0 164 34H149" stroke="url(#dgG)" stroke-width="9"/></g><g class="lt" style="--i:4" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M181 45a13 13 0 1 0 26 0a13 13 0 1 0-26 0" stroke="#0f0d4a" stroke-width="15" transform="translate(0 4.500)"/><path d="M181 45a13 13 0 1 0 26 0a13 13 0 1 0-26 0" stroke="#1c1a7a" stroke-width="15"/><path d="M181 45a13 13 0 1 0 26 0a13 13 0 1 0-26 0" stroke="url(#dgG)" stroke-width="9"/></g><g class="lt" style="--i:5" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M225 33V58M225 45a13 13 0 0 1 13-13" stroke="#0f0d4a" stroke-width="15" transform="translate(0 4.500)"/><path d="M225 33V58M225 45a13 13 0 0 1 13-13" stroke="#1c1a7a" stroke-width="15"/><path d="M225 33V58M225 45a13 13 0 0 1 13-13" stroke="url(#dgG)" stroke-width="9"/></g><g class="lt" style="--i:6" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M256 29V58" stroke="#0f0d4a" stroke-width="15" transform="translate(0 4.500)"/><path d="M256 29V58" stroke="#1c1a7a" stroke-width="15"/><path d="M256 29V58" stroke="url(#dgG)" stroke-width="9"/><path class="dgd" d="M256 6l2.600 5.400 5.400 2.600-5.400 2.600-2.600 5.400-2.600-5.400-5.400-2.600 5.400-2.600z" fill="#fff6dc" stroke="#1c1a7a" stroke-width="2.600" stroke-linejoin="round"/></g></svg><span class="dgs">Legends of Georgia</span><span class="dgk">საქართველოს ლეგენდები</span></h1><p class="dgc" id="bootCopy">© 2026 Koshki Games · k.chkharto</p><p id="bootTxt">იტვირთება გმირები და არენა…</p><div class="track"><div id="bootBar" style="width:4%"><span id="bootRun" aria-hidden="true"></span></div></div><p id="bootPct">0%</p><button type="button" class="ghost" id="bootSkip" hidden>მენიუში შესვლა</button></div></div>
 <div id="glLost" role="alert" hidden><div class="bootbox"><p><b>გრაფიკა გაითიშა.</b> ასე ხდება, როცა გვერდი დიდხანს იყო დაფარული და ტელეფონმა მეხსიერება გაათავისუფლა.</p><button type="button" class="big" id="glReload">გვერდის გადატვირთვა</button></div></div>
 <script>setTimeout(function(){var t=document.getElementById('bootTxt');if(t&&!window.__bzdUp)t.textContent='თამაში ვერ ჩაიტვირთა. შეამოწმე ინტერნეტი და გადატვირთე გვერდი.'},20000);</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -1165,7 +1344,7 @@ body.rm #vsx.go .vsc,body.rm #vsx.go>i{animation:none}
 <script>
 (function(){
 'use strict';
-var BUILD='6'; // bump on every release: packs are fetched with ?v=BUILD and open pages offer a reload when the server has a higher number
+var BUILD='7'; // bump on every release: packs are fetched with ?v=BUILD and open pages offer a reload when the server has a higher number
 var $=function(id){return document.getElementById(id)};
 /* first visit: heroes (models.json) and arena (arena.json) load behind a loading screen. m / a: 0 loading, 1 ready, -1 failed for good (plain shapes are used).
    A pack is put to use in one step and only on the menu, so a match never shows half-loaded art. Sounds load later on their own. */
@@ -4775,12 +4954,13 @@ function stHelp(){
 }
 /* ----- about ----- */
 function stAbout(){
-  return stHead('თამაშის შესახებ','main')+'<div class="abt"><b>ბაზების დუელი</b><span>ვერსია '+BUILD+'</span></div>'+
+  return stHead('თამაშის შესახებ','main')+'<div class="abt">'+aboutMark()+'<span class="abs">Legends of Georgia</span><span class="abk">საქართველოს ლეგენდები</span><span class="abv">ვერსია '+BUILD+'</span></div>'+
     '<p>ქართული ზღაპრების, მითების და „ვეფხისტყაოსნის“ გმირების ბარათებით ბრძოლა: ბოტთან ან მეგობართან.</p>'+
     '<p class="vmsg" id="verMsg">'+(ST.ver||(newBuild?'ახალი ვერსია მზადაა.':''))+'</p>'+
     (newBuild?'<button type="button" class="big" data-st="verGo">განახლება</button>':'<button type="button" class="ghost" data-st="ver">განახლების შემოწმება</button>')+
-    '<button type="button" class="ghost" data-st="cred">ავტორები და ლიცენზიები</button>';
+    '<button type="button" class="ghost" data-st="cred">ავტორები და ლიცენზიები</button><p class="abc">'+GAME_COPY+'</p>';
 }
+function aboutMark(){try{var w=document.querySelector('h1.dg .dgw');if(w&&w.outerHTML)return String(w.outerHTML)}catch(e){}return '<b>'+GAME_SHORT+'</b>'} // the wordmark is drawn once, in the page
 function verAsk(){
   ST.ver='ვამოწმებთ…';setPage('about');
   function done(t){ST.ver=t;if(ST.page==='about'&&!$('shade').hidden)setPage('about')}
@@ -5247,6 +5427,387 @@ if(window.__duelTest&&window.__aliveTest)window.__aliveTest({HS3:HS3,RULEN:RULEN
   ROLES:ROLES,ROLE_OF:ROLE_OF,metersOf:metersOf,dpsOf:dpsOf,castMax:castMax,roleName:roleName,expCode:expCode,impParse:impParse,impApply:impApply,resetAll:resetAll,settingsSheet:function(){settingsSheet()},setPage:setPage,stAct:stAct,
   profileSheet:function(p){profileSheet(p)},friendSheet:friendSheet,avValid:avValid,avHtml:avHtml,AVE:AVE,myPs:myPs,psClean:psClean,achList:achList,stNew:stNew,settle:function(a,b,c){return settle(a,b,c)},liveCheck:function(){return liveCheck()},
   onMsg:function(c,m){onMsg(c,m)},setModes:setModes,vsShow:vsShow,bpShow:bpShow,get:function(){return {state:state,reduce:reduce,played:played,VS:VS,ST:ST}}});
+
+/* ================= brand (build 7): the game is "DidGori: Legends of Georgia". Only what the player reads changed:
+   the save key, the friend-code prefix, file names and message types keep their old technical names, so saves and friend codes still work. ================= */
+var GAME_NAME='DidGori: Legends of Georgia',GAME_SHORT='DidGori',GAME_COPY='© 2026 Koshki Games · k.chkharto',GAME_AUTHOR='Koshki Games'; // the one place for the copyright line: apply.py reads it from here for the loading screen and the meta tags
+var creditsSheetB=creditsSheet;creditsSheet=function(){
+  creditsSheetB();
+  try{var h=$('sheet').querySelector('h3'),x=$('sheet').querySelector('[data-act="close"]');if(h&&h.insertAdjacentHTML)h.insertAdjacentHTML('afterend','<p class="crn"><b>'+GAME_NAME+'</b></p>');if(x&&x.insertAdjacentHTML)x.insertAdjacentHTML('beforebegin','<p class="abc">'+GAME_COPY+'</p>')}catch(e){}
+  try{var bc=$('bootCopy');if(bc)bc.textContent=GAME_COPY}catch(e){}
+};
+try{var bc0=$('bootCopy');if(bc0)bc0.textContent=GAME_COPY}catch(e){}
+
+/* ================= emotes (build 7): a speech bubble over the sender's king tower, on both phones.
+   Pure overlay: two pooled DOM nodes outside the canvas, transform / opacity only, no timers inside tick(), nothing in the rules.
+   Net: one new message {t:'em',e:<id>} on the friend connection (duel partner during the match, the same friend while both are on the result sheet).
+        An older build drops it in onMsg (unknown type) and sends none, so that side simply shows nothing.
+   Save: emo (0/1, default 1 = emotes on), emf (the 8 ids of the tray). "Mute the opponent" lasts one match and is not saved.
+   The art is original: one fellow in a Svan felt cap, plus hands, a horn, a chinka and a khinkali. No system emoji glyphs. ================= */
+var EMI='#2a1a5e';
+var EM_DEFS='<svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden"><defs>'+
+  '<linearGradient id="emF" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe76b"/><stop offset="1" stop-color="#ffab1f"/></linearGradient>'+
+  '<linearGradient id="emR" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff8f6b"/><stop offset="1" stop-color="#f0403a"/></linearGradient>'+
+  '<linearGradient id="emB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9dcff"/><stop offset=".3" stop-color="#e9ecc4"/><stop offset=".52" stop-color="#ffe76b"/><stop offset="1" stop-color="#ffab1f"/></linearGradient>'+
+  '<linearGradient id="emC" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9f08e"/><stop offset="1" stop-color="#76b548"/></linearGradient>'+
+  '<linearGradient id="emK" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffdf2"/><stop offset="1" stop-color="#efd6a6"/></linearGradient>'+
+  '<linearGradient id="emG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff08a"/><stop offset="1" stop-color="#ff9a1f"/></linearGradient>'+
+  '<linearGradient id="emH" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8a4f26"/><stop offset="1" stop-color="#3d1e0c"/></linearGradient>'+
+  '<linearGradient id="emP" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff7d95"/><stop offset="1" stop-color="#e3254c"/></linearGradient>'+
+  '</defs></svg>';
+function emS(d,w,x){return '<path d="'+d+'" fill="none" stroke="'+EMI+'" stroke-width="'+(w||3)+'" stroke-linecap="round" stroke-linejoin="round"'+(x||'')+'/>'}
+function emP(d,f,w,x){return '<path d="'+d+'" fill="'+f+'" stroke="'+EMI+'" stroke-width="'+(w===undefined?3:w)+'" stroke-linejoin="round" stroke-linecap="round"'+(x||'')+'/>'}
+function emHead(f){return '<circle cx="32" cy="37" r="21" fill="url(#'+(f||'emF')+')" stroke="'+EMI+'" stroke-width="3"/><path d="M16.500 31.500a17 17 0 0 1 4-6.500" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="3" stroke-linecap="round"/>'}
+function emCap(x){return '<g'+(x||'')+'>'+emP('M12.500 29C13 15.500 22.500 8.500 32 8.500S51 15.500 51.500 29c-6-3.600-12.500-5.200-19.500-5.200S18.500 25.400 12.500 29z','#959cb8')+
+  '<path d="M32 9.500v14M18.500 16.500c8.500 3.300 18.500 3.300 27 0" fill="none" stroke="'+EMI+'" stroke-width="1.700" stroke-opacity=".5"/><path d="M17.500 20a15 15 0 0 1 6-7.500" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="2.200" stroke-linecap="round"/><circle cx="32" cy="8" r="2.700" fill="'+EMI+'"/></g>'}
+function emEye(x,y,s){s=s||1;return '<ellipse cx="'+x+'" cy="'+y+'" rx="'+(3.1*s)+'" ry="'+(4.1*s)+'" fill="'+EMI+'"/><circle cx="'+(x+1.1*s)+'" cy="'+(y-1.6*s)+'" r="'+(1.25*s)+'" fill="#fff"/>'}
+function emCheeks(c){return '<ellipse cx="16.500" cy="43.500" rx="4" ry="2.700" fill="'+(c||'#ff6f4f')+'" opacity=".5"/><ellipse cx="47.500" cy="43.500" rx="4" ry="2.700" fill="'+(c||'#ff6f4f')+'" opacity=".5"/>'}
+function emStar(x,y,r,cls,f){var k=r*0.3;return '<path class="'+(cls||'a-tw')+'" d="M'+x+' '+(y-r)+'l'+k+' '+(r-k)+' '+(r-k)+' '+k+' '+(-(r-k))+' '+k+' '+(-k)+' '+(r-k)+' '+(-k)+' '+(-(r-k))+' '+(-(r-k))+' '+(-k)+' '+(r-k)+' '+(-k)+'z" fill="'+(f||'#fff')+'" stroke="'+EMI+'" stroke-width="1.600" stroke-linejoin="round"/>'}
+function emHeart(x,y,s,cls){return '<g'+(cls?' class="'+cls+'"':'')+'><path transform="translate('+x+' '+y+') scale('+s+')" d="M0 4.500C-7.500-1-4-7 0-3 4-7 7.500-1 0 4.500z" fill="url(#emP)" stroke="'+EMI+'" stroke-width="'+(1.9/s).toFixed(2)+'" stroke-linejoin="round"/></g>'}
+function emHand(){ // an open hand seen from the side (for clapping), pointing up
+  return emP('M17 50c-3-7-3-16 0-24 1-2.500 4.500-2 4.500 1l-.2 6 4.200-12c1-2.800 5-1.800 4.500 1.200l-1.500 9.500 2.500-5c1.300-2.500 4.800-1.200 4 1.600l-4 14c-1.500 5.500-4.500 8.700-8.500 9.200-2.500.3-4.500-.3-5.500-1.500z','url(#emF)')+
+    '<path d="M24.500 36.500l1.500-4.500M29.500 37l1.300-4" fill="none" stroke="'+EMI+'" stroke-width="1.800" stroke-linecap="round" stroke-opacity=".55"/>';
+}
+var EM_ART={
+  lol:'<g class="a-shake">'+emHead()+emCap()+emS('M18.500 33l7.500 3.500-7.500 3.500M45.500 33L38 36.500l7.500 3.500')+
+    emP('M20 43h24c0 7.500-5.200 12.500-12 12.500S20 50.500 20 43z','#5a1a2e',2.6)+'<path d="M22.300 43.200h19.400v3.300H22.300z" fill="#fff"/><path d="M26 52.500c2-3.200 10-3.200 12 0-1.500 1.800-3.600 2.800-6 2.800s-4.500-1-6-2.800z" fill="#ff6a8a"/></g>'+
+    emP('M11.500 38.500c-4.500 2.500-7 6-5.800 9.200 1 2.600 4.800 2.600 5.800 0 .9-2.600.6-5.700 0-9.200z','#5ecbff',2,' class="a-flyl"')+emP('M52.500 38.500c4.500 2.500 7 6 5.800 9.200-1 2.600-4.800 2.600-5.800 0-.9-2.600-.6-5.700 0-9.200z','#5ecbff',2,' class="a-flyr"'),
+  grin:emHead()+emCap(' transform="rotate(7 32 20)"')+emCheeks()+emEye(24,35.500)+emEye(40.500,35.500)+
+    '<g class="a-brow">'+emS('M18.500 28.500q4.500-4 9-1.500')+'</g>'+emS('M36.500 29.500l9-1.500')+
+    emP('M19 42c5 2.200 21 2.200 26 0 0 7.300-5.600 12-13 12s-13-4.700-13-12z','#fff',2.6)+'<path d="M25.500 43.500v9M32 44v10M38.500 43.500v9M20.500 48h23" fill="none" stroke="'+EMI+'" stroke-width="1.500" stroke-opacity=".7"/>',
+  angry:'<g class="a-st1"><circle cx="9" cy="23" r="5" fill="#dfe9ff" stroke="'+EMI+'" stroke-width="2.200"/><circle cx="5.500" cy="15" r="3.300" fill="#dfe9ff" stroke="'+EMI+'" stroke-width="2"/></g>'+
+    '<g class="a-st2"><circle cx="55" cy="23" r="5" fill="#dfe9ff" stroke="'+EMI+'" stroke-width="2.200"/><circle cx="58.500" cy="15" r="3.300" fill="#dfe9ff" stroke="'+EMI+'" stroke-width="2"/></g>'+
+    '<g class="a-rage">'+emHead('emR')+emCap()+emS('M17.500 29l10 5M46.500 29l-10 5',3.6)+emEye(24.500,38,0.85)+emEye(39.500,38,0.85)+
+    emP('M22.500 51c1-6 4.500-8 9.500-8s8.500 2 9.500 8z','#fff',2.6)+'<path d="M27.500 44.500v6.500M32 43.500V51M36.500 44.500v6.500" fill="none" stroke="'+EMI+'" stroke-width="1.500" stroke-opacity=".7"/></g>',
+  cry:'<g class="a-bob">'+emHead()+emCap()+emS('M18 30.500q4-4.500 8.500-3.500M46 30.500q-4-4.500-8.500-3.500')+emS('M19.500 35.500q4.500 4 9 0M35.500 35.500q4.500 4 9 0')+
+    emP('M25.500 48.500c1.500-4 11.500-4 13 0 1 4.200-2.300 7.500-6.500 7.500s-7.500-3.300-6.500-7.500z','#5a1a2e',2.6)+'</g>'+
+    '<g class="a-stream">'+emP('M20.800 39h6.400v17.500a3.200 3.200 0 0 1-6.400 0z','#5ecbff',1.9)+'<path d="M23 41v12" stroke="#fff" stroke-opacity=".7" stroke-width="1.400" stroke-linecap="round"/></g>'+
+    '<g class="a-stream d2">'+emP('M36.800 39h6.400v17.500a3.200 3.200 0 0 1-6.400 0z','#5ecbff',1.9)+'<path d="M39 41v12" stroke="#fff" stroke-opacity=".7" stroke-width="1.400" stroke-linecap="round"/></g>',
+  thumb:'<g class="a-pump">'+emP('M6 34h13v23H6z','#e3254c')+'<path d="M15.500 34v23" stroke="#ffd53f" stroke-width="2.600"/>'+
+    emP('M24.500 34c-1.800-6.500.5-12.500 2.800-19.500 1.300-4 8.700-3.300 8.700 1.800 0 5-1.800 9-1.200 13.700z','url(#emF)')+
+    emP('M19 31.500h28c4 0 6 3 5.500 6.500l-2 14c-.5 3.500-3 5.500-6.500 5.500H19z','url(#emF)')+
+    '<path d="M35 38.500h16.500M34.500 44.800h16M34 51h14.500" fill="none" stroke="'+EMI+'" stroke-width="2" stroke-linecap="round" stroke-opacity=".55"/><path d="M28.500 18.500c-.8 3-1.500 6-1.500 9" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="2.200" stroke-linecap="round"/></g>'+
+    emStar(52,14,6.5,'a-tw','#fff6dc')+emStar(43,7,3.6,'a-tw d2','#fff6dc'),
+  gg:'<g class="a-shk">'+emP('M2 43.500l13.500-14 9.500 9-13.500 14z','#ffc933')+'<path d="M12.500 32.500l9.500 9" stroke="#fff6dc" stroke-width="2.600"/>'+
+    emP('M62 43.500l-13.500-14-9.500 9 13.500 14z','#ff5a4d')+'<path d="M51.500 32.500l-9.500 9" stroke="#fff6dc" stroke-width="2.600"/>'+
+    emP('M20 33.500c3.500-5 9-6.500 13.500-4l9.500 5.500c3 2 2.500 6.500-1 8l-9 4c-4.500 2-9 1.500-12.500-1.500-3-2.800-3.500-8-.5-12z','#ffdcae')+
+    emP('M29 28.500c3-2.500 7.500-2.500 10 .5l6 6.500c1.800 2.200-.8 5.200-3.200 3.600L33 33.500z','#ffcf96',2.600)+
+    '<path d="M24.500 39.500l3.500 5M29 37.800l3.500 5M33.500 36.300l3.500 4.700" fill="none" stroke="'+EMI+'" stroke-width="1.900" stroke-linecap="round" stroke-opacity=".6"/></g>'+
+    '<path class="a-burst" d="M32 9v8M20.500 12.500l3.500 7M43.500 12.500l-3.500 7" fill="none" stroke="#ff9a1f" stroke-width="3.200" stroke-linecap="round"/>',
+  shock:emHead()+emCap(' class="a-jump"')+emS('M18 27q4.500-3.500 9-1M37 26q4.500-2.500 9 1')+
+    '<circle cx="23.500" cy="36.500" r="6.300" fill="#fff" stroke="'+EMI+'" stroke-width="2.600"/><circle cx="40.500" cy="36.500" r="6.300" fill="#fff" stroke="'+EMI+'" stroke-width="2.600"/><circle class="a-pup" cx="23.500" cy="36.500" r="2.300" fill="'+EMI+'"/><circle class="a-pup" cx="40.500" cy="36.500" r="2.300" fill="'+EMI+'"/>'+
+    '<ellipse class="a-gasp" cx="32" cy="50.500" rx="4.300" ry="5.200" fill="#5a1a2e" stroke="'+EMI+'" stroke-width="2.600"/>',
+  sleep:'<g class="a-nod">'+emHead()+emCap(' transform="rotate(-13 32 22) translate(-1 2)"')+emS('M18.500 37q4.500 3.500 9 0M36.500 37q4.500 3.500 9 0')+
+    '<ellipse cx="33" cy="48.500" rx="2.800" ry="3.300" fill="#5a1a2e" stroke="'+EMI+'" stroke-width="2.200"/>'+emCheeks()+'</g>'+
+    '<g class="a-zz"><path d="M44 12h8.500l-8.500 9.500h8.500" fill="none" stroke="'+EMI+'" stroke-width="5.600" stroke-linecap="round" stroke-linejoin="round"/><path d="M44 12h8.500l-8.500 9.500h8.500" fill="none" stroke="#8fe0ff" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round"/></g>'+
+    '<g class="a-zz d2"><path d="M54.500 2.500h5.500L54.500 9h5.500" fill="none" stroke="'+EMI+'" stroke-width="4.600" stroke-linecap="round" stroke-linejoin="round"/><path d="M54.500 2.500h5.500L54.500 9h5.500" fill="none" stroke="#8fe0ff" stroke-width="1.900" stroke-linecap="round" stroke-linejoin="round"/></g>',
+  wink:emHead()+emCap(' transform="rotate(-6 32 20)"')+emCheeks()+emS('M18.500 37.500q4.500-5 9 0')+emEye(40.500,36)+emS('M18 30.500l9-1M36.500 28q5-3 9.500 0')+
+    emS('M22 44.500q9.500 9 19 1.500')+emP('M35.500 49.500c2.500-.5 4.500-1.800 6-3.800 1.500 4 0 7.300-3 7.300-2.500 0-3.500-1.700-3-3.500z','#ff6a8a',2)+emStar(12.500,27,6,'a-tw','#fff6dc'),
+  heart:'<g class="a-bob">'+emHead()+emCap()+emCheeks('#ff4d6d')+emHeart(23.500,36,1.45,'a-beat')+emHeart(40.500,36,1.45,'a-beat')+
+    emP('M22.500 45.500h19c0 5.800-4 9.500-9.500 9.500s-9.500-3.700-9.500-9.500z','#5a1a2e',2.600)+'<path d="M26.500 52.300c2-2.500 9-2.500 11 0-1.500 1.500-3.300 2.200-5.500 2.200s-4-.7-5.500-2.200z" fill="#ff6a8a"/></g>'+
+    emHeart(54,13,1.25,'a-rise')+emHeart(9,17,0.9,'a-rise d2'),
+  clap:'<path class="a-burst" d="M32 4v8M21 7l3.500 7M43 7l-3.500 7" fill="none" stroke="#ff9a1f" stroke-width="3.200" stroke-linecap="round"/>'+
+    '<g class="a-clapl"><g transform="rotate(17 22 52)">'+emP('M8 49h17v10H8z','#ffc933')+emHand()+'</g></g>'+
+    '<g class="a-clapr"><g transform="translate(64 0) scale(-1 1) rotate(17 22 52)">'+emP('M8 49h17v10H8z','#ffc933')+emHand()+'</g></g>',
+  crown:emHead()+'<g class="a-tilt">'+emP('M13.500 29l-3-18.500 11 8.500L32 6l10.500 13 11-8.500-3 18.500c-6-3.300-12-4.800-18.500-4.800S19.500 25.700 13.500 29z','url(#emG)')+
+    '<circle cx="32" cy="18" r="3" fill="#ff4d6d" stroke="'+EMI+'" stroke-width="1.800"/><circle cx="20.500" cy="21.500" r="2" fill="#5ecbff" stroke="'+EMI+'" stroke-width="1.500"/><circle cx="43.500" cy="21.500" r="2" fill="#5ecbff" stroke="'+EMI+'" stroke-width="1.500"/></g>'+
+    emS('M18.500 37.500q4.500-5 9 0M36.500 37.500q4.500-5 9 0')+emS('M18.500 31q4.500-3 9-1.500M45.500 31q-4.500-3-9-1.500',2.6)+emS('M23.500 46.500q8.500 7 17.500-2.500')+emCheeks()+emStar(55,8,5.5,'a-tw','#fff')+emStar(7,22,3.6,'a-tw d2','#fff'),
+  horn:'<g class="a-toast"><g transform="translate(2 9) scale(.86)">'+emP('M34.500 13.500C32.500 30 24 44 10.500 52.500c-2 1.300-.5 4.300 2 3.600C31 51.500 48 38.500 53.500 20z','url(#emH)')+
+    '<path d="M30.500 31.500c4.500-.5 10.500 2.500 13.500 6.500" fill="none" stroke="#e8edf5" stroke-width="4"/><path d="M30.500 31.500c4.500-.5 10.500 2.500 13.500 6.500" fill="none" stroke="'+EMI+'" stroke-width="1.200" stroke-opacity=".5"/>'+
+    emP('M16.500 47.500c-2.500 2-4.700 3.600-6 5-2 1.300-.5 4.300 2 3.600 2.300-.6 5-1.700 8-3.200z','#e8edf5',2.6)+
+    '<path d="M36.500 19.500c-1.500 5.500-3.500 10-6 14.500" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="2.400" stroke-linecap="round"/>'+
+    '<ellipse cx="44" cy="16.700" rx="10" ry="4.900" transform="rotate(20 44 16.700)" fill="#a3123f" stroke="'+EMI+'" stroke-width="6"/><ellipse cx="44" cy="16.700" rx="10" ry="4.900" transform="rotate(20 44 16.700)" fill="#a3123f" stroke="#e8edf5" stroke-width="3"/>'+
+    '<path d="M39 15.500q4-1.500 8 .5" fill="none" stroke="#ff7d95" stroke-width="1.600" stroke-linecap="round"/></g></g>'+
+    emP('M54 5.500c2 2.500 3 4.300 3 5.800a3 3 0 0 1-6 0c0-1.500 1-3.300 3-5.800z','#c8164a',1.800,' class="a-rise"')+emP('M40.500 4c1.500 2 2.300 3.400 2.300 4.600a2.300 2.300 0 0 1-4.600 0c0-1.200.8-2.600 2.300-4.600z','#c8164a',1.600,' class="a-rise d2"')+emStar(15,18,5.5,'a-tw','#fff6dc'),
+  chinka:'<g class="a-bob">'+emP('M15.500 36L2.500 24.500l15.500-2z','url(#emC)')+emP('M48.500 36l13-11.500-15.500-2z','url(#emC)')+'<path d="M8 27l7 5.500M56 27l-7 5.500" stroke="#ff8fa8" stroke-width="2.600" stroke-linecap="round"/>'+
+    '<circle cx="32" cy="38" r="20" fill="url(#emC)" stroke="'+EMI+'" stroke-width="3"/><path d="M17.500 32a16 16 0 0 1 4-6" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="3" stroke-linecap="round"/>'+
+    emP('M23.500 21c.5-6 3.500-10 7-13.500 1 3.500 2.500 5 6 6.500-1.500 2-1.500 4.500 0 7.500-4-1.800-8.500-2-13-.5z','#3f6a2a',2.600)+
+    emP('M19 21.500l-1.500-7 6 4.500zM45 21.500l1.500-7-6 4.500z','#fff6dc',2.200)+
+    '<circle cx="24" cy="35.500" r="6" fill="#fff6a8" stroke="'+EMI+'" stroke-width="2.600"/><ellipse cx="25" cy="36" rx="2.200" ry="3.300" fill="'+EMI+'"/>'+emS('M36.500 32.500l7.500 3.300-7.500 3.300')+
+    emP('M21.500 45c6 3 15 3 21 0-.5 4.800-4.800 8-10.500 8s-10-3.200-10.500-8z','#5a1a2e',2.600)+'</g>'+
+    '<g class="a-wag">'+emP('M27.500 48h9.500v9a4.750 4.750 0 0 1-9.500 0z','#ff6a8a',2.400)+'<path d="M32.300 49.500v7" stroke="'+EMI+'" stroke-width="1.600" stroke-linecap="round" stroke-opacity=".6"/></g>',
+  sweat:emHead('emB')+emCap()+emS('M18 31q4-4.500 8.500-3.500M46 31q-4-4.500-8.500-3.500')+emEye(24.500,37,0.9)+emEye(39.500,37,0.9)+
+    '<rect x="21.500" y="44.500" width="21" height="8.500" rx="3.500" fill="#fff" stroke="'+EMI+'" stroke-width="2.600"/><path d="M26.800 44.500v8.500M32 44.500v8.500M37.200 44.500v8.500M21.500 48.800h21" fill="none" stroke="'+EMI+'" stroke-width="1.400" stroke-opacity=".7"/>'+
+    emP('M53 19c3.200 4.200 4.800 7 4.800 9.200a4.800 4.800 0 0 1-9.600 0c0-2.200 1.600-5 4.800-9.200z','#5ecbff',2.200,' class="a-slide"'),
+  khin:'<path class="a-steam" d="M22 11q-3.500-3 0-7" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path class="a-steam d2" d="M42 11q3.500-3 0-7" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>'+
+    '<g class="a-squish">'+emP('M8 45.500C8 31 18.500 21 32 21s24 10 24 24.500c0 8-10.500 12-24 12s-24-4-24-12z','url(#emK)')+
+    emP('M26.500 22c-1.500-5.500 1-10 5.500-10s7 4.500 5.500 10z','#f3ddb0')+
+    '<path d="M32 22.500v8M26 23.500q-2.500 3.500-4 8M38 23.500q2.500 3.500 4 8M20.500 26.500q-4 3.500-6 8.500M43.500 26.500q4 3.500 6 8.500" fill="none" stroke="#c79b5a" stroke-width="2.200" stroke-linecap="round"/>'+
+    emEye(24.500,41.500,0.95)+emEye(39.500,41.500,0.95)+emS('M27 47q5 5 10 0',2.800)+'<ellipse cx="18" cy="47" rx="3.800" ry="2.500" fill="#ff6f4f" opacity=".5"/><ellipse cx="46" cy="47" rx="3.800" ry="2.500" fill="#ff6f4f" opacity=".5"/></g>'
+};
+// id, name (for screen readers and the picker), kind of sound, caption under the art, mood for the bot; text bubbles carry c (colour) and no art
+var EM_LIST=[
+  {id:'thumb',n:'ყოჩაღ',s:'ding'},{id:'lol',n:'სიცილი',s:'laugh',taunt:1},{id:'cry',n:'ტირილი',s:'sad'},{id:'angry',n:'ბრაზი',s:'grr'},
+  {id:'shock',n:'გაოცება',s:'gasp'},{id:'horn',n:'ყანწი',s:'horn',cap:'გაუმარჯოს!'},{id:'gg',n:'ხელის ჩამორთმევა',s:'chime'},{id:'t_gg',n:'კარგი თამაში!',s:'pop',txt:'კარგი თამაში!',c:'a'},
+  {id:'grin',n:'ეშმაკური ღიმილი',s:'pop2',taunt:1},{id:'wink',n:'თვალის ჩაკვრა',s:'blip'},{id:'heart',n:'მომეწონა',s:'chime2'},{id:'clap',n:'ტაში',s:'clap'},
+  {id:'crown',n:'მეფე',s:'fan',taunt:1},{id:'chinka',n:'ჭინკა',s:'bleh',taunt:1},{id:'sleep',n:'მოწყენა',s:'snore',taunt:1},{id:'sweat',n:'ნერვიულობა',s:'wob'},
+  {id:'khin',n:'ხინკალი',s:'pop2',cap:'გემრიელია!'},{id:'t_vai',n:'ვაი!',s:'gasp',txt:'ვაი!',c:'p'},{id:'t_thx',n:'მადლობა!',s:'chime2',txt:'მადლობა!',c:'t'},{id:'t_luck',n:'წარმატება!',s:'pop',txt:'წარმატება!',c:'s'}
+];
+var EM_BY={};EM_LIST.forEach(function(e){EM_BY[e.id]=e});
+var EM_DEF=['thumb','lol','cry','angry','shock','horn','gg','t_gg'],EM_RES=['t_gg','gg','thumb','clap','cry'];
+var EM_RATE=2000,EM_BURST=3,EM_SHOW=2500;
+function emOk(id){return typeof id==='string'&&EM_BY.hasOwnProperty(id)&&emHas(id)}
+function emHas(id){return true} // every emote is open for now; a reward emote would be checked against the save here
+function emSvg(id){var e=EM_BY[id];if(!e)return '';return e.txt?'<span class="emtx c'+e.c+'">'+e.txt+'</span>':'<svg class="emo" viewBox="0 0 64 64" aria-hidden="true">'+EM_ART[id]+'</svg>'}
+function emNorm(s){
+  if(s.emo!==0)s.emo=1;
+  var f=[],i;if(Array.isArray(s.emf))for(i=0;i<s.emf.length&&f.length<8;i++)if(emOk(s.emf[i])&&f.indexOf(s.emf[i])<0)f.push(s.emf[i]);
+  for(i=0;i<EM_DEF.length&&f.length<8;i++)if(f.indexOf(EM_DEF[i])<0)f.push(EM_DEF[i]);
+  for(i=0;i<EM_LIST.length&&f.length<8;i++)if(f.indexOf(EM_LIST[i].id)<0)f.push(EM_LIST[i].id);
+  s.emf=f;return s;
+}
+var normE=norm;norm=function(s){return emNorm(normE(s))};
+emNorm(state);
+var EM={on:state.emo!==0,mute:false,open:false,tx:{n:EM_BURST,t:0},rx:{n:EM_BURST+1,t:0},b:[null,null],tm:[0,0],last:null,res:null,bot:null,sel:0,
+  log:[],stat:{shown:0,sent:0,got:0,dropRx:0,bad:0,botN:0},seed:(Date.now()%2147483646)+1};
+function emRnd(){EM.seed=EM.seed*16807%2147483647;return (EM.seed-1)/2147483646} // its own stream: the battle's Math.random order is left alone
+function emPick(a){return a[Math.floor(emRnd()*a.length)%a.length]}
+function emTake(b,rate,cap){var t=Date.now();if(!b.t||t<b.t)b.t=t;b.n=Math.min(cap,b.n+(t-b.t)/rate);b.t=t;if(b.n>=1){b.n-=1;return true}return false}
+function emOld(code){try{var i=net.info[code];return !(i&&+i.b>=7)}catch(e){return false}} // true: that friend's build does not know the message
+/* ----- sound: short synthesised voices on the effects level (the sound module's context and master; its effects switch and volume are respected) ----- */
+function emSnd(kind){
+  try{
+    var o=snd&&snd.opt,c=snd._t.ctx(),out=snd._t.master();if(!o||!o.s||!c||!out||c.state!=='running')return;
+    var g=c.createGain(),t=c.currentTime+0.01;g.gain.value=0.5*(o.sv>=0?o.sv:1);g.connect(out);
+    var tone=function(at,f0,f1,d,type,v){var os=c.createOscillator(),e=c.createGain();os.type=type||'sine';os.frequency.setValueAtTime(f0,t+at);if(f1!==f0)os.frequency.exponentialRampToValueAtTime(f1,t+at+d);
+      e.gain.setValueAtTime(0.0001,t+at);e.gain.exponentialRampToValueAtTime(v||0.5,t+at+0.012);e.gain.exponentialRampToValueAtTime(0.0001,t+at+d);os.connect(e);e.connect(g);os.start(t+at);os.stop(t+at+d+0.03)};
+    var noise=function(at,d,v,hp){var n=Math.floor(c.sampleRate*d),bf=c.createBuffer(1,n,c.sampleRate),a=bf.getChannelData(0),i;for(i=0;i<n;i++)a[i]=(Math.random()*2-1)*(1-i/n);
+      var s=c.createBufferSource(),e=c.createGain(),f=c.createBiquadFilter();f.type='highpass';f.frequency.value=hp||1200;e.gain.value=v||0.5;s.buffer=bf;s.connect(f);f.connect(e);e.connect(g);s.start(t+at)};
+    if(kind==='laugh'){tone(0,520,640,0.09,'triangle',0.5);tone(0.11,600,740,0.09,'triangle',0.5);tone(0.22,700,860,0.09,'triangle',0.5);tone(0.33,620,560,0.12,'triangle',0.4)}
+    else if(kind==='sad'){tone(0,520,300,0.34,'sine',0.5);tone(0.2,360,220,0.3,'sine',0.35)}
+    else if(kind==='grr'){tone(0,150,110,0.32,'sawtooth',0.3);tone(0,157,113,0.32,'square',0.14);noise(0.05,0.25,0.12,2500)}
+    else if(kind==='ding'){tone(0,880,880,0.16,'triangle',0.5);tone(0.09,1318,1318,0.26,'triangle',0.45)}
+    else if(kind==='chime'){tone(0,659,659,0.2,'triangle',0.45);tone(0.1,880,880,0.2,'triangle',0.45);tone(0.2,1175,1175,0.34,'triangle',0.4)}
+    else if(kind==='chime2'){tone(0,784,784,0.18,'sine',0.5);tone(0.12,1047,1047,0.3,'sine',0.45)}
+    else if(kind==='gasp'){tone(0,330,820,0.2,'sine',0.5)}
+    else if(kind==='snore'){tone(0,150,95,0.42,'triangle',0.5);tone(0.3,420,520,0.14,'sine',0.14)}
+    else if(kind==='blip'){tone(0,980,1320,0.08,'sine',0.5)}
+    else if(kind==='clap'){noise(0,0.06,0.7,900);noise(0.14,0.06,0.7,900);noise(0.28,0.07,0.8,900)}
+    else if(kind==='fan'){tone(0,523,523,0.1,'square',0.2);tone(0.1,659,659,0.1,'square',0.2);tone(0.2,784,784,0.24,'square',0.22)}
+    else if(kind==='horn'){tone(0,196,220,0.42,'sawtooth',0.26);tone(0,294,330,0.42,'triangle',0.3)}
+    else if(kind==='bleh'){tone(0,260,120,0.3,'sawtooth',0.3);tone(0,31,24,0.3,'square',0.2)}
+    else if(kind==='wob'){tone(0,440,400,0.08,'sine',0.4);tone(0.09,440,400,0.08,'sine',0.4);tone(0.18,440,380,0.12,'sine',0.4)}
+    else if(kind==='pop2'){tone(0,420,900,0.07,'sine',0.5);tone(0.08,640,1200,0.08,'sine',0.4)}
+    else{tone(0,360,760,0.09,'sine',0.55)}
+    setTimeout(function(){try{g.disconnect()}catch(e){}},900);
+  }catch(e){}
+}
+/* ----- the two battle bubbles (pooled) ----- */
+function emBubble(id){var e=EM_BY[id];return '<span class="embi">'+emSvg(id)+'</span>'+(e.cap?'<b class="embc">'+e.cap+'</b>':'')+'<i class="embt"></i>'}
+function emLayer(){
+  if(EM.b[0])return true;
+  try{
+    if(!document.createElement||!document.body||!document.body.appendChild)return false;
+    var L=document.createElement('div');L.id='emLayer';L.setAttribute('aria-hidden','true');
+    L.innerHTML=EM_DEFS+'<div class="emb me" hidden></div><div class="emb fo" hidden></div>';
+    document.body.appendChild(L);
+    EM.b[0]=L.querySelector('.emb.me');EM.b[1]=L.querySelector('.emb.fo');
+    return !!(EM.b[0]&&EM.b[1]&&EM.b[0].classList);
+  }catch(e){return false}
+}
+function emPlace(side){ // beside the king tower: mine to its left, the opponent's to its right; clear of the top bar and the hand
+  var el=EM.b[side],W=window.innerWidth||390,H=window.innerHeight||844,x=W*0.5+(side?74:-74),y=side?H*0.16:H*0.66,tw=towers[side?5:2],px,py;
+  try{
+    if(!EM.v)EM.v=new THREE.Vector3();
+    EM.v.set(tw.x,tw.bar.position.y,tw.z).project(camera);px=(EM.v.x*0.5+0.5)*W;py=(-EM.v.y*0.5+0.5)*H;
+    if(isFinite(px)&&isFinite(py)&&typeof px==='number'&&typeof py==='number'){x=px+(side?1:-1)*Math.min(82,W*0.22);y=py+(side?14:18)}
+  }catch(e){}
+  x=Math.max(50,Math.min(W-50,x));y=Math.max(104,Math.min(H-250,y));
+  el.style.left=Math.round(x)+'px';el.style.top=Math.round(y)+'px';
+}
+function emShow(side,id){ // side 0 = me (bottom king), 1 = the opponent (top king)
+  if(!emOk(id))return false;
+  EM.stat.shown++;EM.log.push({side:side,id:id,at:Date.now(),where:EM.res?'result':'battle'});if(EM.log.length>40)EM.log.shift();
+  if(EM.res&&mode==='home'){emResShow(side,id);emSnd(EM_BY[id].s);alBuzz(side?8:12);return true}
+  try{
+    if(emLayer()){
+      var el=EM.b[side];el.innerHTML=emBubble(id);el.className='emb '+(side?'fo':'me')+(EM_BY[id].txt?' tx':'');emPlace(side);
+      el.hidden=false;void el.offsetWidth;el.classList.add('go');
+      clearTimeout(EM.tm[side]);EM.tm[side]=setTimeout(function(){try{el.classList.add('out');EM.tm[side]=setTimeout(function(){el.hidden=true;el.className='emb '+(side?'fo':'me');el.innerHTML=''},reduce?200:260)}catch(e){}},EM_SHOW);
+    }
+  }catch(e){}
+  emSnd(EM_BY[id].s);alBuzz(side?8:12);
+  return true;
+}
+function emClear(){for(var i=0;i<2;i++){try{clearTimeout(EM.tm[i]);if(EM.b[i]){EM.b[i].hidden=true;EM.b[i].innerHTML=''}}catch(e){}}}
+/* ----- sending ----- */
+function emConn(){
+  if(EM.res&&mode==='home')return EM.res.bot?null:net.conns[EM.res.code];
+  if(!net.role)return null;
+  return net.conn&&net.conn.open?net.conn:(net.conns[net.code]||net.conn);
+}
+function emSend(id){ // true when it was shown (and sent, when there is someone to send it to)
+  if(!EM.on||!emOk(id))return false;
+  var res=EM.res&&mode==='home';
+  if(res){if(EM.res.sent)return false}
+  else if(mode!=='play'&&mode!=='over')return false;
+  if(!emTake(EM.tx,EM_RATE,EM_BURST)){emCool();return false}
+  if(res)EM.res.sent=id;
+  EM.stat.sent++;
+  var c=emConn();if(c)sendTo(c,{t:'em',e:id});
+  emShow(0,id);
+  if(!res&&!net.role)emBotHeard(id);
+  return true;
+}
+function emCool(){try{var t=$('emTray');if(t&&t.classList){t.classList.remove('cool');void t.offsetWidth;t.classList.add('cool')}var n=$('emNote');if(n){n.textContent='ცოტა მოიცადე…';clearTimeout(EM.ct);EM.ct=setTimeout(emNoteDraw,1400)}}catch(e){}}
+/* ----- receiving: only from the duel partner, only a known id, never faster than the sender is allowed to send ----- */
+function emRecv(c,m){
+  var id=m.e;
+  if(typeof id!=='string'||id.length>12||!EM_BY.hasOwnProperty(id)){EM.stat.bad++;return}
+  var res=mode==='home'&&EM.res&&!EM.res.bot&&c._code===EM.res.code,live=(mode==='play'||mode==='over')&&net.role&&duelConn(c);
+  if(!res&&!live)return;
+  if(res&&EM.res.got){EM.stat.dropRx++;return}
+  if(!emTake(EM.rx,EM_RATE*0.75,EM_BURST+1)){EM.stat.dropRx++;return}
+  EM.stat.got++;
+  if(res)EM.res.got=id;
+  if(!EM.on||EM.mute)return;
+  emShow(1,id);
+}
+var onMsgE=onMsg;onMsg=function(c,m){
+  if(m&&typeof m==='object'&&m.t==='em'){try{emRecv(c,m)}catch(e){}return}
+  onMsgE(c,m);
+};
+/* ----- the button and the tray ----- */
+var EM_ICO='<svg viewBox="0 0 64 64" aria-hidden="true">'+emHead()+emCap()+emEye(24,36)+emEye(40.500,36)+emS('M23 45q9 8 18 0')+emCheeks()+'</svg>';
+var EM_MUTE='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16a2 2 0 012 2v9a2 2 0 01-2 2h-7l-5 4v-4H4a2 2 0 01-2-2V6a2 2 0 012-2z" fill="currentColor"/><path d="M8 7.500l8 6M16 7.500l-8 6" stroke="#1d2a6e" stroke-width="2.200" stroke-linecap="round"/></svg>';
+function emNoteDraw(){
+  var n=$('emNote');if(!n)return;
+  n.textContent=net.role&&emOld(net.code)?'მეგობარს ძველი ვერსია აქვს: შენს ემოციებს ვერ დაინახავს.':'';
+}
+function emTrayDraw(){
+  var t=$('emTray');if(!t)return;
+  var h='<div class="emg">';
+  state.emf.forEach(function(id){h+='<button type="button" class="emt" data-em="send:'+id+'" aria-label="'+EM_BY[id].n+'">'+emSvg(id)+'</button>'});
+  h+='</div><button type="button" class="emm'+(EM.mute?' on':'')+'" data-em="mute" role="switch" aria-checked="'+(EM.mute?'true':'false')+'">'+EM_MUTE+'<b>დადუმება</b><span class="sw'+(EM.mute?' on':'')+'"><i></i></span></button><small id="emNote"></small>';
+  t.innerHTML=h;emNoteDraw();
+}
+function emTray(on){
+  var t=$('emTray'),b=$('emBtn');if(!t||!b)return;
+  on=!!on&&EM.on&&mode==='play';
+  EM.open=on;t.hidden=!on;try{b.setAttribute('aria-expanded',on?'true':'false')}catch(e){}
+  if(on)emTrayDraw();
+}
+function emMute(v){EM.mute=!!v;if(EM.mute){try{clearTimeout(EM.tm[1]);if(EM.b[1])EM.b[1].hidden=true}catch(e){}}if(EM.open)emTrayDraw();try{bpDraw()}catch(e){}}
+function emModes(){EM.on=state.emo!==0;alBody('emoff',!EM.on);if(!EM.on){emTray(false);emClear()}}
+(function(){
+  try{
+    var hb=$('hudBottom');if(!hb||!document.createElement||!hb.appendChild)return;
+    var b=document.createElement('button');b.type='button';b.id='emBtn';b.setAttribute('aria-label','ემოციები');b.setAttribute('aria-expanded','false');b.innerHTML=EM_ICO;
+    var t=document.createElement('div');t.id='emTray';t.hidden=true;t.setAttribute('role','group');t.setAttribute('aria-label','ემოციები');
+    hb.appendChild(b);hb.appendChild(t);
+    b.addEventListener('click',function(){emTray(!EM.open)});
+    t.addEventListener('click',function(ev){
+      var el=ev.target&&ev.target.closest?ev.target.closest('[data-em]'):null;if(!el)return;
+      var a=el.getAttribute('data-em');
+      if(a==='mute'){emMute(!EM.mute);return}
+      if(a.indexOf('send:')===0&&emSend(a.slice(5)))emTray(false);
+    });
+    // a tap anywhere else closes the tray and still does what it was meant to do (place a card, pick a card)
+    document.addEventListener('pointerdown',function(ev){if(!EM.open)return;var x=ev.target;if(x&&x.closest&&(x.closest('#emTray')||x.closest('#emBtn')))return;emTray(false)},true);
+    window.addEventListener('resize',function(){try{for(var i=0;i<2;i++)if(EM.b[i]&&!EM.b[i].hidden)emPlace(i)}catch(e){}});
+  }catch(e){}
+})();
+emLayer(); // made at start: it also holds the shared gradients every drawn emote uses
+emModes();
+var pickSlotE=pickSlot;pickSlot=function(i){if(EM.open)emTray(false);pickSlotE(i)};
+function emMatch(){EM.mute=false;EM.res=null;EM.tx={n:EM_BURST,t:0};EM.rx={n:EM_BURST+1,t:0};emTray(false);emClear()}
+/* ----- the bot: polite, rare, in character. At most 4 a match, 10 s apart, one cheeky one at most; nothing when emotes are off ----- */
+var EM_BOT_MAX=4,EM_BOT_GAP=10;
+function emBotSay(id){var b=EM.bot;if(!b||b.n>=EM_BOT_MAX||now-b.last<EM_BOT_GAP)return false;if(EM_BY[id].taunt){if(b.taunt)return false;b.taunt=1}b.n++;b.last=now;EM.stat.botN++;b.said.push(id);if(EM.on&&!EM.mute)emShow(1,id);return true}
+function emBotHeard(id){ // the player said something: now and then the bot answers in kind, twice a match at most
+  var b=EM.bot;if(!b||b.reply>=2||b.at||emRnd()>0.5)return;
+  var e=EM_BY[id],a=id==='gg'||id==='t_gg'||id==='t_luck'?['t_gg','gg','thumb']:(id==='heart'||id==='t_thx'||id==='thumb'||id==='clap'||id==='horn'?['thumb','heart','wink','horn']:(e.taunt?['sweat','angry','shock']:['thumb','wink','sweat']));
+  b.reply++;b.at=now+0.9+emRnd()*0.9;b.next=emPick(a);
+}
+function emBotStep(){
+  var b=EM.bot;if(!b||!EM.on||mode!=='play')return;
+  var lost=crowns(0),took=crowns(1);
+  if(b.hi&&now>=b.hi){b.hi=0;emBotSay(emPick(['t_luck','t_gg','gg','thumb']))}
+  if(b.at&&now>=b.at){b.at=0;emBotSay(b.next)}
+  if(lost>b.c0){b.c0=lost;if(lost<3&&emRnd()<0.45)emBotSay(emPick(['shock','cry','angry','sweat','t_vai']))}
+  if(took>b.c1){b.c1=took;if(took<3&&emRnd()<0.35)emBotSay(emPick(b.taunt?['thumb','horn','wink']:['thumb','horn','wink','grin','crown','chinka']))}
+}
+var startMatchE=startMatch;startMatch=function(){startMatchE();emMatch();EM.last=null;EM.bot=mode==='play'?{n:0,taunt:0,last:-99,c0:0,c1:0,reply:0,at:0,next:'',said:[],hi:emRnd()<0.5?2.5+emRnd()*2.5:0}:null};
+var startDuelE=startDuel;startDuel=function(role,c,code,theme){startDuelE(role,c,code,theme);emMatch();EM.bot=null;EM.last={code:code,role:role}};
+var stepBotE=stepBot;stepBot=function(){stepBotE();try{emBotStep()}catch(e){}};
+var goHomeE=goHome;goHome=function(){emTray(false);emClear();goHomeE()};
+/* ----- the result sheet: one emote each way, the "good game" moment ----- */
+function emResDraw(pop){ // pop: the side (0 me, 1 the other) whose bubble has just arrived
+  var box=$('emRes'),r=EM.res;if(!box||!r)return;
+  function say(side,id){return '<span class="emsy '+(side?'fo':'me')+'">'+(id&&emOk(id)?'<span class="emb rs '+(side?'fo':'me')+(EM_BY[id].txt?' tx':'')+(pop===side?' go':' go still')+'">'+emBubble(id)+'</span>':'')+'</span>'}
+  var h=r.sent||r.shown?'<div class="emsay">'+say(0,r.sent)+say(1,r.shown)+'</div>':'';
+  if(!r.sent){
+    h+='<small>'+(r.bot?'დაემშვიდობე ბოტს':'დაემშვიდობე მოწინააღმდეგეს')+'</small><div class="emg">';
+    EM_RES.forEach(function(id){h+='<button type="button" class="emt" data-em="res:'+id+'" aria-label="'+EM_BY[id].n+'">'+emSvg(id)+'</button>'});
+    h+='</div>'+(!r.bot&&emOld(r.code)?'<small class="emold">მეგობარს ძველი ვერსია აქვს: ვერ დაინახავს.</small>':'');
+  }
+  box.innerHTML=h;
+}
+function emResShow(side,id){try{var r=EM.res;if(!r)return;if(side)r.shown=id;emResDraw(side)}catch(e){}}
+var openSheetE=openSheet;openSheet=function(html){if(!EM.keep)EM.res=null;openSheetE(html)};
+var closeSheetE=closeSheet;closeSheet=function(){EM.res=null;closeSheetE()};
+var resultSheetE=resultSheet;resultSheet=function(title,lines,R){
+  EM.keep=true;try{resultSheetE(title,lines,R)}finally{EM.keep=false}
+  EM.res=null;
+  try{
+    if(!EM.on)return;
+    var duel=!!R.duel,code=duel?String(R.code||(EM.last&&EM.last.code)||''):'';if(duel&&!code)return;
+    EM.res={bot:!duel,code:code,sent:'',got:'',shown:''};
+    var rv=$('sheet').querySelector('.rvs');if(rv&&rv.insertAdjacentHTML)rv.insertAdjacentHTML('afterend','<div id="emRes" class="emres"></div>');
+    if(!EM.b[0])emLayer();
+    emResDraw();
+    var b=EM.bot,r=EM.res;EM.bot=null;
+    if(!duel&&b&&!EM.mute&&title!=='ბრძოლა დატოვე'&&emRnd()<0.6)setTimeout(function(){if(EM.res===r&&EM.on){r.got='t_gg';EM.stat.botN++;b.said.push('end');emShow(1,emPick(['t_gg','gg']))}},reduce?300:1100);
+  }catch(e){}
+};
+/* ----- settings: the global switch, the picker of the 8 tray emotes; in the battle panel: mute the opponent for this match ----- */
+SICO.emo='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 100 20 10 10 0 000-20zM8.300 8.200a1.600 1.900 0 110 3.800 1.600 1.900 0 010-3.800zm7.400 0a1.600 1.900 0 110 3.800 1.600 1.900 0 010-3.800zM6.800 14h10.400a5.300 5.300 0 01-10.400 0z"/></svg>';
+SICO.pen='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 17.200V21h3.800L18 9.800 14.200 6zM20.700 7.100a1 1 0 000-1.400l-2.400-2.400a1 1 0 00-1.400 0L15.300 4.900l3.800 3.800z"/></svg>';
+var stMainE=stMain;stMain=function(){
+  var h=stMainE(),i=h.lastIndexOf('<div class="stg">');
+  var g='<div class="stg"><h4>ემოციები</h4>'+stRow('emo','ემოციები ბრძოლაში','გამორთვისას არც შენ აგზავნი და არც სხვისას ხედავ','<button type="button" class="sw'+(EM.on?' on':'')+'" role="switch" aria-checked="'+(EM.on?'true':'false')+'" aria-label="ემოციები" data-em="glob"><i></i></button>')+
+    '<button type="button" class="str nav" data-em="pick"><span class="sri">'+SICO.pen+'</span><span class="srt"><b>ჩემი 8 ემოცია</b><small>რომლები გამოჩნდეს ბრძოლაში</small></span><svg class="chv" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>';
+  return i<0?h+g:h.slice(0,i)+g+h.slice(i);
+};
+function emPickHtml(){
+  var h=stHead('ჩემი 8 ემოცია','main')+'<p class="empn">აირჩიე ადგილი ზემოთ, შემდეგ ემოცია ქვემოთ. ბრძოლაში ეს რვა გამოჩნდება.</p><div class="emsl" role="radiogroup" aria-label="ადგილები">';
+  state.emf.forEach(function(id,i){h+='<button type="button" role="radio" aria-checked="'+(i===EM.sel?'true':'false')+'" class="emt'+(i===EM.sel?' on':'')+'" data-em="slot:'+i+'" aria-label="ადგილი '+(i+1)+': '+EM_BY[id].n+'">'+emSvg(id)+'</button>'});
+  h+='</div><div class="stg emall"><h4>ყველა ემოცია</h4><div class="emgr">';
+  EM_LIST.forEach(function(e){if(!emHas(e.id))return;var k=state.emf.indexOf(e.id);h+='<button type="button" class="emt'+(k>=0?' in':'')+(EM.play===e.id?' emlive':'')+(e.txt?' wide':'')+'" data-em="put:'+e.id+'" aria-label="'+e.n+'">'+emSvg(e.id)+(k>=0?'<i>'+(k+1)+'</i>':'')+'</button>'});
+  h+='</div></div><button type="button" class="ghost" data-em="def">საწყისი ნაკრები</button>';
+  return h;
+}
+var setPageE=setPage;setPage=function(p){
+  if(p!=='emotes'){setPageE(p);return}
+  ST.page=p;var keep=0;try{keep=ST.last===p?$('sheet').scrollTop:0}catch(e){}
+  openSheet('<div class="stw st-emotes">'+emPickHtml()+'</div>');
+  try{$('sheet').scrollTop=keep}catch(e){}
+  ST.last=p;
+};
+function emAct(a){
+  var i,j,id;
+  if(a==='glob'){state.emo=state.emo===0?1:0;save();emModes();setPage('main');return}
+  if(a==='pick'){EM.sel=0;EM.play='';setPage('emotes');return}
+  if(a==='def'){state.emf=EM_DEF.slice();EM.sel=0;EM.play='';save();setPage('emotes');return}
+  if(a.indexOf('slot:')===0){EM.sel=clamp(a.slice(5)|0,0,7);EM.play='';setPage('emotes');return}
+  if(a.indexOf('put:')===0){
+    id=a.slice(4);if(!emOk(id))return;
+    i=EM.sel;j=state.emf.indexOf(id);
+    if(j>=0&&j!==i)state.emf[j]=state.emf[i]; // already in the tray: the two change places
+    state.emf[i]=id;if(j!==i)EM.sel=(i+1)%8;
+    EM.play=id;emNorm(state);save();emSnd(EM_BY[id].s);setPage('emotes');return;
+  }
+  if(a.indexOf('res:')===0){emSend(a.slice(4));return}
+}
+try{$('sheet').addEventListener('click',function(ev){var t=ev.target&&ev.target.closest?ev.target.closest('[data-em]'):null;if(t&&!t.disabled)emAct(t.getAttribute('data-em'))})}catch(e){}
+var bpDrawE=bpDraw;bpDraw=function(){
+  bpDrawE();
+  try{var box=$('bpTop');if(box&&EM.on)box.innerHTML+='<button type="button" class="bpr'+(EM.mute?' on':'')+'" data-em="mute" role="switch" aria-checked="'+(EM.mute?'true':'false')+'">'+EM_MUTE+'<b>ემოციების დადუმება</b><span class="sw'+(EM.mute?' on':'')+'"><i></i></span></button>'}catch(e){}
+};
+try{if(BP.el&&BP.el.addEventListener)BP.el.addEventListener('click',function(ev){var t=ev.target&&ev.target.closest?ev.target.closest('[data-em]'):null;if(t&&t.getAttribute('data-em')==='mute')emMute(!EM.mute)})}catch(e){}
+var emAfterSwapE=typeof afterSwap==='function'?afterSwap:null;if(emAfterSwapE)afterSwap=function(){emAfterSwapE();emNorm(state);emModes()};
+if(window.__duelTest)window.__emT={EM:EM,LIST:EM_LIST,BY:EM_BY,DEF:EM_DEF,send:emSend,show:emShow,act:emAct,mute:emMute,tray:emTray,norm:emNorm,modes:emModes,svg:emSvg,bubble:emBubble,DEFS:EM_DEFS,snd:emSnd,
+  startMatch:function(){startMatch()},resultSheet:function(a,b,c){resultSheet(a,b,c)},stMain:function(){return stMain()},pickHtml:emPickHtml,get mode(){return mode}};
 /*END-ALIVE-JS*/
 if(document.addEventListener){ // (the headless test documents have no events and no timers worth keeping alive)
   document.addEventListener('click',function(ev){
