@@ -576,7 +576,7 @@ body{background:#0e1638}
 <script>
 (function(){
 'use strict';
-var BUILD='4'; // bump on every release: packs are fetched with ?v=BUILD and open pages offer a reload when the server has a higher number
+var BUILD='5'; // bump on every release: packs are fetched with ?v=BUILD and open pages offer a reload when the server has a higher number
 var $=function(id){return document.getElementById(id)};
 /* first visit: heroes (models.json) and arena (arena.json) load behind a loading screen. m / a: 0 loading, 1 ready, -1 failed for good (plain shapes are used).
    A pack is put to use in one step and only on the menu, so a match never shows half-loaded art. Sounds load later on their own. */
@@ -776,11 +776,17 @@ var SH_TONE='uniform float uExp;\nvec3 tone(vec3 x){x*=uExp;x=clamp((x*(2.51*x+0
 var SH_LIT='uniform vec3 uKeyDir;uniform vec3 uKeyCol;uniform vec3 uSky;uniform vec3 uGnd;uniform vec3 uRim;uniform vec3 uTeam;\n'+
   'vec3 litD(vec3 n,float h){float nl=dot(n,uKeyDir);float d=smoothstep(-0.25,0.45,nl)*0.8+smoothstep(0.5,0.92,nl)*0.2;\n'+
   ' return (mix(uGnd,uSky,n.y*0.5+0.5)+uKeyCol*d)*mix(0.7,1.06,h);}\n'+
+  // a painted (textured) hero: the atlas already carries its own shading, so the light only models the form gently - same key, sky and ground colours
+  // as everyone else, but normalised so that a lit texel comes out close to its painted colour, and a softer shoulder instead of the filmic curve
+  '#ifdef PAINT\nvec3 litP(vec3 n,float h){float nl=dot(n,uKeyDir);float d=smoothstep(-0.35,0.6,nl)*0.85+smoothstep(0.55,0.95,nl)*0.15;\n'+
+  ' vec3 amb=mix(uGnd,uSky,n.y*0.5+0.5),full=uSky+uKeyCol;float nrm=1.0/max(max(full.r,full.g),full.b);\n'+
+  ' vec3 l=(amb+uKeyCol*d)*nrm;l=mix(vec3(dot(l,vec3(0.3,0.59,0.11))),l,0.6);return mix(vec3(PLO),vec3(PHI),l)*mix(0.9,1.03,h);}\n#endif\n'+
   'vec3 litA(vec3 n,vec3 v,float metal){float fr=1.0-max(dot(n,v),0.0);fr=fr*fr*fr;\n'+
   ' vec3 a=mix(uRim,uTeam,0.5)*fr*(0.3+0.7*clamp(n.y*0.7+0.5,0.0,1.0));\n'+
   ' vec3 hv=normalize(uKeyDir+v);float s=max(dot(n,hv),0.0);s*=s;s*=s;s*=s;s*=s;return a+uKeyCol*s*s*metal;}\n';
+var SH_PT='vec3 toneP(vec3 x){x*=mix(1.0,uExp,0.5);vec3 k=max(x-0.8,0.0);x=min(x,0.8)+k/(1.0+k*3.0);return pow(clamp(x,0.0,1.0),vec3(0.4545));}\n';
 var SH_HV='#include <common>\n#include <skinning_pars_vertex>\n'+
-  'uniform vec4 uUnit;\n#ifdef VC\nattribute vec3 color;\n#endif\n#ifdef TEXD\nvarying vec2 vUv;\n#endif\n'+
+  'uniform vec4 uUnit;\n#ifdef PAINT\n#define PLO 0.56\n#define PHI 1.17\n#endif\n#ifdef VC\nattribute vec3 color;\n#endif\n#ifdef TEXD\nvarying vec2 vUv;\n#endif\n'+
   'varying vec3 vCol;varying float vMet;\n#ifdef VLIT\nvarying vec3 vD;varying vec3 vA;\n'+SH_LIT+'#else\nvarying vec3 vN;varying vec3 vV;varying float vH;\n#endif\n'+
   'void main(){\n vec3 objectNormal=normal;\n #include <skinbase_vertex>\n #include <skinnormal_vertex>\n #include <begin_vertex>\n #include <skinning_vertex>\n'+
   ' vec4 wp=modelMatrix*vec4(transformed,1.0);\n vec3 wn=normalize(mat3(modelMatrix)*objectNormal);\n'+
@@ -789,13 +795,13 @@ var SH_HV='#include <common>\n#include <skinning_pars_vertex>\n'+
   ' float mx=max(c.r,max(c.g,c.b)),mn=min(c.r,min(c.g,c.b));vMet=smoothstep(0.34,0.1,(mx-mn)/(mx+0.001))*smoothstep(0.3,0.62,mx)*uUnit.z;\n'+
   ' float h=clamp((wp.y-uUnit.x)*uUnit.y,0.0,1.0);vec3 v=normalize(cameraPosition-wp.xyz);\n'+
   ' #ifdef TEXD\n vUv=uv;\n #endif\n'+
-  ' #ifdef VLIT\n vD=litD(wn,h);vA=litA(wn,v,vMet);\n #else\n vN=wn;vV=v;vH=h;\n #endif\n'+
+  ' #ifdef VLIT\n #ifdef PAINT\n vD=litP(wn,h);vA=litA(wn,v,vMet)*0.45;\n #else\n vD=litD(wn,h);vA=litA(wn,v,vMet);\n #endif\n #else\n vN=wn;vV=v;vH=h;\n #endif\n'+
   ' gl_Position=projectionMatrix*viewMatrix*wp;\n}\n';
 var SH_HF='uniform vec3 diffuse;uniform float uFlash;uniform float opacity;\n#ifdef TEXD\nuniform sampler2D tMap;varying vec2 vUv;\n#endif\n'+
-  'varying vec3 vCol;varying float vMet;\n'+SH_TONE+'#ifdef VLIT\nvarying vec3 vD;varying vec3 vA;\n#else\nvarying vec3 vN;varying vec3 vV;varying float vH;\n'+SH_LIT+'#endif\n'+
+  '#ifdef PAINT\n#define PLO 0.56\n#define PHI 1.17\n#endif\nvarying vec3 vCol;varying float vMet;\n'+SH_TONE+SH_PT+'#ifdef VLIT\nvarying vec3 vD;varying vec3 vA;\n#else\nvarying vec3 vN;varying vec3 vV;varying float vH;\n'+SH_LIT+'#endif\n'+
   'void main(){\n vec3 alb=vCol*diffuse*diffuse;\n #ifdef TEXD\n vec4 tx=texture2D(tMap,vUv);alb*=pow(tx.rgb,vec3(2.2));\n #endif\n'+
-  ' #ifdef VLIT\n vec3 c=alb*vD+vA;\n #else\n vec3 n=normalize(vN);\n #ifdef DSIDE\n if(!gl_FrontFacing)n=-n;\n #endif\n vec3 c=alb*litD(n,vH)+litA(n,normalize(vV),vMet);\n #endif\n'+
-  ' gl_FragColor=vec4(tone(c)+uFlash,opacity);\n}\n';
+  ' #ifdef VLIT\n vec3 c=alb*vD+vA;\n #else\n vec3 n=normalize(vN);\n #ifdef DSIDE\n if(!gl_FrontFacing)n=-n;\n #endif\n #ifdef PAINT\n vec3 c=alb*litP(n,vH)+litA(n,normalize(vV),vMet)*0.45;\n #else\n vec3 c=alb*litD(n,vH)+litA(n,normalize(vV),vMet);\n #endif\n #endif\n'+
+  ' #ifdef PAINT\n gl_FragColor=vec4(toneP(c)+uFlash,opacity);\n #else\n gl_FragColor=vec4(tone(c)+uFlash,opacity);\n #endif\n}\n';
 var SH_OV='#include <common>\n#include <skinning_pars_vertex>\nattribute vec3 onrm;uniform vec2 uVP;uniform float uOut;\n'+
   'void main(){\n vec3 objectNormal=onrm;\n #include <skinbase_vertex>\n #include <skinnormal_vertex>\n #include <begin_vertex>\n #include <skinning_vertex>\n'+
   ' vec4 wp=modelMatrix*vec4(transformed,1.0);\n vec4 cp=projectionMatrix*viewMatrix*wp;\n'+
@@ -806,7 +812,7 @@ var OUTC=[0x553000,0x680a12],OUTM={},TEAMR=[[0.95,0.6,0.12],[0.95,0.16,0.14]]; /
 // one material per unit mesh (own tint, flash and fade); the compiled program is shared by all of them
 function heroMat(hm,team,o){
   hm=hm||{};o=o||{};
-  var d={};if(hm.vc)d.VC='';if(hm.srgb)d.SRGBVC='';if(hm.tex)d.TEXD='';if(GFX.tier<2)d.VLIT='';if(o.side)d.DSIDE='';
+  var d={};if(hm.vc)d.VC='';if(hm.srgb)d.SRGBVC='';if(hm.tex)d.TEXD='';if(GFX.tier<2)d.VLIT='';if(o.side)d.DSIDE='';if(hm.paint)d.PAINT='';
   var tr=team===undefined?[0.55,0.55,0.6]:TEAMR[team];
   var u={uKeyDir:SHU.uKeyDir,uKeyCol:SHU.uKeyCol,uSky:SHU.uSky,uGnd:SHU.uGnd,uRim:SHU.uRim,uExp:SHU.uExp,
     uTeam:{value:new THREE.Vector3(tr[0],tr[1],tr[2])},uUnit:{value:new THREE.Vector4(0,0.6,hm.mt===undefined?1:hm.mt,0)},
@@ -976,7 +982,7 @@ function gfxApply(t){
   if(GR.wmat)GR.wmat.uniforms.uLow.value=t<2?1:0;
   if((was<2)!==(t<2)){ // lighting moves between the vertex and the pixel stage: the hero programs are rebuilt
     scene.traverse(function(n){var m=n.material;if(m&&m.userData&&m.userData.hero){if(t<2)m.defines.VLIT='';else delete m.defines.VLIT;m.needsUpdate=true}});
-    for(var k in LIB)if(LIB[k]&&LIB[k].scene)LIB[k].scene.traverse(function(n){var m=n.material;if(m&&m.userData&&m.userData.hero){if(t<2)m.defines.VLIT='';else delete m.defines.VLIT;m.needsUpdate=true}});
+    [LIB,MH].forEach(function(lib){for(var k in lib)if(lib[k]&&lib[k].scene)lib[k].scene.traverse(function(n){var m=n.material;if(m&&m.userData&&m.userData.hero){if(t<2)m.defines.VLIT='';else delete m.defines.VLIT;m.needsUpdate=true}})});
   }
   if(units)units.forEach(function(e){unitLook(e)});
   fit();if(GFX.paint)GFX.paint();
@@ -1481,6 +1487,35 @@ var LOOK={
   tariel:{m:'lion_pelt_hero',h:1.9,a:'m',mt:0.6},
   wolf:{m:'wolf',h:0.85,animal:1,run:1,mt:0,wt:0,pa:'bite'}
 };
+/* ----- Meshy heroes (build 5): AI-generated, textured, rigged models that replace the Polyfork heroes one by one.
+   Pack: models2.json = {v, heroes:{key:{glb (base64, no image inside), tex (data: URL of the base-colour atlas), meta}}}, built by
+   agents/meshy/tools (source: Meshy AI, Pro plan, customer-owned output). Each hero brings its own skeleton (Mixamo names without the
+   prefix) and its own clips, already named Idle / Walk / Run / Attack1 / Attack2 / Cast / Death; meta carries the height, the attack
+   window with the real hit time, the death window and the portrait pose. A hero that is missing here falls back to its Polyfork model
+   (LOOK), and that one to plain shapes. The texture is shared by every unit and portrait of the hero and is never disposed. ----- */
+var MH={};
+function meshyTex(url,cb){
+  var im=new Image();
+  im.onload=function(){
+    var src=im,t;
+    try{if(GFX.tier<2&&im.width>512){var c=document.createElement('canvas');c.width=c.height=512;c.getContext('2d').drawImage(im,0,0,512,512);src=c}}catch(e){src=im} // low tier: a quarter of the texture memory
+    t=new THREE.Texture(src);t.flipY=false;t.wrapS=t.wrapT=THREE.ClampToEdgeWrapping;t.magFilter=THREE.LinearFilter;t.minFilter=THREE.LinearMipmapLinearFilter;t.generateMipmaps=true;
+    try{t.anisotropy=Math.min(4,renderer.capabilities.getMaxAnisotropy())}catch(e){}
+    t.needsUpdate=true;cb(t);
+  };
+  im.onerror=function(){cb(null)};im.src=url;
+}
+function meshyLib(k,g,meta,tex){
+  var by={},mesh=null;g.animations.forEach(function(c){by[c.name]=c});
+  g.scene.updateMatrixWorld(true);
+  g.scene.traverse(function(n){
+    if(!n.isSkinnedMesh)return;mesh=n;
+    smoothNormals(n.geometry,SMOOTH,true); // the model's own normals are kept; this only adds the welded ones that push the outline out
+    n.material=heroMat({vc:0,srgb:0,tex:tex,mt:meta.mt||0,paint:1},undefined,{side:meta.side?1:0});n.frustumCulled=false});
+  if(!mesh||!by.Idle||!(meta.height>0))throw new Error('hero '+k);
+  return {scene:g.scene,by:by,height:meta.height,minY:meta.minY||0,len:meta.height*0.3,wid:meta.height*0.5,meta:meta,loc:null,tex:tex,
+    L:{h:meta.h||1.6,a:meta.a||'m',wt:meta.wt,mt:meta.mt||0,run:by.Run&&by.Walk?1:0}};
+}
 var UPPER=/^(Spine|Neck|Head|LeftShoulder|LeftArm|LeftForeArm|LeftHand|RightShoulder|RightArm|RightForeArm|RightHand)/;
 function hClips(src){ // the shared humanoid clips, hips track scaled to this hero's leg length
   if(src.hc)return src.hc;
@@ -1515,18 +1550,20 @@ function outlineFor(root,team){
   list.forEach(function(n){var q=new THREE.SkinnedMesh(n.geometry,outMat(team||0));q.bind(n.skeleton,n.bindMatrix);q.frustumCulled=false;q.userData.ol=1;q.visible=GFX.tier>=2;n.add(q)});
 }
 function makeModel(type,team){
-  var L=LOOK[type],src=L&&LIB[L.m],rs=L&&L.rider?LIB[L.rider]:null;
-  if(!src||!THREE.SkeletonUtils||(L.rider&&!rs)||((!L.animal||L.rider)&&!(HCLIPS&&HCLIPS.Idle)))return makePrim(type,team);
+  var M=THREE.SkeletonUtils?MH[type]:null,L=M?M.L:LOOK[type],src=M||(L&&LIB[L.m]),rs=L&&L.rider?LIB[L.rider]:null;
+  if(!M&&(!src||!THREE.SkeletonUtils||(L.rider&&!rs)||((!L.animal||L.rider)&&!(HCLIPS&&HCLIPS.Idle))))return makePrim(type,team);
   var h=L.h*HS,s=h/src.height,g=new THREE.Group(),w=new THREE.Group(),o=THREE.SkeletonUtils.clone(src.scene),d=T[type];
   o.scale.setScalar(s);o.position.y=-src.minY*s;w.add(o);g.add(w);
-  var mixer=new THREE.AnimationMixer(o),c=L.animal?src.by:hClips(src),sp=d?d.speed:0.7,wt=L.wt===undefined?1:L.wt;
+  var mixer=new THREE.AnimationMixer(o),c=M||L.animal?src.by:hClips(src),sp=d?d.speed:0.7,wt=L.wt===undefined?1:L.wt;
   var ud={mixer:mixer,inner:w,animal:!!L.animal,h:h,s:s,t:Math.random()*6,fly:!!(d&&d.fly),wings:null,rm:null,ra:null,rt:0,dth:false,die:null,dieA:null,dT:0,
     A:[],idle:null,walk:null,run:null,atk:[],st:0,k:0,n:0,T:0,rec:0,R:0.4,wl:0,wo:0,pa:L.pa||null,ww:d?windW(type):0.3,W:WCL[wt],wt:wt,sp:sp,b:0,
-    ph:Math.random(),vs:0,px:null,pz:0,yaw:null,yv:0,bank:0,fl:0,fpx:0,fpz:-1,pf:0,lean:0,kick:0,sw:false,add:[],bn:{},loc:null,cast:L.a==='c'};
+    ph:Math.random(),vs:0,px:null,pz:0,yaw:null,yv:0,bank:0,fl:0,fpx:0,fpz:-1,pf:0,lean:0,kick:0,sw:false,add:[],bn:{},loc:null,cast:L.a==='c',
+    own:!!M,dw:M&&M.meta.die||null,cmin:M?0.34:0.5,ab:M&&M.meta.aback||0};
+  if(M&&M.meta.ww&&d)ud.ww=Math.min(M.meta.ww,d.rate*0.5);
   function act(clip){if(!clip)return null;var a=mixer.clipAction(clip);a.timeScale=0;a.play();a.setEffectiveWeight(0);var r={a:a,w:0,tw:0,d:clip.duration};ud.A.push(r);return r}
   ud.idle=act(c[L.clip||'Idle']);
   if(L.clip)ud.walk=ud.idle;else{ud.walk=act(c.Walk)||act(c.Run)||ud.idle;if(L.run&&c.Run&&c.Walk)ud.run=act(c.Run)}
-  if(!L.animal)(L.a==='c'?['Cast']:(L.run?['Attack2','Attack1']:['Attack1'])).forEach(function(n){var r=act(c[n]);if(r){r.cl=ACL[n];ud.atk.push(r)}});
+  if(!L.animal)(M?(L.a==='c'&&c.Cast?['Cast']:['Attack1','Attack2']):(L.a==='c'?['Cast']:(L.run?['Attack2','Attack1']:['Attack1']))).forEach(function(n){var r=act(c[n]);if(r){r.cl=M&&M.meta.acl&&M.meta.acl[n]||ACL[n]||[0,r.d*0.4,r.d];ud.atk.push(r)}});
   if(!L.animal&&c.Death){ud.dieA=act(c.Death);ud.die=function(){ud.dth=true;ud.dT=0}}
   o.traverse(function(n){if(n.isBone&&!ud.bn[n.name])ud.bn[n.name]=n});
   // stride of the walk and run clips (twice the swing of a foot), measured once per model: it ties the cycle to the ground speed
@@ -1612,7 +1649,7 @@ function animate(ud,e,dt){
   if(ud.walk&&ud.walk!==ud.idle){
     var st=(ud.loc.w||0.55*ud.walk.d/1.333/ud.s*h)*ud.s,du=ud.walk.d;
     if(ud.run){st+=((ud.loc.r||st*2.2/ud.s)*ud.s-st)*ud.b;du+=(ud.run.d-du)*ud.b}
-    var cyc=clamp(ud.vs/(st||1),0.5/du,1.7/du),p0=ud.ph;
+    var cyc=clamp(ud.vs/(st||1),ud.cmin/du,1.7/du),p0=ud.ph;
     if(pose)ud.ph=0.02;else if(mv||ud.walk.w>0.02||(ud.run&&ud.run.w>0.02))ud.ph=(ud.ph+cyc*dt)%1;
     ud.walk.a.time=ud.ph*ud.walk.d;if(ud.run)ud.run.a.time=ud.ph*ud.run.d;
     if(mv&&ud.wt===2&&!reduce&&!ud.fly&&((p0<0.5&&ud.ph>=0.5)||ud.ph<p0)){ // a heavy foot comes down
@@ -1641,6 +1678,7 @@ function animate(ud,e,dt){
   }else{ // people: weight goes back before the blow and into it
     var spn=B.Spine1||B.Spine;
     if(ud.cast){rx+=-0.1*wp+0.16*kk;pz+=(-0.03*wp-0.05*kk)*h;if(spn)spn.rotateX(-0.14*wp+0.2*kk)}
+    else if(ud.own){var aw=0;for(i=0;i<ud.atk.length;i++)aw+=ud.atk[i].w;pz-=ud.ab*h*Math.min(1,aw)}
     else{pz+=(-0.05*wp+0.11*kk)*h;rx+=-0.04*wp+0.07*kk;if(spn)spn.rotateX(-0.1*wp+0.1*kk)}
     if(f>0){if(spn)spn.rotateX(0.3*f*ud.fpz);if(B.Head)B.Head.rotateX(0.2*f*ud.fpz)}
   }
@@ -1656,12 +1694,27 @@ function animDead(ud,dt){
   var r=ud.dieA,i;if(!r)return;
   for(i=0;i<ud.add.length;i++)ud.add[i][0].quaternion.copy(ud.add[i][1]);
   ud.dT+=dt;for(i=0;i<ud.A.length;i++)ud.A[i].tw=0;r.tw=1;animW(ud,dt,0.09);
-  r.a.time=Math.min(r.d*0.52,0.12+ud.dT*1.55);ud.mixer.update(dt);
+  if(ud.dw){var q=Math.min(1,ud.dT/(ud.dw[2]*0.72));r.a.time=ud.dw[0]+(ud.dw[1]-ud.dw[0])*q}
+  else r.a.time=Math.min(r.d*0.52,0.12+ud.dT*1.55);
+  ud.mixer.update(dt);
   for(i=0;i<ud.add.length;i++)ud.add[i][1].copy(ud.add[i][0].quaternion);
 }
 function loadModels(){
   if(!THREE.GLTFLoader||!THREE.SkeletonUtils||!window.fetch){art.m=-1;artStep();return}
-  var ld=new THREE.GLTFLoader(),L2={},H2=null;
+  var ld=new THREE.GLTFLoader(),L2={},H2=null,M2={},st1=0,got1=false,got2=false,in1=false,in2=false; // st1: models.json 0 loading, 1 ready, -1 failed
+  /* The loading screen waits for models.json only, as before. models2.json (the Meshy heroes) is normally there first, because it is
+     smaller, and then both are put to use in one step. If it is late it is put to use when it arrives - on the menu only, like every pack. */
+  function put(){
+    art.pendM=function(){
+      var k,L,ch=false;
+      if(got1&&!in1){in1=ch=true;for(k in L2)LIB[k]=L2[k];if(H2)HCLIPS=H2;
+        for(k in LOOK){L=LOOK[k];if(LIB[L.m]&&T[k]&&(!L.rider||LIB[L.rider])&&(L.animal&&!L.rider||HCLIPS))T[k].ph=L.h*HS*(L.rider?1.3:1)}}
+      if(got2&&!in2){in2=ch=true;for(k in M2)MH[k]=M2[k]}
+      for(k in MH)if(T[k])T[k].ph=MH[k].L.h*HS;
+      if(ch){buildPortraits();gfxBench();art.m=1;art.shown=null}
+    };
+    artFlush();
+  }
   var MTL={};for(var lk in LOOK){if(LOOK[lk].mt!==undefined)MTL[LOOK[lk].m]=LOOK[lk].mt}
   function bytes(b64){var bin=atob(b64),n=bin.length,u=new Uint8Array(n);for(var i=0;i<n;i++)u[i]=bin.charCodeAt(i);return u.buffer}
   getPack('models.json').then(function(r){if(!r.ok)throw new Error('http '+r.status);art.pm=0.15;artStep();return r.json()}).then(function(pack){
@@ -1669,12 +1722,7 @@ function loadModels(){
     if(!left)throw new Error('empty');art.pm=0.4;artStep();
     function done(){
       if(--left>0){art.pm=0.4+0.6*(1-left/keys.length);artStep();return}
-      art.pendM=function(){ // the whole pack at once, on the menu only; artStep() then redraws the menu with the new portraits
-        var k;for(k in L2)LIB[k]=L2[k];if(H2)HCLIPS=H2;
-        for(k in LOOK){var L=LOOK[k];if(LIB[L.m]&&T[k]&&(!L.rider||LIB[L.rider])&&(L.animal&&!L.rider||HCLIPS))T[k].ph=L.h*HS*(L.rider?1.3:1)}
-        buildPortraits();gfxBench();art.m=1;art.shown=null;
-      };
-      artFlush();
+      st1=1;got1=true;put();
     }
     keys.forEach(function(k){
       try{ld.parse(bytes(pack[k]),'',function(g){
@@ -1689,8 +1737,23 @@ function loadModels(){
         done();
       },done)}catch(e){done()}
     });
-  }).catch(function(){if(art.m===0){art.m=-1;artStep()}});
+  }).catch(function(){st1=-1;if(got2)put();else if(art.m===0){art.m=-1;artStep()}});
+  // the Meshy heroes: geometry and clips as a GLB, the atlas as a data: image (decoded by the browser itself, no blob: fetch needed)
+  getPack('models2.json').then(function(r){if(!r.ok)throw new Error('http '+r.status);return r.json()}).then(function(pack){
+    var hs=pack&&pack.heroes||{},keys=Object.keys(hs),left=keys.length,any=false;
+    if(!left)return;
+    function done(){if(--left>0||!any)return;got2=true;if(st1!==0)put()}
+    keys.forEach(function(k){
+      var h=hs[k];
+      try{if(!T[k]||!h||!h.glb||!h.tex||!h.meta){done();return}
+        meshyTex(h.tex,function(tx){
+          if(!tx){done();return}
+          try{ld.parse(bytes(h.glb),'',function(g){try{M2[k]=meshyLib(k,g,h.meta,tx);any=true}catch(e){tx.dispose()}done()},function(){tx.dispose();done()})}catch(e){tx.dispose();done()}
+        })}catch(e){done()}
+    });
+  }).catch(function(){});
 }
+
 
 // card portraits, drawn from the same 3D models
 var PORTRAIT={};
@@ -1706,9 +1769,12 @@ function buildPortraits(){
     var cam=new THREE.PerspectiveCamera(30,1,0.1,50),tn=Math.tan(15*Math.PI/180);
     ALL.forEach(function(k){
       if(T[k].spell)return;
-      var m=makeModel(k,0),L=LOOK[k],h=T[k].ph||1.5,cy,span;ps.add(m);
+      var m=makeModel(k,0),L=LOOK[k],h=T[k].ph||1.5,cy,span,M=m.userData.own?MH[k]:null,psz=M?264:176;ps.add(m);
+      if(pc.width!==psz){pr.setSize(psz,psz,false);U.uVP.value.set(psz,psz);U.uOut.value=1.7*psz/176}
+      if(M&&m.userData.idle){m.userData.idle.a.time=M.meta.pt||0;m.userData.mixer.update(0)}
       m.traverse(function(n){if(n.userData.ol)n.visible=true;else if(n.material&&n.material.userData&&n.material.userData.hero)n.material.uniforms.uUnit.value.set(0,1/h,n.material.uniforms.uUnit.value.z,0)});
-      if(m.userData.mixer&&L&&!L.animal){m.rotation.y=0.42;cy=h*0.71;span=h*0.66}      // people: head to hips, so the face and gear read at thumbnail size
+      if(M){m.rotation.y=M.meta.pyaw===undefined?0.42:M.meta.pyaw;cy=h*(M.meta.pcy||0.73);span=h*(M.meta.pspan||0.62)}
+      else if(m.userData.mixer&&L&&!L.animal){m.rotation.y=0.42;cy=h*0.71;span=h*0.66}      // people: head to hips, so the face and gear read at thumbnail size
       else if(m.userData.mixer&&L){m.rotation.y=0.95;span=Math.max(h,LIB[L.m].len*L.h*HS/LIB[L.m].height*0.82)*1.08;cy=h*0.5}
       else{m.rotation.y=0.45;cy=h*0.5;span=h*1.18}
       var dist=span/2/tn;cam.position.set(0,cy+dist*0.16,dist);cam.lookAt(0,cy,0);
@@ -2449,8 +2515,8 @@ function stepDead(dt){
   for(var j=dead.length-1;j>=0;j--){
     var c=dead[j],k,i,f;c.t+=dt;
     var ud=c.model.userData,hd=c.hd===undefined?(ud.yaw===null||ud.yaw===undefined?0:ud.yaw)+Math.PI:c.hd,sl=1-Math.pow(1-Math.min(1,c.t/0.45),2);
-    if(c.clip){k=Math.min(1,c.t/1.2);f=Math.max(0,(c.t-0.8)/0.4);animDead(ud,dt);
-      ud.yaw+=wrapA(hd+Math.PI-ud.yaw)*Math.min(1,dt*9);c.model.rotation.y=ud.yaw; // the clip falls on its back: turned so that this is away from the blow
+    if(c.clip){var dl=ud.dw?ud.dw[2]:1.2,fw=ud.dw&&ud.dw[3]>0;k=Math.min(1,c.t/dl);f=Math.max(0,(c.t-dl+0.4)/0.4);animDead(ud,dt);
+      ud.yaw+=wrapA(hd+(fw?0:Math.PI)-ud.yaw)*Math.min(1,dt*9);c.model.rotation.y=ud.yaw; // the clip falls on its back: turned so that this is away from the blow
       c.g.position.set(c.x+Math.sin(hd)*0.3*sl,-f*f*0.25,c.z+Math.cos(hd)*0.3*sl)}
     else if(c.live){k=Math.min(1,c.t/0.95);f=Math.max(0,(c.t-0.55)/0.4);var fk=Math.min(1,c.t/0.34),bo=c.t>0.34?Math.exp(-(c.t-0.34)*9)*Math.abs(Math.sin((c.t-0.34)*16))*0.16:0;
       ud.inner.rotation.z=c.side*(fk*fk*1.5-bo);ud.inner.position.y=Math.sin(fk*Math.PI)*0.12*ud.h+Math.abs(ud.inner.rotation.z)*0.12*ud.h;
