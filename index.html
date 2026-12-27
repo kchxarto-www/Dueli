@@ -1440,6 +1440,54 @@ body.rm #hgate,body.rm #hgate .hgp::after,body.rm .hstage.hld::before{animation:
 #shade:not([hidden]) #sheet{animation:f4sheet .22s cubic-bezier(.2,1,.3,1)}
 @keyframes f4sheet{0%{transform:translateY(20px);opacity:.5}100%{transform:none;opacity:1}}
 /*END-FIX4-CSS*/
+/*CONTENT1-CSS*/
+/* ===== content pass 1: card type word, wing badge, drawn card art, trophy unlock rows, tutorial ===== */
+.c1p{position:relative;display:block;width:100%;max-width:64px;line-height:0}
+.c1p img,.c1p svg{width:100%;max-width:none}
+svg.c1a{padding:0!important;border-radius:10px}
+.c1ty{position:absolute;left:2px;top:2px;font:800 7.5px/1 var(--body);font-style:normal;padding:2px 3.5px 2.5px;border-radius:5px;background:rgba(10,18,48,.74);color:#fff;white-space:nowrap;pointer-events:none;text-shadow:none}
+.c1ty.t-sp{background:#b82f93}.c1ty.t-bl{background:#86632f}
+.c1ty.big{position:static;display:inline-block;flex:0 0 auto;max-width:max-content;align-self:center;font-size:11px;padding:3px 8px 4px;border-radius:8px;vertical-align:middle}
+.airb{position:absolute;left:2px;bottom:2px;width:14px;height:14px;display:block;line-height:0;pointer-events:none;filter:drop-shadow(0 1px 1px rgba(0,0,0,.45))}
+.airb svg{width:14px!important;height:14px!important;max-width:none!important;padding:0!important;background:none!important;border-radius:0!important;display:block;opacity:1!important}
+.card .airb{left:50%;bottom:auto;top:44px;margin-left:-27px}
+.airl{position:relative;display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;color:#bfe1ff;white-space:nowrap}
+.airl .airb,#airWarn .airb,li .airb,p .airb{position:static;display:inline-block;vertical-align:-2px;filter:none}
+#airWarn{color:#ffd9a0;font-weight:700}
+img.c1baq{filter:hue-rotate(205deg) saturate(.85) brightness(.92)}
+.tile.locked img.c1baq{filter:grayscale(1) brightness(.75)}
+.hstage.c1st{cursor:default}
+.hstage.c1st .hsi{position:absolute;left:0;right:0;top:0;bottom:0;display:grid;place-items:center;opacity:1}
+.hstage.c1st .hsi svg.c1a,.hstage .c1big svg.c1a{width:auto;height:76%;aspect-ratio:1;max-height:170px;border-radius:22px;box-shadow:0 10px 26px rgba(0,0,0,.4),inset 0 0 0 3px rgba(255,255,255,.35)}
+.hstage.c1st .hsp{display:none}
+.road .step.c1row{padding-top:5px;padding-bottom:5px;margin-left:18px;font-size:12.5px}
+.road .step.c1row .n{min-width:14px;color:#7df0b0;font-weight:800}
+.road .step.c1row img,.road .step.c1row svg.c1a{width:34px;height:34px}
+.road .step.c1row:not(.done) img,.road .step.c1row:not(.done) svg.c1a{filter:grayscale(.85) brightness(.8)}
+.road .step.c1row .lgat{font-size:11.5px;color:rgba(255,255,255,.8)}
+.grid.c1new{margin:6px 0 10px}
+.hgp svg.c1a{padding:0}
+/* tutorial */
+#tutB{position:fixed;left:12px;right:12px;z-index:6;pointer-events:none;display:flex;flex-direction:column;align-items:center}
+#tutB.dn{bottom:calc(196px + env(safe-area-inset-bottom))}
+#tutB.up{top:calc(128px + env(safe-area-inset-top));flex-direction:column-reverse}
+#tutB.free{bottom:calc(206px + env(safe-area-inset-bottom))}
+#tutB span{display:block;max-width:420px;background:#fff8e6;color:#1b2452;border-radius:16px;padding:10px 14px;font-size:14px;line-height:1.38;font-weight:600;text-align:center;box-shadow:0 6px 18px rgba(0,0,0,.45),0 0 0 2px #ffd53f;text-wrap:balance}
+#tutB span b{color:#b3261e}
+#tutB i{font-style:normal;color:#ffd53f;font-size:18px;line-height:1;text-shadow:0 2px 4px rgba(0,0,0,.5);animation:tutbob 1s ease-in-out infinite}
+#tutB.free i{display:none}
+#tutSkip{position:fixed;right:10px;top:calc(58px + env(safe-area-inset-top));z-index:7;border:0;border-radius:999px;padding:9px 14px;min-height:36px;font:700 12.5px var(--body);color:#fff;background:rgba(8,12,34,.78);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.4)}
+@keyframes tutbob{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
+@keyframes tutpulse{0%,100%{box-shadow:0 0 0 3px #ffd53f,0 0 18px rgba(255,213,63,.8)}50%{box-shadow:0 0 0 6px #ffd53f,0 0 30px rgba(255,213,63,1)}}
+.card.tuthi{opacity:1!important;animation:tutpulse 1s ease-in-out infinite;transform:translateY(-6px)}
+.card.tutdim{opacity:.32!important;filter:grayscale(.6)}
+body.tut-s1 .hand .card,body.tut-s4 .hand .card{opacity:.32;filter:grayscale(.6)}
+body.tut-s1 .energy{border-radius:10px;animation:tutpulse 1s ease-in-out infinite;background:rgba(255,213,63,.14)}
+body.tut-on #hint{min-height:0}
+@media (max-width:339px){#tutB span{font-size:13px;padding:8px 10px}#tutB.dn{bottom:calc(184px + env(safe-area-inset-bottom))}}
+@media (max-height:600px){#tutB.dn{bottom:calc(176px + env(safe-area-inset-bottom))}#tutB.up{top:calc(104px + env(safe-area-inset-top))}}
+@media (prefers-reduced-motion:reduce){#tutB i,.card.tuthi,body.tut-s1 .energy{animation:none}.card.tuthi{box-shadow:0 0 0 5px #ffd53f}body.tut-s1 .energy{box-shadow:0 0 0 4px #ffd53f}}
+/*END-CONTENT1-CSS*/
 </style>
 <div id="boot" role="status" aria-live="polite"><div class="bootbox"><h1 class="dg" aria-label="DidGori: Legends of Georgia"><svg class="dgw" viewBox="0 0 264 70" aria-hidden="true"><defs><linearGradient id="dgG" gradientUnits="userSpaceOnUse" x1="0" y1="8" x2="0" y2="60"><stop offset="0" stop-color="#fff08a"/><stop offset=".5" stop-color="#ffd53f"/><stop offset="1" stop-color="#ff9a1f"/></linearGradient><linearGradient id="dgW" gradientUnits="userSpaceOnUse" x1="0" y1="8" x2="0" y2="60"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#dfe6ff"/></linearGradient></defs><g class="lt" style="--i:0" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M8 10V58M8 10h9a24 24 0 0 1 0 48H8" stroke="#0f0d4a" stroke-width="15" transform="translate(0 4.500)"/><path d="M8 10V58M8 10h9a24 24 0 0 1 0 48H8" stroke="#1c1a7a" stroke-width="15"/><path d="M8 10V58M8 10h9a24 24 0 0 1 0 48H8" stroke="url(#dgW)" stroke-width="9"/></g><g class="lt" style="--i:1" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M59 29V58" stroke="#0f0d4a" stroke-width="15" transform="translate(0 4.500)"/><path d="M59 29V58" stroke="#1c1a7a" stroke-width="15"/><path d="M59 29V58" stroke="url(#dgW)" stroke-width="9"/><path class="dgd" d="M59 6l2.600 5.400 5.400 2.600-5.400 2.600-2.600 5.400-2.600-5.400-5.400-2.600 5.400-2.600z" fill="#ffd53f" stroke="#1c1a7a" stroke-width="2.600" stroke-linejoin="round"/></g><g class="lt" style="--i:2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M72 45a13 13 0 1 0 26 0a13 13 0 1 0-26 0M98 10V58" stroke="#0f0d4a" stroke-width="15" transform="translate(0 4.500)"/><path d="M72 45a13 13 0 1 0 26 0a13 13 0 1 0-26 0M98 10V58" stroke="#1c1a7a" stroke-width="15"/><path d="M72 45a13 13 0 1 0 26 0a13 13 0 1 0-26 0M98 10V58" stroke="url(#dgW)" stroke-width="9"/></g><g class="lt" style="--i:3" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M157 17A24 24 0 1 0 164 34H149" stroke="#0f0d4a" stroke-width="15" transform="translate(0 4.500)"/><path d="M157 17A24 24 0 1 0 164 34H149" stroke="#1c1a7a" stroke-width="15"/><path d="M157 17A24 24 0 1 0 164 34H149" stroke="url(#dgG)" stroke-width="9"/></g><g class="lt" style="--i:4" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M181 45a13 13 0 1 0 26 0a13 13 0 1 0-26 0" stroke="#0f0d4a" stroke-width="15" transform="translate(0 4.500)"/><path d="M181 45a13 13 0 1 0 26 0a13 13 0 1 0-26 0" stroke="#1c1a7a" stroke-width="15"/><path d="M181 45a13 13 0 1 0 26 0a13 13 0 1 0-26 0" stroke="url(#dgG)" stroke-width="9"/></g><g class="lt" style="--i:5" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M225 33V58M225 45a13 13 0 0 1 13-13" stroke="#0f0d4a" stroke-width="15" transform="translate(0 4.500)"/><path d="M225 33V58M225 45a13 13 0 0 1 13-13" stroke="#1c1a7a" stroke-width="15"/><path d="M225 33V58M225 45a13 13 0 0 1 13-13" stroke="url(#dgG)" stroke-width="9"/></g><g class="lt" style="--i:6" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M256 29V58" stroke="#0f0d4a" stroke-width="15" transform="translate(0 4.500)"/><path d="M256 29V58" stroke="#1c1a7a" stroke-width="15"/><path d="M256 29V58" stroke="url(#dgG)" stroke-width="9"/><path class="dgd" d="M256 6l2.600 5.400 5.400 2.600-5.400 2.600-2.600 5.400-2.600-5.400-5.400-2.600 5.400-2.600z" fill="#fff6dc" stroke="#1c1a7a" stroke-width="2.600" stroke-linejoin="round"/></g></svg><span class="dgs">Legends of Georgia</span><span class="dgk">საქართველოს ლეგენდები</span></h1><p class="dgc" id="bootCopy">© 2026 Koshki Games · k.chkharto</p><p id="bootTxt">იტვირთება გმირები და არენა…</p><div class="track"><div id="bootBar" style="width:4%"><span id="bootRun" aria-hidden="true"></span></div></div><p id="bootPct">0%</p><button type="button" class="ghost" id="bootSkip" hidden>მენიუში შესვლა</button></div></div>
 <div id="glLost" role="alert" hidden><div class="bootbox"><p><b>გრაფიკა გაითიშა.</b> ასე ხდება, როცა გვერდი დიდხანს იყო დაფარული და ტელეფონმა მეხსიერება გაათავისუფლა.</p><button type="button" class="big" id="glReload">გვერდის გადატვირთვა</button></div></div>
@@ -1451,7 +1499,7 @@ body.rm #hgate,body.rm #hgate .hgp::after,body.rm .hstage.hld::before{animation:
 <script>
 (function(){
 'use strict';
-var BUILD='11'; // bump on every release: packs are fetched with ?v=BUILD and open pages offer a reload when the server has a higher number
+var BUILD='12'; // bump on every release: packs are fetched with ?v=BUILD and open pages offer a reload when the server has a higher number
 var $=function(id){return document.getElementById(id)};
 /* first visit: heroes (models.json) and arena (arena.json) load behind a loading screen. m / a: 0 loading, 1 ready, -1 failed for good (plain shapes are used).
    A pack is put to use in one step and only on the menu, so a match never shows half-loaded art. Sounds load later on their own. */
@@ -1494,17 +1542,17 @@ var T={
     tip:'<b>ჩასაფრება.</b> პირველი დარტყმა სამმაგი ზიანია.'},
   qursha:{name:'ყურშა',rar:'c',cost:3,hp:720,dmg:90,rate:0.8,range:0.8,speed:1.1,swim:true,hunt:true,ph:1.2,
     tip:'<b>ნახტომი.</b> მდინარეზე ხიდის გარეშე გადახტება და ჯერ მსროლელებს ესხმის თავს.'},
-  mze:{name:'მზეთუნახავი',rar:'c',cost:4,hp:520,dmg:35,rate:1,range:3,speed:0.7,heal:70,
+  mze:{name:'მზეთუნახავი',rar:'c',cost:3,hp:440,dmg:35,rate:1,range:3,speed:0.7,heal:55,
     tip:'<b>მზის სხივი.</b> ყველაზე დაჭრილ მოკავშირეს ახლოს წამში 70-ით კურნავს.'},
   aragveli:{name:'არაგველები',rar:'c',cost:4,hp:300,dmg:60,rate:1,range:1.3,speed:0.7,count:3,last:1.5,
     tip:'<b>ბოლომდე.</b> სამი შუბოსანი; ბოლო დარჩენილი 50%-ით უფრო ძლიერად ურტყამს.'},
   tsiqara:{name:'წიქარა',rar:'c',cost:4,hp:880,dmg:160,rate:1.5,range:0.9,speed:0.85,charge:true,ph:1.3,
     tip:'<b>გაქანება.</b> გარბენის შემდეგ პირველი დარტყმა ორმაგია და მტერს უკან აგდებს.'},
-  ochokochi:{name:'ოჩოკოჩი',rar:'c',cost:4,hp:880,dmg:205,rate:1.8,range:0.9,speed:0.55,thorns:25,ph:1.9,
+  ochokochi:{name:'ოჩოკოჩი',rar:'c',cost:5,hp:1250,dmg:230,rate:1.8,range:0.9,speed:0.55,thorns:25,ph:1.9,
     tip:'<b>მკერდის ცული.</b> ვინც ახლოდან ურტყამს, ყოველ დარტყმაზე 25 ზიანს იღებს.'},
   natsar:{name:'ნაცარქექია',rar:'e',cost:3,hp:420,dmg:55,rate:1,range:0.8,speed:0.7,trick:true,
     tip:'<b>ტყუილი.</b> ერთხელ, ახლომდებარე ყველაზე ძლიერ მტერს 4 წამით თავის მხარეზე გადაიბირებს.'},
-  rashi:{name:'რაში',rar:'e',cost:3,hp:600,dmg:85,rate:1,range:0.8,speed:1.1,fly:true,towersOnly:true,ph:1.5,
+  rashi:{name:'რაში',rar:'e',cost:3,hp:720,dmg:105,rate:1,range:0.8,speed:1.1,fly:true,towersOnly:true,noPull:true,ph:1.5,
     tip:'<b>გადაფრენა.</b> მდინარეს და გმირებს ზემოდან უვლის და პირდაპირ კოშკზე მიდის.'},
   kaji:{name:'ქაჯი',rar:'e',cost:4,hp:340,dmg:180,rate:2.8,range:3.6,speed:0.6,splash:0.8,ph:1.85,
     tip:'<b>ქაჯური შელოცვა.</b> შორიდან ისვრის შელოცვას: ერთად მდგომ ყველა მტერს 180 ზიანს აყენებს.'},
@@ -1512,37 +1560,56 @@ var T={
     tip:'<b>ოქროს ისარი.</b> ყოველი მესამე ისარი ორმაგი ზიანია და გვერდით მდგომებსაც ხვდება.'},
   ochopintre:{name:'ოჩოპინტრე',rar:'e',cost:4,hp:880,dmg:75,rate:1.1,range:0.9,speed:0.7,summon:6,ph:1.9,
     tip:'<b>ტყის ძახილი.</b> ყოველ 6 წამში მგელს იძახებს.'},
-  paskunji:{name:'ფასკუნჯი',rar:'e',cost:4,hp:520,dmg:0,rate:1,range:0,speed:0.85,heal:45,aoe:2.5,fly:true,ph:1.2,
+  paskunji:{name:'ფასკუნჯი',rar:'e',cost:3,hp:440,dmg:0,rate:1,range:0,speed:0.85,heal:38,aoe:2.5,fly:true,ph:1.2,
     tip:'<b>ბუმბული.</b> დაფრინავს და გარშემო ყველა მოკავშირეს წამში 45-ით კურნავს.'},
-  mindia:{name:'მინდია',rar:'e',cost:4,hp:520,dmg:40,rate:1,range:3,speed:0.7,heal:90,cleanse:true,
+  mindia:{name:'მინდია',rar:'e',cost:4,hp:520,dmg:40,rate:1,range:3,speed:0.7,heal:70,cleanse:true,
     tip:'<b>ბუნების ენა.</b> ერთ მოკავშირეს წამში 90-ით კურნავს და შხამს უხსნის.'},
   avtandil:{name:'ავთანდილი',rar:'e',cost:4,hp:700,dmg:95,rate:1.1,range:3.8,speed:0.9,mobile:true,
     tip:'<b>სვლაში სროლა.</b> ისვრის გაუჩერებლად, სიარულის დროს.'},
   pridon:{name:'ფრიდონი',rar:'e',cost:4,hp:840,dmg:124,rate:1.1,range:1.2,speed:0.75,swim:true,water:true,
     tip:'<b>წყლის შვილი.</b> მდინარეს ნებისმიერ ადგილას კვეთს; წყალთან 20%-ით მეტ ზიანს აყენებს.'},
-  gvel:{name:'გველეშაპი',rar:'e',cost:4,spell:true,radius:1.8,
+  gvel:{name:'გველეშაპი',rar:'e',cost:4,spell:true,radius:1.8,spU:320,spT:130,burnDps:30,burnDur:3,delay:0.32,
     tip:'<b>ცეცხლის ქროლვა.</b> შელოცვა: გმირებს 320, კოშკებს 130 ზიანი; მიწა 3 წამი იწვის.'},
-  devi:{name:'დევი',rar:'e',cost:5,hp:3200,dmg:110,rate:1.5,range:0.7,speed:0.45,towersOnly:true,giant:true,enrage:true,ph:2.3,
+  devi:{name:'დევი',rar:'e',cost:5,hp:3400,dmg:135,rate:1.5,range:0.7,speed:0.45,towersOnly:true,giant:true,enrage:true,ph:2.3,
     tip:'<b>მეორე თავი.</b> მხოლოდ კოშკებზე მიდის; სიცოცხლის ნახევარზე 30%-ით სწრაფად ურტყამს.'},
   kherkh:{name:'ხერხეულიძეები',rar:'e',cost:6,hp:210,dmg:40,rate:1,range:0.8,speed:0.75,count:9,bros:true,ph:1.2,
     tip:'<b>ძმობა.</b> ცხრა ძმა; ყოველი დაცემული დანარჩენებს 10%-ით მეტ ზიანს აძლევს.'},
-  medea:{name:'მედეა',rar:'l',cost:4,hp:340,dmg:34,rate:1.3,range:3.2,speed:0.65,poison:true,
+  medea:{name:'მედეა',rar:'l',cost:5,hp:400,dmg:34,rate:1.3,range:3.2,speed:0.65,poison:true,
     tip:'<b>კოლხური შხამი.</b> მოწამლული მტერი 5 წამი სიცოცხლეს კარგავს. <b>მონუსხვა.</b> შხამით მოკლული მტერი 6 წამით მის მხარეზე დგება.'},
   amirani:{name:'ამირანი',rar:'l',cost:5,hp:950,dmg:122,rate:1.2,range:0.9,speed:0.7,fury:true,revive:true,ph:1.9,
     tip:'<b>ჯაჭვის რისხვა.</b> რაც ნაკლები სიცოცხლე აქვს, მით უფრო ძლიერად ურტყამს. <b>მიჯაჭვული არ კვდება.</b> ერთხელ დგება 30% სიცოცხლით.'},
-  kopala:{name:'კოპალა',rar:'l',cost:5,hp:1070,dmg:145,rate:1.3,range:0.9,speed:0.65,bolt:6,slayer:true,
+  kopala:{name:'კოპალა',rar:'l',cost:5,hp:1000,dmg:145,rate:1.3,range:0.9,speed:0.65,bolt:6,slayer:true,
     tip:'<b>ლახტის ელვა.</b> ყოველ 6 წამში ელვა 180 ზიანით, გადადის 3 მტერზე. <b>დევთა მმუსვრელი.</b> გოლიათებს ორმაგად აზიანებს.'},
   saakadze:{name:'სააკაძე',rar:'l',cost:5,hp:1220,dmg:145,rate:1.2,range:0.9,speed:0.7,aura:3,ph:1.75,
     tip:'<b>დიდი მოურავი.</b> ახლომდებარე მოკავშირეებს 25%-ით მეტი ზიანი აქვთ. <b>შეტევის ნიშანი.</b> ისინი 15%-ით უფრო სწრაფად მოძრაობენ.'},
   gorgasali:{name:'გორგასალი',rar:'l',cost:5,hp:1260,dmg:160,rate:1.3,range:0.9,speed:0.7,fear:2,siege:1.5,ph:1.85,
     tip:'<b>მგლის თავი.</b> გამოსვლისას ახლომდებარე მტრები 2 წამით უკან იხევენ. <b>ციხეთა ამღები.</b> კოშკებს 50%-ით მეტ ზიანს აყენებს.'},
-  tariel:{name:'ტარიელი',rar:'l',cost:6,hp:1530,dmg:210,rate:1.3,range:0.9,speed:0.7,rage:true,bro:true,ph:1.9,
+  tariel:{name:'ტარიელი',rar:'l',cost:6,hp:1400,dmg:190,rate:1.3,range:0.9,speed:0.7,rage:true,bro:true,ph:1.9,
     tip:'<b>ვეფხის რისხვა.</b> მოკლული მტრის შემდეგ 5 წამი 30%-ით სწრაფად ურტყამს. <b>ძმადნაფიცი.</b> ავთანდილთან ან ფრიდონთან ერთად სამივეს 15%-ით მეტი ზიანი აქვს.'},
+  setkva:{name:'სეტყვა',rar:'c',cost:2,spell:true,sp:'hail',radius:1.7,delay:0.5,spU:190,spT:54,
+    tip:'<b>სეტყვა.</b> შელოცვა: გმირებს 190, კოშკებს 54 ზიანი. წვრილ ჯგუფს ერთიანად ცელავს.'},
+  khorumi:{name:'ხორუმი',rar:'c',cost:2,spell:true,sp:'buff',radius:2.2,delay:0.3,spU:0,spT:0,dur:8,rateMul:0.6,spd:1.35,
+    tip:'<b>საბრძოლო ცეკვა.</b> შელოცვა: წრეში მოხვედრილი შენი გმირები 8 წამი 40%-ით უფრო სწრაფად ურტყამენ და 35%-ით უფრო სწრაფად მოძრაობენ.'},
+  zamtari:{name:'ზამთრის სუნთქვა',rar:'e',cost:3,spell:true,sp:'freeze',radius:1.8,delay:0.4,spU:60,spT:0,dur:4,
+    tip:'<b>ზამთრის სუნთქვა.</b> შელოცვა: მტრის გმირებსა და კოშკებს 4 წამით ყინავს და გმირებს 60 ზიანს აყენებს.'},
+  riskhva:{name:'ზეცის რისხვა',rar:'e',cost:6,spell:true,sp:'bolt',radius:2,delay:1.2,spU:620,spT:240,stun:0.5,
+    tip:'<b>მეხი.</b> შელოცვა: გმირებს 620, კოშკებს 240 ზიანი; გმირებს ნახევარი წამით აშეშებს. ჩამოვარდნას 1.2 წამი სჭირდება.'},
+  svkoshki:{name:'სვანური კოშკი',rar:'e',cost:4,hp:900,dmg:70,rate:1,range:4.5,speed:0,bld:true,life:30,air:true,ph:2.6,
+    tip:'<b>შენობა.</b> 30 წამი დგას და ახლოს მოსულ მტერს ესვრის, მფრინავსაც. დევი ჯერ მას ესხმის.'},
+  qokhi:{name:'მწყემსის ქოხი',rar:'c',cost:4,hp:800,dmg:0,rate:1,range:0,speed:0,bld:true,life:40,spawn:'nagazi',every:6,last:1,ph:1.6,
+    tip:'<b>შენობა.</b> 40 წამი დგას და ყოველ 6 წამში ნაგაზს უშვებს. დანგრევისას კიდევ ერთი გამოდის.'},
+  nagazi:{name:'ნაგაზი',rar:'c',cost:1,hp:260,dmg:55,rate:0.8,range:0.7,speed:1.1,ph:1.0,
+    tip:'<b>ერთგული.</b> იაფი და სწრაფი მეცხვარე ძაღლი: კარგია მარტო დარჩენილი მსროლელის წინააღმდეგ.'},
+  baqbaq:{name:'ბაყბაყ-დევი',rar:'e',cost:7,hp:2900,dmg:130,rate:1.8,range:0.8,speed:0.42,giant:true,sweep:0.9,regen:20,ph:3.0,
+    tip:'<b>მრავალთავა.</b> ერთი მოქნევით ყველა ახლომდგომ მტერს ურტყამს. <b>თავები ისევ ამოსდის.</b> წამში 20 სიცოცხლეს იბრუნებს.'},
+  orbi:{name:'ორბი',rar:'e',cost:4,hp:520,dmg:95,rate:1.1,range:0.8,speed:1,fly:true,air:true,ph:1.2,
+    tip:'<b>ჰაერის მტაცებელი.</b> დაფრინავს და ურტყამს მიწაზეც და ჰაერშიც. მიწაზე მდგომი ახლო მებრძოლები ვერ წვდებიან.'},
   wolf:{name:'მგელი',hp:260,dmg:55,rate:0.8,range:0.7,speed:1,ph:1.0}
 };
 var ALL=['chinka','khut','komble','aluda','ali','qursha','mze','aragveli','tsiqara','ochokochi',
   'natsar','rashi','kaji','dali','ochopintre','paskunji','mindia','avtandil','pridon','gvel','devi','kherkh',
-  'medea','amirani','kopala','saakadze','gorgasali','tariel'];
+  'medea','amirani','kopala','saakadze','gorgasali','tariel',
+  'setkva','khorumi','zamtari','riskhva','svkoshki','qokhi','nagazi','baqbaq','orbi'];
 var STARTER=['chinka','khut','komble','aluda','ali','qursha','mze','aragveli'];
 var UNLOCK={2:'tsiqara',3:'ochokochi',4:'natsar',5:'gvel',6:'kaji',7:'dali',8:'devi',9:'rashi',10:'paskunji',11:'ochopintre',12:'mindia',13:'avtandil',14:'pridon',15:'kherkh'};
 var LEG=['medea','amirani','kopala','saakadze','gorgasali','tariel'];
@@ -1551,6 +1618,8 @@ var ODDS={w:[70,24,5,1],s:[40,35,20,5],g:[10,30,40,20]}, GOLD={w:[20,50],s:[100,
 var CASE={w:'ხის ქეისი',s:'ვერცხლის ქეისი',g:'ოქროს ქეისი'};
 var UPS={c:[10,20,40,80],e:[4,8,15,30],l:[2,4,8,15]}, UPG=[100,300,800,2000];
 var FIRE='<svg viewBox="0 0 34 34" aria-hidden="true"><path d="M17 3c2 6 9 8 9 16a9 9 0 01-18 0c0-4 2-6 4-8 0 3 1 4 2 4 1-4 0-8 3-12z" fill="#ff8a3d"/><path d="M17 16c1 3 4 4 4 7a4 4 0 01-8 0c0-3 3-4 4-7z" fill="#ffe08a"/></svg>';
+var UNLOCK_TR={50:'setkva',100:'nagazi',150:'khorumi',200:'svkoshki',275:'zamtari',350:'orbi',425:'qokhi',500:'riskhva',700:'baqbaq'};
+function unlockTr(k){for(var t in UNLOCK_TR)if(UNLOCK_TR[t]===k)return +t;return 0}
 function unlockLevel(k){for(var l in UNLOCK)if(UNLOCK[l]===k)return +l;return 0}
 
 /* ================= saved progress ================= */
@@ -1603,7 +1672,7 @@ function giveWin(){ // xp, win count, case; returns summary lines
   save();return lines;
 }
 /* a case always holds gold and common hero cards; epic cards and a legendary hero come by chance */
-var CASEDEF={w:{gold:[20,50],c:[6,2],e:[1,1,25],leg:1},s:{gold:[100,200],c:[18,3],e:[4,1,100],leg:5},g:{gold:[400,600],c:[45,4],e:[12,2,100],leg:20}};
+var CASEDEF={w:{gold:[20,50],c:[8,2],e:[1,1,25],leg:1},s:{gold:[100,200],c:[24,3],e:[5,1,100],leg:5},g:{gold:[400,600],c:[60,4],e:[16,2,100],leg:20}};
 function openCase(t){
   if(!state.cases[t])return null;
   state.cases[t]--;state.pity++;
@@ -2976,7 +3045,7 @@ var WPB={
 };
 // scale = share of the hero's height per unit of the mesh; mt = metal glint; mz = muzzle in mesh units; rot = default turn in weapon space (degrees)
 var WPD={sword:{s:0.4,mt:1,rot:[-25,0,0]},sabre:{s:0.4,mt:1,rot:[-25,0,0]},dagger:{s:0.4,mt:1,rot:[-25,0,0]},spear:{s:0.92,mt:0.6,rot:[-20,0,0]},trident:{s:0.92,mt:0.6,rot:[-20,0,0]},
-  club:{s:0.5,mt:0.15,rot:[-12,0,0]},mace:{s:0.46,mt:0.8,rot:[-20,0,0]},bow:{s:0.7,mt:0,mz:[0,0,0.05]},icestaff:{s:0.82,mt:0.5,mz:[0,0.56,0],rot:[-50,0,0]},woodstaff:{s:0.86,mt:0,mz:[0.05,0.52,0.07],rot:[-50,0,0]}};
+  club:{s:0.5,mt:0.15,rot:[-12,0,0]},mace:{s:0.46,mt:0.8,rot:[-20,0,0]},bow:{s:0.62,mt:0,mz:[0,0,0.05]},icestaff:{s:0.82,mt:0.5,mz:[0,0.56,0],rot:[-50,0,0]},woodstaff:{s:0.86,mt:0,mz:[0.05,0.52,0.07],rot:[-50,0,0]}};
 function wpGeo(t){
   if(WPN.g[t])return WPN.g[t];
   var B={p:[],c:[]};WPB[t](B);
@@ -3015,49 +3084,102 @@ function wpBowRig(m){
     }),mt=wpMat(0),R={s:[new THREE.Mesh(sg,mt),new THREE.Mesh(sg,mt)],a:new THREE.Mesh(ag,mt),p:0,v:new THREE.Vector3()};
   R.s[0].frustumCulled=R.s[1].frustumCulled=R.a.frustumCulled=false;
   R.a.rotation.x=Math.PI/2;R.a.visible=false; // +Y of the part lies along the bow's +Z: the arrow points where the bow shoots
-  m.add(R.s[0]);m.add(R.s[1]);m.add(R.a);wpBow(R,null,null,0);return R;
+  m.add(R.s[0]);m.add(R.s[1]);m.add(R.a);wpBow(R,null,null,0,0);return R;
 }
 var WPY=null;
-function wpBow(R,ud,e,dt){
-  var want=0,i,nz,sd,L;
+/* The bow in the shot (content pass 1, after the owner's report "the bow slides in the hand"). The Meshy clips are real archery clips
+   (bow arm out, string hand to the cheek), so the bow now follows the hands themselves:
+   - its grip is the middle of the bow hand (wpPalm: the centre of the vertices that hand carries), not the wrist, and never leaves it;
+   - while the string is drawn its line is the line from the string hand to the bow hand: the nock sits in the string hand and the arrow
+     lies from there over the grip; before and after the draw the belly looks where the rules aim (e.face), upright;
+   - the string hand is followed only while the arrow is on the string; at the release the string snaps back.
+   R.w = how far the bow has gone over to the hands (0..1), R.nz = the nock's place on the bow's -Z axis, in mesh units. */
+function wpBow(R,ud,e,dt,dl){
+  var want=0,i,nz,sd,L,w;
   if(e&&ud){if(e.show)want=e.show.on?(e.show.draw||0):0;else if(ud.st===1)want=ud.wp||0}
   R.p=want>=R.p?want:Math.max(want,R.p-dt*18); // the string comes back with the wind-up and snaps forward when the shot leaves
-  nz=BOWZ-BOWPULL*R.p;WPY=WPY||new THREE.Vector3(0,1,0);
+  w=R.p<=0?0:(R.p>=0.6?1:R.p/0.6);w=w*w*(3-2*w);R.w=w;
+  nz=dl>0?BOWZ+(-dl-BOWZ)*w:BOWZ-BOWPULL*R.p;if(nz>BOWZ)nz=BOWZ;if(nz<-0.95)nz=-0.95;R.nz=nz;WPY=WPY||new THREE.Vector3(0,1,0);
   for(i=0;i<2;i++){sd=i?-1:1;R.v.set(0,-sd*BOWT,nz-BOWZ);L=R.v.length();
     R.s[i].position.set(0,sd*BOWT,BOWZ);R.s[i].scale.set(1,L,1);R.s[i].quaternion.setFromUnitVectors(WPY,R.v.multiplyScalar(1/L))}
-  R.a.position.set(0,0,nz);R.a.visible=want>0&&R.p>0.06;
+  R.a.position.set(0,0,nz);R.a.scale.set(1,clamp((0.09-nz)/0.66,0.8,1.5),1);R.a.visible=want>0&&R.p>0.06; // the point always lies just past the grip
+}
+// the middle of each hand in that hand bone's own space (the rig has no finger bones: the hand is one bone and its mesh)
+function wpPalm(M){
+  if(M.palm)return M.palm;
+  var o={},mesh=null,V=new THREE.Vector3();M.palm=o;
+  try{
+    M.scene.traverse(function(n){if(n.isSkinnedMesh&&!mesh&&n.skeleton&&n.geometry.attributes.skinIndex)mesh=n});
+    if(mesh){
+      var si0=mesh.geometry.attributes.skinIndex;
+      var G4=[si0.getX,si0.getY,si0.getZ,si0.getW];
+      var ge=mesh.geometry,ps=ge.attributes.position,si=ge.attributes.skinIndex,sw=ge.attributes.skinWeight,bs=mesh.skeleton.bones,bi=mesh.skeleton.boneInverses;
+      [['L','LeftHand'],['R','RightHand']].forEach(function(q){
+        var b=-1,i,j,n=0,c=new THREE.Vector3();for(i=0;i<bs.length;i++)if(bs[i].name===q[1])b=i;if(b<0)return;
+        for(i=0;i<ps.count;i++)for(j=0;j<4;j++)if(G4[j].call(si,i)===b&&G4[j].call(sw,i)>0.6){V.fromBufferAttribute(ps,i).applyMatrix4(mesh.bindMatrix).applyMatrix4(bi[b]);c.add(V);n++}
+        if(n>=3)o[q[0]]=c.multiplyScalar(1/n);
+      });
+    }
+  }catch(e){}
+  return o;
 }
 function wpAttach(ud,M,team){
   var W=M.meta.wp,G=M.meta.grip||{},i;
   for(i=0;i<W.length;i++){try{
     var w=W[i],D=WPD[w.t];if(!D||!WPB[w.t])continue;
     var bone=ud.bn[w.bone||(w.hand==='L'?'LeftHand':'RightHand')];if(!bone)continue;
-    var bow=w.t==='bow',gr=!w.bone&&G[w.hand||'R'],hold=new THREE.Group(),geo=wpGeo(w.t),m=new THREE.Mesh(geo,wpMat(D.mt)),sc=(w.s||D.s)*M.height,r=bow?[0,0,0]:(w.rot||D.rot||[0,0,0]),of=w.off||[0,0,0];
+    var bow=w.t==='bow',gr=!w.bone&&G[w.hand||'R'],pm=bow&&!gr?wpPalm(M):null,hold=new THREE.Group(),geo=wpGeo(w.t),m=new THREE.Mesh(geo,wpMat(D.mt)),sc=(w.s||D.s)*M.height,r=bow?[0,0,0]:(w.rot||D.rot||[0,0,0]),of=w.off||[0,0,0];
     if(gr){hold.position.set(gr[0],gr[1],gr[2]);hold.quaternion.set(gr[3],gr[4],gr[5],gr[6])}
+    else if(pm&&pm[w.hand==='L'?'L':'R'])hold.position.copy(pm[w.hand==='L'?'L':'R']);
     m.scale.setScalar(sc);m.rotation.set(r[0]*RAD,r[1]*RAD,r[2]*RAD);m.position.set(of[0]*sc,of[1]*sc,of[2]*sc);m.frustumCulled=false;
     var q=new THREE.Mesh(geo,outMat(team||0,true));q.frustumCulled=false;q.userData.ol=1;q.visible=GFX.tier>=2;m.add(q);
     hold.add(m);bone.add(hold);
     var P={hold:hold,m:m,bone:bone,t:w.t,qg:hold.quaternion.clone(),qm:m.quaternion.clone().invert(),qr:WPR[w.t]&&!w.bone?wpBasis(WPR[w.t][0],WPR[w.t][1],w.hand==='L'?1:-1):null,qa:bow?wpBasis(WPA[0],WPA[1],1):null,bow:null};
-    if(bow)P.bow=wpBowRig(m);
+    if(bow){P.bow=wpBowRig(m);P.dh=ud.bn[w.hand==='L'?'RightHand':'LeftHand']||null;P.dp=pm&&pm[w.hand==='L'?'R':'L']||null}
     (ud.wps=ud.wps||[]).push(P);
     if(D.mz&&!ud.mz){var z=new THREE.Object3D();z.position.set(D.mz[0],D.mz[1],D.mz[2]);m.add(z);ud.mz=z}
   }catch(e){}}
 }
 function wpAim(ud){} // (build 9's bow turn; the carriage below does it now)
-var WQ1=null,WQ2=null,WQ3=null,WQ4=null;
+var WQ1=null,WQ2=null,WQ3=null,WQ4=null,WV1=null,WV2=null,WV3=null,WV4=null,WV5=null,WM1=null,WM2=null;
 function wpPose(ud,e,dt){
-  var i,n,P,ka=0,kd=ud.dieA?ud.dieA.w:0,k,top=ud.inner;
-  if(!WQ1){WQ1=new THREE.Quaternion();WQ2=new THREE.Quaternion();WQ3=new THREE.Quaternion();WQ4=new THREE.Quaternion();WPY=WPY||new THREE.Vector3(0,1,0)}
+  var i,n,P,ka=0,kd=ud.dieA?ud.dieA.w:0,k,top=ud.inner,dl,df,w,ks,by=0;
+  if(!WQ1){WQ1=new THREE.Quaternion();WQ2=new THREE.Quaternion();WQ3=new THREE.Quaternion();WQ4=new THREE.Quaternion();WPY=WPY||new THREE.Vector3(0,1,0);
+    WV1=new THREE.Vector3();WV2=new THREE.Vector3();WV3=new THREE.Vector3();WV4=new THREE.Vector3();WV5=new THREE.Vector3();WM1=new THREE.Matrix4();WM2=new THREE.Matrix4()}
   for(i=0;i<ud.atk.length;i++)ka+=ud.atk[i].w;ka=ka>1?1:ka;ka=ka*ka*(3-2*ka);kd=kd>1?1:kd;
   for(i=0;i<ud.wps.length;i++){P=ud.wps[i];if(!P.qr)continue;
     WQ1.copy(P.bone.quaternion);for(n=P.bone.parent;n&&n!==top;n=n.parent)WQ1.premultiply(n.quaternion); // the hand's turn in the body's space
-    WQ2.copy(P.qr);
-    if(P.bow){if(ka>0){WQ3.copy(P.qa);if(e&&ud.yaw!==null)WQ3.premultiply(WQ4.setFromAxisAngle(WPY,wrapA(e.face-ud.yaw)));WQ2.slerp(WQ3,ka)}k=kd}
+    WQ2.copy(P.qr);dl=0;
+    if(P.bow){
+      if(ka>0){
+        df=(e&&ud.yaw!==null&&ud.yaw!==undefined?wrapA(e.face-ud.yaw):0)-(ud.by||0);WV3.set(Math.sin(df),0,Math.cos(df)); // where the rules aim, in the body's space
+        w=P.bow.w||0;by=0;
+        if(P.dh&&P.dp&&w>0){ // both hands, in the body's space: the grip (WV1) and the string hand (WV2)
+          top.updateMatrixWorld(true);WM1.copy(top.matrixWorld).invert();
+          WV1.copy(P.hold.position).applyMatrix4(P.bone.matrixWorld).applyMatrix4(WM1);
+          WV2.copy(P.dp).applyMatrix4(P.dh.matrixWorld).applyMatrix4(WM1);
+          WV2.y-=0.02*ud.h; // the fingers that hold the string are the lower part of the fist
+          WV4.subVectors(WV1,WV2);k=WV4.length();
+          if(k>1e-4){
+            WM2.multiplyMatrices(WM1,P.m.matrixWorld);ks=WV5.setFromMatrixScale(WM2).x||1;dl=k/ks;
+            WV4.multiplyScalar(1/k);
+            // an archer stands side-on: the body turns (ud.by, about its own axis) until the line of the two hands is the line of the aim
+            if(WV4.dot(WV3)>0.2){by=clamp(wrapA(df+(ud.by||0)-Math.atan2(WV4.x,WV4.z)),-0.7,0.7)*w;WV3.lerp(WV4,w).normalize()} // (a string hand in front of the bow hand is not a draw: the bow keeps its aim)
+            else dl=0;
+          }
+        }
+        WV4.set(0,1,0);WV5.crossVectors(WV4,WV3);
+        if(WV5.lengthSq()>1e-6){WV5.normalize();WV4.crossVectors(WV3,WV5);WQ3.setFromRotationMatrix(WM2.makeBasis(WV5,WV4,WV3))}else WQ3.copy(P.qa);
+        WQ2.slerp(WQ3,ka);
+      }
+      ud.by=(ud.by||0)+((ka>0?by:0)-(ud.by||0))*Math.min(1,dt*14);if(Math.abs(ud.by)<1e-4)ud.by=0;top.rotation.y=ud.by;
+      k=kd;
+    }
     else k=ka>kd?ka:kd;
     WQ1.invert().multiply(WQ2).multiply(P.qm); // hold = hand^-1 * wanted * mesh^-1
     if(k>=0.999)WQ1.copy(P.qg);else if(k>0.001)WQ1.slerp(P.qg,k);
     P.hold.quaternion.copy(WQ1);
-    if(P.bow)wpBow(P.bow,ud,e,dt);
+    if(P.bow)wpBow(P.bow,ud,e,dt,dl);
   }
 }
 // where a shot leaves a unit: the bow, the staff head or the casting hand of a Meshy hero; otherwise (and in any doubt) the middle of the unit
@@ -3424,7 +3546,7 @@ function guestNo(m){
   energy[0]=Math.min(EN_MAX,energy[0]+T[p.k].cost);
   var i=queue[0].lastIndexOf(p.k);
   if(i>=0){queue[0].splice(i,1);if(hand[0][p.slot]===p.drew){queue[0].unshift(p.drew);hand[0][p.slot]=p.k}else queue[0].unshift(p.k)}
-  selected=-1;aim.on=false;renderHand();$('hint').innerHTML='<b>'+T[p.k].name+'</b> დაგიბრუნდა: '+(m.w===2?'კავშირი გაწყდა, სანამ მასპინძელი მიიღებდა.':(m.w===1?'მასპინძლის თვლით ეს ბარათი ჯერ ხელში არ გქონდა.':'მასპინძელთან ენერგია არ გეყო.'));
+  selected=-1;aim.on=false;renderHand();$('hint').innerHTML='<b>'+T[p.k].name+'</b> დაგიბრუნდა: '+(m.w===3?'იქ შენობა ვერ დაიდგმება.':m.w===2?'კავშირი გაწყდა, სანამ მასპინძელი მიიღებდა.':(m.w===1?'მასპინძლის თვლით ეს ბარათი ჯერ ხელში არ გქონდა.':'მასპინძელთან ენერგია არ გეყო.'));
 }
 var reduce=!!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion:reduce)').matches);
 function clamp(v,a,b){return v<a?a:(v>b?b:v)}
@@ -4116,6 +4238,7 @@ function hurtUnit(u,amt,src){
 function hurtTower(t,amt){
   if(mode!=='play'||!t.alive)return;
   t.hp-=amt;t.shake=0.22;
+  if(t.hp<=0&&C1.sp>=0)c1SpellTower(t);
   if(t.hp<=0){t.hp=0;t.alive=false;if(t.king)finish()}
 }
 function crowns(team){var n=0,king=false;towers.forEach(function(t){if(t.team!==team&&!t.alive){n++;if(t.king)king=true}});return king?3:n}
@@ -4131,16 +4254,16 @@ function goal(u,px,pz){
 function moveTo(u,px,pz,dt){
   var p=goal(u,px,pz),dx=p[0]-u.x,dz=p[1]-u.z,d=Math.sqrt(dx*dx+dz*dz);
   if(d<0.02)return;
-  var st=Math.min(d,T[u.type].speed*(u.buffS?1.15:1)*dt);
+  var st=Math.min(d,T[u.type].speed*(u.buffS?1.15:1)*(u.khor>0?T.khorumi.spd:1)*dt);
   u.x+=dx/d*st;u.z+=dz/d*st;if(!u.lk)u.face=Math.atan2(dx,dz);u.moving=true;u.run+=st;
 }
 function knock(u,e,amt){
-  if(T[e.type].giant||e.hp<=0)return;
+  if(T[e.type].giant||T[e.type].bld||e.hp<=0)return;e.tl=null;
   var dx=e.x-u.x,dz=e.z-u.z,d=Math.sqrt(dx*dx+dz*dz)||1;e.x+=dx/d*amt;e.z+=dz/d*amt;
 }
 function attack(u,tu,tt){
   var d=T[u.type],dmg=d.dmg*u.mul,foe=1-u.team,tx=tu?tu.x:tt.x,tz=tu?tu.z:tt.z,rate=d.rate,push=0,wide=false;
-  u.shots++;u.swing=0.5;u.face=Math.atan2(tx-u.x,tz-u.z);
+  u.shots++;u.swing=0.5;u.face=Math.atan2(tx-u.x,tz-u.z);if(!d.heal&&!C1.noLock)u.tl=tu||tt;
   if(u.buffD)dmg*=1.25;
   if(u.bro)dmg*=1.15;
   if(d.fury)dmg*=1+(1-u.hp/u.max);
@@ -4154,7 +4277,7 @@ function attack(u,tu,tt){
   if(d.slayer&&tu&&T[tu.type].giant)dmg*=2;
   if(d.siege&&tt)dmg*=d.siege;
   if(d.enrage&&u.hp<u.max/2)rate*=0.7;
-  if(u.rage>0)rate*=0.7;
+  if(u.rage>0)rate*=0.7;if(u.khor>0)rate*=T.khorumi.rateMul;
   u.cd=rate;u.run=0;
   var fy=d.fly?1.9:1.0;
   var so=isRanged(u.type)?shotFrom(u,fy):null;
@@ -4166,7 +4289,8 @@ function attack(u,tu,tt){
   }
   if(tu){
     hurtUnit(tu,dmg,u);
-    if(d.poison)tu.poison=5;
+    if(d.poison&&!T[tu.type].bld)tu.poison=5;
+    if(d.sweep)units.forEach(function(e){if(e!==tu&&e.team===foe&&e.hp>0&&!T[e.type].fly&&dist(e.x,e.z,tx,tz)<=d.sweep)hurtUnit(e,dmg,u)});
     if(push)knock(u,tu,push);
     if(wide)units.forEach(function(e){if(e!==tu&&e.team===foe&&e.hp>0&&dist(e.x,e.z,tx,tz)<=1.2)hurtUnit(e,dmg,u)});
   }else hurtTower(tt,dmg);
@@ -4176,8 +4300,12 @@ function stepUnit(u,dt){
   u.moving=false;u.aim=0;u.lk=0;
   if(u.poison>0){u.poison-=dt;u.hp-=25*dt;if(u.hp<=0)return}
   if(u.deploy>0){u.deploy-=dt;if(u.frozen>0)u.frozen-=dt;if(u.deploy<=0&&d.fear){units.forEach(function(e){if(e.team!==u.team&&e.hp>0&&!(e.deploy>0)&&dist(e.x,e.z,u.x,u.z)<=3)e.fear=d.fear});ringFx(u.x,u.z,3,0xffe08a)}return}
+  if(u.khor>0)u.khor-=dt;
+  if(d.regen&&u.hp<u.max)u.hp=Math.min(u.max,u.hp+d.regen*u.mul*dt);
+  if(d.bld){bldStep(u,d,dt);return}
   if(u.rage>0)u.rage-=dt;
-  if(u.frozen>0){u.frozen-=dt;return}
+  if(u.frozen>0){u.frozen-=dt;u.tl=null;return}
+  if(u.fear>0)u.tl=null;
   if(u.fear>0){u.fear-=dt;moveTo(u,u.x,u.team?-8.5:8.5,dt);return}
   u.cd-=dt;
   if(d.summon){u.sT-=dt;if(u.sT<=0){u.sT=d.summon;spawnOne(u.team,'wolf',clamp(u.x+0.5,-4.9,4.9),u.z,u.mul,null).lane=u.lane;ringFx(u.x+0.5,u.z,0.6,0x7fe0b0)}}
@@ -4194,36 +4322,41 @@ function stepUnit(u,dt){
   }}
   if(d.trick&&!u.used){
     var tb=null;
-    for(i=0;i<units.length;i++){e=units[i];if(e.team===foe&&e.hp>0&&!e.charm&&!e.borrowed&&dist(e.x,e.z,u.x,u.z)<=3&&(!tb||e.max>tb.max))tb=e}
+    for(i=0;i<units.length;i++){e=units[i];if(e.team===foe&&e.hp>0&&!e.charm&&!e.borrowed&&!T[e.type].bld&&dist(e.x,e.z,u.x,u.z)<=3&&(!tb||e.max>tb.max))tb=e}
     if(tb){u.used=true;tb.charm=4;tb.team=u.team;tb.fear=0;ringFx(tb.x,tb.z,1,0xffe36b)}
   }
   if(d.heal&&u.cd<=0){
     if(d.aoe){
       var any=false;
-      for(i=0;i<units.length;i++){e=units[i];if(e!==u&&e.team===u.team&&e.hp>0&&e.hp<e.max&&dist(e.x,e.z,u.x,u.z)<=d.aoe){e.hp=Math.min(e.max,e.hp+d.heal*u.mul);any=true}}
+      for(i=0;i<units.length;i++){e=units[i];if(e!==u&&e.team===u.team&&e.hp>0&&e.hp<e.max&&!T[e.type].bld&&dist(e.x,e.z,u.x,u.z)<=d.aoe){e.hp=Math.min(e.max,e.hp+d.heal*u.mul);any=true}}
       if(any){u.cd=d.rate;ringFx(u.x,u.z,d.aoe,0x7fe0b0);nev(['h',u.x,u.z,d.aoe]);healL(u.x,u.z,d.aoe)}
     }else{
       var best=null,worst=1;
       for(i=0;i<units.length;i++){e=units[i];
-        if(e!==u&&e.team===u.team&&e.hp>0&&dist(e.x,e.z,u.x,u.z)<=d.range){var r=e.hp/e.max;if(r<worst||(d.cleanse&&(e.frozen>0||e.poison>0)&&!best)){worst=Math.min(worst,r);best=e}}}
+        if(e!==u&&e.team===u.team&&e.hp>0&&!T[e.type].bld&&dist(e.x,e.z,u.x,u.z)<=d.range){var r=e.hp/e.max;if(r<worst||(d.cleanse&&(e.frozen>0||e.poison>0)&&!best)){worst=Math.min(worst,r);best=e}}}
       if(best){best.hp=Math.min(best.max,best.hp+d.heal*u.mul);if(d.cleanse){best.frozen=0;best.poison=0}u.cd=d.rate;u.swing=0.25;ringFx(best.x,best.z,0.7,0x7fe0b0);nev(['h',best.x,best.z,0.7]);healL(best.x,best.z,0.7);return}
     }
   }
+  var lt=null,L0=u.tl;
+  if(L0){if(L0.king!==undefined){if(L0.alive&&L0.team===foe)lt=L0;else u.tl=null}else if(!(L0.hp>0)||L0.team!==foe||units.indexOf(L0)<0)u.tl=null}
   var tu=null,nd=SIGHT,hu=null,hd=SIGHT,melee=!isRanged(u.type);
-  if(!d.towersOnly&&d.dmg>0)for(i=0;i<units.length;i++){e=units[i];
+  if(d.dmg>0&&!lt)for(i=0;i<units.length;i++){e=units[i];
     if(e.team===foe&&e.hp>0){
-      if(melee&&T[e.type].fly)continue;
-      dd=dist(e.x,e.z,u.x,u.z);if(dd<nd){nd=dd;tu=e}
+      if(d.towersOnly&&(!T[e.type].bld||d.noPull))continue;
+      if(melee&&T[e.type].fly&&!d.air)continue;
+      dd=dist(e.x,e.z,u.x,u.z);if(d.towersOnly&&dd>BLD_PULL)continue;if(dd<nd){nd=dd;tu=e}
       if(d.hunt&&isRanged(e.type)&&dd<hd){hd=dd;hu=e}
     }}
+  if(u.tl&&!lt){dd=dist(u.tl.x,u.tl.z,u.x,u.z);if(dd<=(melee?SIGHT:d.range+1.1)&&!(melee&&T[u.tl.type].fly&&!d.air)){tu=u.tl;nd=dd;hu=null}else u.tl=null}
   if(hu){tu=hu;nd=hd}
+  if(tu&&T[tu.type].bld&&!T[tu.type].giant)nd-=0.5;
   if(tu){
     if(nd<=d.range+(T[tu.type].giant?0.5:0)){u.aim=1;if(u.cd<=0)attack(u,tu,null);if(!d.mobile||u.cd<=0.5||u.swing>0.22){u.face=Math.atan2(tu.x-u.x,tu.z-u.z);u.lk=1}if(!d.mobile)return}
     else if(!d.heal&&!d.mobile){moveTo(u,tu.x,tu.z,dt);return}
   }
   if(d.heal){
     var lead=null,ld=1e9;
-    for(i=0;i<units.length;i++){e=units[i];if(e.team===u.team&&e.hp>0&&!T[e.type].heal){dd=dist(e.x,e.z,u.x,u.z);if(dd<ld){ld=dd;lead=e}}}
+    for(i=0;i<units.length;i++){e=units[i];if(e.team===u.team&&e.hp>0&&!T[e.type].heal&&!T[e.type].bld){dd=dist(e.x,e.z,u.x,u.z);if(dd<ld){ld=dd;lead=e}}}
     if(lead){if(ld>1.4)moveTo(u,lead.x,lead.z,dt);return}
   }
   var tt=null,td=1e9;
@@ -4233,6 +4366,7 @@ function stepUnit(u,dt){
   var tw2=1e9;
   if(u.x*u.lane<-1.5)u.lane=-u.lane;
   towers.forEach(function(t){if(t.team===foe&&t.alive){dd=dist(t.x,t.z,u.x,u.z);var w=dd+(!t.king&&t.x*u.lane<0?3:0);if(w<tw2){tw2=w;td=dd;tt=t}}});
+  if(lt){tt=lt;td=dist(lt.x,lt.z,u.x,u.z)}
   u.tgt=tt;if(!tt)return;
   if(d.dmg>0&&td-TOWER_R*(tt.king?1.3:1)<=Math.max(d.range,0.7)){u.aim=1;if(u.cd<=0)attack(u,null,tt);u.face=Math.atan2(tt.x-u.x,tt.z-u.z);return}
   if(d.dmg<=0&&td<4)return;
@@ -4240,19 +4374,22 @@ function stepUnit(u,dt){
 }
 function stepTower(t,dt){
   if(!t.alive)return;
-  if(t.frozen>0){t.frozen-=dt;return}
+  if(t.frozen>0){t.frozen-=dt;t.tl=null;return}
   t.cd-=dt;if(t.cd>0)return;
   var near=null,nd=t.range;if(t.king&&!t.woke){if(!wakeChk(t))t.cd=0;return}
   units.forEach(function(e){if(e.team!==t.team&&e.hp>0){var s=T[e.type].stealth;if(s&&now-e.born<s)return;var dd=dist(e.x,e.z,t.x,t.z);if(dd<nd){nd=dd;near=e}}});
+  var L0=t.tl;if(L0&&L0.hp>0&&L0.team!==t.team&&dist(L0.x,L0.z,t.x,t.z)<=t.range&&units.indexOf(L0)>=0)near=L0;
+  t.tl=C1.noLock?null:near;
   if(near){t.cd=t.king?1.0:1.0;near.hd=Math.atan2(near.x-t.x,near.z-t.z);hurtUnit(near,t.dmg,null);shotFx(t.x,t.king?3.4:2.6,t.z,near.x,0.7,near.z,TEAMC[t.team],0.11,0.16,2)}
 }
 function cast(team,type,x,z,mul){
+  if(T[type].sp){castNew(team,type,x,z,mul);return}
   var d=T[type],foe=1-team,king=towers.filter(function(t){return t.team===team&&t.king})[0];
   shotFx(king.x,4,king.z,x,0.3,z,0xff8a3d,0.28,0.32,3);
   later.push({t:0.32,fn:function(){
     boomFx(x,z,d.radius,0xff8a3d);ringFx(x,z,d.radius,0xffe08a);nev(['x',x,z,d.radius]);fireL(x,z,d.radius);
     units.forEach(function(e){if(e.team===foe&&e.hp>0&&dist(e.x,e.z,x,z)<=d.radius)hurtUnit(e,320*mul,null)});
-    towers.forEach(function(t){if(t.team===foe&&dist(t.x,t.z,x,z)<=d.radius+TOWER_R)hurtTower(t,130*mul)});
+    c1Hit(team,function(){towers.forEach(function(t){if(t.team===foe&&dist(t.x,t.z,x,z)<=d.radius+TOWER_R)hurtTower(t,130*mul)})});
     nev(['f',x,z,d.radius,3]);burnL(x,z,d.radius,3);
     zones.push({x:x,z:z,r:d.radius,t:3,team:team,dps:30*mul,skip:1});
   }});
@@ -4360,7 +4497,9 @@ function aimAt(ev){
   var d=T[hand[0][selected]],x=hit.x,z=hit.z;
   if(Math.abs(x)>5.4||Math.abs(z)>9.7)return false;
   aim.why=0;
-  if(!d.spell){var lim=reach(0,x);if(z<lim-0.1)aim.why=1;else{x=clamp(x,-4.8,4.8);z=clamp(z,lim,8.8)}}
+  if(d.bld){if(z<1.2)aim.why=3;else{x=clamp(x,-4.8,4.8);z=clamp(z,1.3,8.8);if(!bldOk(0,x,z))aim.why=3}}
+  else if(!d.spell){var lim=reach(0,x);if(z<lim-0.1)aim.why=1;else{x=clamp(x,-4.8,4.8);z=clamp(z,lim,8.8)}}
+  if(!c1AimOk(d,x,z))aim.why=4;
   if(energy[0]<d.cost)aim.why=2;
   aim.x=x;aim.z=z;aim.ok=!aim.why;aim.on=true;return true;
 }
@@ -4383,6 +4522,8 @@ canvas.addEventListener('pointerup',function(ev){
   if(stall.on){aim.on=false;snd.play('deny');return} // the duel is frozen while one side is away
   if(energy[0]<d.cost){snd.play('deny');$('hint').innerHTML='ენერგია არ გყოფნის: <b>'+d.name+'</b> ღირს '+d.cost+'.';return}
   if(aim.why===1){snd.play('deny');$('hint').innerHTML='გმირის დასმა შეიძლება <b>შენს ნახევარზე</b>, ან იმ მხარეს, სადაც მოწინააღმდეგის <b>კოშკი დაანგრიე</b>.';ringL(aim.x,aim.z,0.6,0xff5a5a,0);return}
+  if(aim.why===3){snd.play('deny');$('hint').innerHTML=BLD_HINT;ringL(aim.x,aim.z,0.6,0xff5a5a,0);return}
+  if(aim.why===4){snd.play('deny');c1AimNo();return}
   aim.on=false;snd.play('place',aim.x,aim.z);
   if(net.role==='guest')guestPlay(selected,aim.x,aim.z);else play(0,selected,aim.x,aim.z);
 });
@@ -4572,7 +4713,7 @@ function norm(s){
   if(!D||typeof D!=='object'||!Array.isArray(D.t))s.daily={d:0,t:[],all:0};
   else{
     D.d=Math.max(0,Math.floor(+D.d||0));D.all=D.all?1:0;
-    D.t=D.t.filter(function(x){return !!x&&typeof x==='object'&&['win','play','tw','case','hero','rar'].indexOf(x.k)>=0&&x.n>0&&(x.k!=='hero'||!!T[x.h])&&(x.k!=='rar'||x.r==='e'||x.r==='c')&&(x.cs?!!CASE[x.cs]:x.g>=0)});
+    D.t=D.t.filter(function(x){return !!x&&typeof x==='object'&&['win','play','tw','case','hero','rar','sp','bl'].indexOf(x.k)>=0&&x.n>0&&(x.k!=='hero'||!!T[x.h])&&(x.k!=='rar'||x.r==='e'||x.r==='c')&&(x.cs?!!CASE[x.cs]:x.g>=0)});
     D.t.forEach(function(x){x.n=Math.floor(x.n);x.p=clamp(Math.floor(+x.p||0),0,x.n);x.c=x.c?1:0});
     if(D.t.length!==3)s.daily={d:0,t:[],all:0};
   }
@@ -4612,6 +4753,7 @@ function dailyRoll(){
   var mine=state.deck.filter(function(k){return T[k]&&state.owned[k]});
   if(mine.length)pool.push({k:'hero',h:pickOne(mine),n:4,g:60});
   pool.push(mine.some(function(k){return T[k].rar==='e'})?{k:'rar',r:'e',n:5,g:70}:{k:'rar',r:'c',n:12,g:60});
+  c1Daily(pool,mine);
   state.daily={d:t,t:shuffle(pool).slice(0,3).map(function(x){x.p=0;x.c=0;return x}),all:0};save();
   return state.daily;
 }
@@ -7005,9 +7147,10 @@ function hostPlay(m){
   // a card that was played comes back to the hand only after four other plays; the four that start in the queue are known from the guest's opening order
   var j=net.gp[k];if(j!==undefined&&net.gn-j<4){sendTo(net.conn,{t:'no',q:q,w:1});return}
   var d=T[k];if(energy[1]<d.cost-0.4){sendTo(net.conn,{t:'no',q:q});return}
+  if(d.bld&&!bldOk(1,clamp(+m.x||0,-4.8,4.8),clamp(+m.z||0,-8.8,-1.3))){sendTo(net.conn,{t:'no',q:q,w:3});return}
   net.gn++;net.gp[k]=net.gn;
   var x=+m.x||0,z=+m.z||0;
-  if(d.spell){x=clamp(x,-5.4,5.4);z=clamp(z,-9.7,9.7)}else{x=clamp(x,-4.8,4.8);z=clamp(z,-8.8,-reach(1,x))}
+  if(d.spell){x=clamp(x,-5.4,5.4);z=clamp(z,-9.7,9.7)}else if(d.bld){x=clamp(x,-4.8,4.8);z=clamp(z,-8.8,-1.3)}else{x=clamp(x,-4.8,4.8);z=clamp(z,-8.8,-reach(1,x))}
   energy[1]=Math.max(0,energy[1]-d.cost);
   var mul=1+0.1*((net.gl[k]||1)-1);
   if(d.spell)cast(1,k,x,z,mul);else spawnCard(1,k,x,z,mul);
@@ -7015,8 +7158,8 @@ function hostPlay(m){
 function r2(v){return Math.round(v*100)/100}
 function sendSnap(){
   var us=[];
-  units.forEach(function(u){if(u.hp>0)us.push([u.id,ALLX.indexOf(u.type),u.team,r2(u.x),r2(u.z),r2(u.hp/u.max),r2(u.face),(u.moving?1:0)|(u.swing>0?2:0)|(u.frozen>0?4:0)|(u.poison>0?8:0)|(u.deploy>0?16:0)|(u.aim&&u.cd>0&&u.cd<=windW(u.type)?32:0)])});
-  sendTo(net.conn,{t:'s',c:r2(clock),e:[r2(energy[0]),r2(energy[1])],u:us,tw:towers.map(function(t){return Math.round(t.hp)}),f:net.ev,o:ot?1:0,a:net.ack|0});
+  units.forEach(function(u){if(u.hp>0)us.push([u.id,ALLX.indexOf(u.type),u.team,r2(u.x),r2(u.z),r2(u.hp/u.max),r2(u.face),(u.moving?1:0)|(u.swing>0?2:0)|(u.frozen>0?4:0)|(u.poison>0?8:0)|(u.deploy>0?16:0)|(u.aim&&u.cd>0&&u.cd<=windW(u.type)?32:0)|(u.khor>0?64:0)])});
+  sendTo(net.conn,{t:'s',c:r2(clock),e:[r2(energy[0]),r2(energy[1])],u:us,tw:towers.map(function(t){return Math.round(t.hp)}),f:net.ev,o:ot?1:0,a:net.ack|0,tf:c1TwBits(),pv:PROTO});
   net.ev=[];
 }
 function guestPlay(slot,x,z){
@@ -7051,7 +7194,7 @@ function applySnap(m){
     var fresh1=!u;
     if(!u){u=spawnOne(team,type,x,z,1,null);u.nid=id;net.gu[id]=u;ringFx(x,z,0.8,TEAMC[team])}
     u.tx=x;u.tz=z;u.team=team;u.hp=clamp(+a[5]||0,0.01,1)*u.max;u.face=(+a[6]||0)+Math.PI;if(fresh1)u.vhp=u.hp;
-    var fl=a[7]|0;u.deploy=fl&16?(u.deploy>0.05?u.deploy:(fresh1?DEPLOY:0.05)):0;u.moving=!!(fl&1);if((fl&2)&&u.swing<=0)u.swing=0.5;u.frozen=fl&4?1:0;u.poison=fl&8?1:0;u.gw=fl&32?1:0;
+    var fl=a[7]|0;u.deploy=fl&16?(u.deploy>0.05?u.deploy:(fresh1?DEPLOY:0.05)):0;u.moving=!!(fl&1);if((fl&2)&&u.swing<=0)u.swing=0.5;u.frozen=fl&4?1:0;u.poison=fl&8?1:0;u.gw=fl&32?1:0;u.khor=fl&64?1:0;
     seen[id]=1;
   }
   units=units.filter(function(e){if(seen[e.nid])return true;delete net.gu[e.nid];e.vhp=e.hp;e.hp=0;dieFx(e);return false});
@@ -7064,7 +7207,9 @@ function applySnap(m){
     else if(a[0]==='x')fireL(-a[1]||0,-a[2]||0,clamp(+a[3]||1,0.3,4));
     else if(a[0]==='f')burnL(-a[1]||0,-a[2]||0,clamp(+a[3]||1,0.3,4),clamp(+a[4]||3,0.5,8));
     else if(a[0]==='i')iceL(-a[1]||0,-a[2]||0,clamp(+a[3]||1,0.3,4));
-    else if(a[0]==='h')healL(-a[1]||0,-a[2]||0,clamp(+a[3]||1,0.3,4))}
+    else if(a[0]==='h')healL(-a[1]||0,-a[2]||0,clamp(+a[3]||1,0.3,4));
+    else c1Ev(a)}
+  c1TwSet(m.tf);
 }
 function guestFrame(dt,paused){
   tuneTowers();if(!paused){now+=dt;clock=Math.max(0,clock-dt)}
@@ -7113,6 +7258,1070 @@ if(document.addEventListener)document.addEventListener('visibilitychange',functi
 try{window.addEventListener('pagehide',function(ev){if(ev&&ev.persisted)return;if(mode==='play'&&net.role)sendTo(net.conn,{t:'quit'})})}catch(e){} // closing the page mid-duel: the other side wins at once; the loss is applied here at the next visit
 if(document.addEventListener)setInterval(function(){if(mode==='play'||mode==='over')beat()},1000); // (not in the headless test documents)
 
+/*CONTENT1-JS*/
+/* ================= content pass 1: spells, buildings, new units, bot, tutorial =================
+   Source: /home/claude/agents/content1/src (c1_rules, c1_look, c1_bot, c1_ui, c1_tut), injected by content1/tools/apply.py.
+   The battle rules call into this block from a few asserted one-line edits of the core (see apply.py): castNew, bldStep, bldFall, bldOk,
+   c1AimOk, c1SpellTower, c1Ev, c1TwBits, c1TwSet. Everything else here wraps functions of the earlier blocks.
+   Card keys: setkva (hail), khorumi (war dance), zamtari (freeze), riskhva (thunderbolt), svkoshki (Svan tower), qokhi (shepherd's hut),
+   nagazi (shepherd dog), baqbaq (Baqbaq-Devi), orbi (griffon vulture). */
+var PROTO=2; // duel protocol. 1 = builds up to 11 (they send no number). Two sides with different numbers do not start a duel.
+var BLD_PULL=4.0,BLD_HINT='შენობა მხოლოდ <b>შენს ნახევარზე</b> იდგმება, კოშკებისგან მოშორებით.';
+var C1={sp:-1,stw:0,tut:null,tutArm:false,deck:null,tipT:0};
+function lvDur(sec,mul){return sec*(1+(mul-1)*0.5)} // durations grow 5% a level (damage grows 10%)
+function hitsAir(k){var d=T[k];return !!d&&!d.spell&&d.dmg>0&&!d.towersOnly&&(isRanged(k)||!!d.air)}
+function cardType(k){var d=T[k];return d.spell?'შელოცვა':(d.bld?'შენობა':'გმირი')}
+
+/* ----- spells (the fifth, Gveleshapi, keeps its own code in cast()) ----- */
+function c1Hit(team,fn){var k=C1.sp;C1.sp=team;try{fn()}finally{C1.sp=k}}
+function castNew(team,type,x,z,mul){
+  var d=T[type],foe=1-team,r=d.radius;
+  c1CastFx(d.sp,x,z,r,d.delay,team);
+  later.push({t:d.delay,fn:function(){
+    if(d.sp==='hail'){
+      var n=0,one=function(){
+        hailFx(x,z,r,n===0);
+        units.forEach(function(e){if(e.team===foe&&e.hp>0&&dist(e.x,e.z,x,z)<=r)hurtUnit(e,d.spU*mul/3,null)});
+        c1Hit(team,function(){towers.forEach(function(t){if(t.team===foe&&dist(t.x,t.z,x,z)<=r+TOWER_R)hurtTower(t,d.spT*mul/3)})});
+        if(++n<3)later.push({t:0.3,fn:one});
+      };one();
+    }else if(d.sp==='freeze'){
+      var du=lvDur(d.dur,mul);
+      nev(['i',x,z,r]);iceL(x,z,r);nev(['d',x,z,r,du]);frostL(x,z,r,du);
+      units.forEach(function(e){if(e.team===foe&&e.hp>0&&dist(e.x,e.z,x,z)<=r){hurtUnit(e,d.spU*mul,null);if(e.frozen<du)e.frozen=du}});
+      towers.forEach(function(t){if(t.team===foe&&t.alive&&dist(t.x,t.z,x,z)<=r+TOWER_R){if(!(t.frozen>=du))t.frozen=du}});
+    }else if(d.sp==='bolt'){
+      nev(['m',x,z,r]);thunderL(x,z,r);
+      units.forEach(function(e){if(e.team===foe&&e.hp>0&&dist(e.x,e.z,x,z)<=r){e.crit=1;hurtUnit(e,d.spU*mul,null);if(e.frozen<d.stun)e.frozen=d.stun}});
+      c1Hit(team,function(){towers.forEach(function(t){if(t.team===foe&&dist(t.x,t.z,x,z)<=r+TOWER_R)hurtTower(t,d.spT*mul)})});
+    }else if(d.sp==='buff'){
+      var bd=lvDur(d.dur,mul);
+      nev(['k',x,z,r,team]);khorL(x,z,r,team);
+      units.forEach(function(e){if(e.team===team&&e.hp>0&&!T[e.type].bld&&dist(e.x,e.z,x,z)<=r)e.khor=bd});
+    }
+  }});
+}
+// a tower fell to a spell's damage (host and solo; the duel guest is told with an event)
+function c1SpellTower(t){
+  if(t.c1s)return;t.c1s=1;
+  if(C1.sp===0){if(!C1.tut)C1.stw++}
+  else if(net.role==='host')nev(['t',1]);
+}
+function c1TwBits(){var b=0,i;for(i=0;i<towers.length;i++)if(towers[i].alive&&towers[i].frozen>0)b|=1<<i;return b}
+function c1TwSet(b){if(typeof b!=='number')return;for(var i=0;i<6;i++){var tw=towers[TWMAP[i]];if(tw)tw.frozen=b&(1<<i)?1:0}}
+
+/* ----- buildings: units that never move, lose max/life HP a second, and either shoot or produce units ----- */
+function bldStep(u,d,dt){
+  var i,e,dd,foe=1-u.team,bt=null,bd;
+  u.hp-=u.max/d.life*dt;if(u.hp<=0)return;
+  if(u.frozen>0){u.frozen-=dt;u.tl=null;return}
+  u.cd-=dt;
+  if(d.spawn){u.sT-=dt;if(u.sT<=0){u.sT=d.every;bldSpawn(u,d,clamp(u.x+(Math.random()-0.5)*0.6,-4.9,4.9),u.z+(u.team?0.7:-0.7))}}
+  if(d.dmg>0){
+    bd=d.range;
+    for(i=0;i<units.length;i++){e=units[i];if(e.team===foe&&e.hp>0){dd=dist(e.x,e.z,u.x,u.z);if(dd<bd){bd=dd;bt=e}}}
+    e=u.tl;if(e&&e.hp>0&&e.team===foe&&units.indexOf(e)>=0&&dist(e.x,e.z,u.x,u.z)<=d.range)bt=e; // holds its target like a tower
+    if(bt){u.aim=1;if(u.cd<=0){attack(u,bt,null);u.face=u.team?0:Math.PI}}
+  }
+}
+function bldSpawn(u,d,x,z){var n=spawnOne(u.team,d.spawn,x,z,u.mul,null);n.lane=u.lane;ringFx(x,z,0.6,TEAMC[u.team]);return n}
+// called from the unit filter of tick() when a building's HP is gone: the last dog leaves on the next step (the unit list is being rebuilt right now)
+function bldFall(e,d){
+  var x=e.x,z=e.z,team=e.team,mul=e.mul,lane=e.lane;
+  nev(['c',x,z,team]);bldFallL(x,z,team);
+  if(d.spawn&&d.last)later.push({t:0,fn:function(){for(var i=0;i<d.last;i++){var n=spawnOne(team,d.spawn,clamp(x+(i?0.4:0),-4.9,4.9),z,mul,null);n.lane=lane}}});
+}
+// own half only (the caller clamps z), 1.2 clear of every tower's centre, 1.0 clear of another building
+function bldOk(team,x,z){
+  var i,t,u;
+  for(i=0;i<towers.length;i++){t=towers[i];if(t.alive&&dist(t.x,t.z,x,z)<1.2)return false}
+  for(i=0;i<units.length;i++){u=units[i];if(u.hp>0&&T[u.type].bld&&dist(u.x,u.z,x,z)<1.0)return false}
+  return true;
+}
+// what every new unit needs on top of spawnOne's own fields
+var spawnOneC=spawnOne;spawnOne=function(team,type,x,z,mul,squad){
+  var u=spawnOneC(team,type,x,z,mul,squad),d=T[type];
+  u.khor=0;u.kT=0;u.kOn=false;
+  if(d.spawn)u.sT=1;
+  if(d.bld){u.face=team?0:Math.PI;u.rr=d.spawn?0.8:0.62;try{u.ring.scale.set(u.rr,u.rr,1);u.ice.scale.set(d.spawn?1.3:0.95,(d.ph||2)*0.8,d.spawn?1.3:0.95);u.ice.position.y=(d.ph||2)*0.45}catch(e){}}
+  return u;
+};
+var shotFromC=shotFrom;shotFrom=function(u,fy){var d=T[u.type];return d.bld?[u.x,(d.ph||2)*0.86,u.z]:shotFromC(u,fy)};
+
+/* ----- towers and buildings are solid for ground units (owner's bug report: fighters walked through a tower).
+   Three parts: (1) goal() is steered: when the straight leg to the goal crosses an obstacle, the unit heads for a point beside it, on the
+   side it is already leaning to; (2) after every step a unit that still ended up inside a footprint is put on its edge (this also catches
+   knock-backs and the unit-unit separation); (3) a card dropped onto a footprint lands just outside it. A fallen tower blocks nothing.
+   Flyers ignore all of it. TW_R: radius of a side tower's base and of the king's (the reach of an attack is measured from TOWER_R = 0.9
+   and 1.17, so attackers stop well outside). ----- */
+var TW_R=[0.8,0.95],BLD_R=0.72;
+function solidR(t){return t.king?TW_R[1]:TW_R[0]}
+function c1Steer(u,p){
+  var d=T[u.type];if(d.fly||d.bld)return p;
+  var dx=p[0]-u.x,dz=p[1]-u.z,len=Math.sqrt(dx*dx+dz*dz),i,o,R,best=null,bs=1e9,ox,oz,s,px,pz,pd,n,e;
+  if(len<0.05)return p;dx/=len;dz/=len;
+  function look(x,z,R){
+    if(dist(p[0],p[1],x,z)<R+0.05)return; // the goal is this obstacle itself (its attacker stops at reach)
+    ox=x-u.x;oz=z-u.z;s=ox*dx+oz*dz;if(s<=0||s>=len+R)return;
+    px=ox-dx*s;pz=oz-dz*s;pd=Math.sqrt(px*px+pz*pz);if(pd>=R+0.3)return;
+    if(s<bs){bs=s;best=[x,z,R,px,pz,pd]}
+  }
+  for(i=0;i<towers.length;i++){o=towers[i];if(o.alive)look(o.x,o.z,solidR(o))}
+  for(i=0;i<units.length;i++){e=units[i];if(e!==u&&e.hp>0&&T[e.type].bld)look(e.x,e.z,BLD_R)}
+  if(!best)return p;
+  // the side to pass on: away from the obstacle's centre as seen from the path; dead centre: by the unit's number, but never towards a wall
+  px=-best[3];pz=-best[4];pd=best[5];
+  if(pd<0.06){n=(u.id&1)?1:-1;px=-dz*n;pz=dx*n;if(Math.abs(best[0]+px*(best[2]+0.5))>4.7){px=-px;pz=-pz}}else{px/=pd;pz/=pd}
+  return [clamp(best[0]+px*(best[2]+0.5),-4.9,4.9),clamp(best[1]+pz*(best[2]+0.5),-9.1,9.1)];
+}
+var goalC=goal;goal=function(u,px,pz){return c1Steer(u,goalC(u,px,pz))};
+function c1Out(u,x,z,R,sg){ // put u on the edge of the circle (x,z,R) if it is inside
+  var dx=u.x-x,dz=u.z-z,d=Math.sqrt(dx*dx+dz*dz);
+  if(d>=R)return false;
+  if(d<0.01){dx=(u.id&1)?0.6:-0.6;dz=sg;d=Math.sqrt(dx*dx+dz*dz)}
+  u.x=clamp(x+dx/d*R,-5,5);u.z=clamp(z+dz/d*R,-9.2,9.2);return true;
+}
+function c1Solid(){
+  var i,j,u,t;
+  for(i=0;i<units.length;i++){u=units[i];if(u.hp<=0||T[u.type].fly||T[u.type].bld)continue;
+    for(j=0;j<towers.length;j++){t=towers[j];if(t.alive)c1Out(u,t.x,t.z,solidR(t),u.team?1:-1)}}
+}
+var tickS=tick;tick=function(dt){tickS(dt);if(mode==='play'||mode==='over')c1Solid()};
+var spawnCardC=spawnCard;spawnCard=function(team,type,x,z,mul){
+  var n0=units.length,i,j,u,t;
+  spawnCardC(team,type,x,z,mul);
+  if(T[type].fly||T[type].bld)return;
+  for(i=n0;i<units.length;i++){u=units[i];for(j=0;j<towers.length;j++){t=towers[j];if(t.alive&&c1Out(u,t.x,t.z,solidR(t)+0.12,team?1:-1))u.g.position.set(u.x,0,u.z)}}
+};
+var guestFrameC=guestFrame;guestFrame=function(dt,paused){guestFrameC(dt,paused);c1Solid()};
+/* ----- effects of the new cards (visual only). Own list CFX, stepped after the core's effects; pooled meshes come from fxTake. ----- */
+var CFX=[],TWICE=[];
+function cfxLow(){return GFX.tier<2}
+function cfxPush(f){if(CFX.length<70)CFX.push(f);else{if(f.o)fxGive(f.p,f.o);if(f.o2)fxGive(f.p,f.o2);if(f.o3)fxGive(f.p,f.o3)}}
+function decalL(x,z,r,color,op,life,fade,grow,y){ // a flat disc on the ground: holds, then fades over the last `fade` seconds
+  if(fxFull())return;
+  var o=fxTake('disc',color,op);o.rotation.x=-Math.PI/2;o.position.set(x,y||0.04,z);o.scale.set(r,r,1);
+  cfxPush({kind:'decal',p:'disc',o:o,t:0,life:life,op:op,fade:fade,r:r,grow:grow||0});
+}
+// what the caster sees at the tap (and the guest through an event): the warning before the thunderbolt, a small cue for the others
+function c1CastFx(sp,x,z,r,delay,team){
+  nev(['w',x,z,r,delay,sp==='bolt'?1:0,team]);castL(x,z,r,delay,sp==='bolt',team);
+}
+function castL(x,z,r,delay,bolt,team){
+  if(!bolt){ringL(x,z,r,0xffffff,0);return}
+  c1Snd('rumble');
+  decalL(x,z,r,0x101830,0.35,delay+0.05,0.1,1);
+  if(fxFull())return;
+  var o=fxTake('ring',0xffe36b,0.9);o.rotation.x=-Math.PI/2;o.position.set(x,0.07,z);o.scale.set(r,r,1);
+  cfxPush({kind:'shrink',p:'ring',o:o,t:0,life:delay,r:r});
+}
+function hailFx(x,z,r,first){nev(['q',x,z,r,first?1:0]);hailL(x,z,r,first)}
+function hailL(x,z,r,first){
+  var i,a,d,o,n=cfxLow()?5:10;
+  c1Snd('hail');
+  if(reduce){ringL(x,z,r,0xe8f4ff,0);return}
+  if(first){flashL(x,z,r,0xe8f4ff,0.5,0.35);decalL(x,z,r,0xdcecf8,0.28,1.0,0.4,0,0.037)}
+  for(i=0;i<n&&!fxFull();i++){
+    a=Math.random()*6.283;d=Math.sqrt(Math.random())*r*0.95;o=fxTake('oct',i%3?0xffffff:0xcfe9ff,0.95);
+    o.scale.set(0.1,0.26,0.1);o.position.set(x+Math.cos(a)*d+0.5,5,z+Math.sin(a)*d);o.rotation.z=0.1;
+    cfxPush({kind:'hail',p:'oct',o:o,t:-i*0.012,life:0.25,x:x+Math.cos(a)*d,z:z+Math.sin(a)*d});
+  }
+}
+function frostL(x,z,r,dur){decalL(x,z,r,0x9fdcff,0.3,dur,0.5,0,0.036)}
+function thunderL(x,z,r){
+  snd.play('bolt',x,z,1,0.7);snd.play('boom',x,z,0.6);c1Snd('thunder');
+  flashL(x,z,r*1.3,0xffffff,0.9,0.3);ringL(x,z,r,0xffe36b,0);
+  if(reduce)return;
+  puff(x,0.5,z,14,0xffe36b,3.4,3.6,0.16,0.5,8,0);
+  decalL(x,z,r*0.9,0x1a1410,0.4,1.5,1.0,0,0.038);
+  shakeCam(0.2,0.35);
+  var i,m=[],n=cfxLow()?1:3;
+  for(i=0;i<n&&!fxFull();i++){
+    var o3=fxTake('bolt',0x141c5c,0.8),o2=fxTake('bolt',0xffb300,0.85),o=fxTake('bolt',0xffffff,1);o3.renderOrder=6;o2.renderOrder=7;o.renderOrder=8;
+    cfxPush({kind:'vbolt',p:'bolt',o:o,o2:o2,o3:o3,t:0,life:0.45,x:x+(i-((n-1)/2))*0.6,z:z+(i===1?0.25:-0.1),tx:x+(Math.random()-0.5)*r*0.8,et:0,j:[]});
+  }
+}
+function setBoltV(m,f,w){ // a ribbon from the sky to the ground, facing the camera's side (constant z)
+  var pos=m.userData.pos,i,tt,cx,y,a,top=9;
+  for(i=0;i<=BSEG;i++){tt=i/BSEG;cx=f.tx+(f.x-f.tx)*tt+(f.j[i]||0);y=top*(1-tt)+0.05;a=i*6;
+    pos[a]=cx-w;pos[a+1]=y;pos[a+2]=f.z;pos[a+3]=cx+w;pos[a+4]=y;pos[a+5]=f.z}
+  m.userData.at.needsUpdate=true;
+}
+function khorL(x,z,r,team){
+  c1Snd('khorumi');
+  var c=TEAMC[team]||0xffd76a,i;
+  if(reduce){ringL(x,z,r,c,0);return}
+  flashL(x,z,r,c,0.25,0.5);
+  for(i=0;i<5;i++)cfxPush({kind:'beat',t:-[0,0.16,0.32,0.48,0.64][i],life:0.01,x:x,z:z,r:r*(i===0||i===3?1:0.72),c:i===0||i===3?c:0xffe08a});
+}
+function bldFallL(x,z,team){
+  var i;
+  boomL(x,z,1.3,0xf6efdc);flashL(x,z,1.4,0xffffff,0.6,0.3);snd.play('twHit',x,z,0.9,0.8);
+  if(reduce)return;
+  for(i=0;i<(cfxLow()?3:6);i++)chunk(x,0.5+Math.random()*1.2,z,i%3===0?TEAMC[team]:(i%2?0x8d939c:0xcfd4d0),0.8);
+  puff(x,0.4,z,8,0xc9bfae,2.2,1.2,0.6,0.9,-0.3,1.2);
+}
+// guest: the host's events for the new cards (coordinates and teams are mirrored)
+function c1Ev(a){
+  var x=-a[1]||0,z=-a[2]||0,r=clamp(+a[3]||1,0.3,4);
+  if(a[0]==='q')hailL(x,z,r,!!a[4]);
+  else if(a[0]==='m')thunderL(x,z,r);
+  else if(a[0]==='w')castL(x,z,r,clamp(+a[4]||0.3,0.1,3),!!a[5],a[6]?0:1);
+  else if(a[0]==='k')khorL(x,z,r,a[4]?0:1);
+  else if(a[0]==='d')frostL(x,z,r,clamp(+a[4]||4,0.5,8));
+  else if(a[0]==='c')bldFallL(x,z,a[3]?0:1);
+  else if(a[0]==='t'){if(!C1.tut)C1.stw++}
+}
+function cfxStep(dt){
+  var j,f,k,i;
+  for(j=CFX.length-1;j>=0;j--){
+    f=CFX[j];f.t+=dt;if(f.t<0){if(f.o)f.o.visible=false;continue}
+    k=Math.min(1,f.t/f.life);
+    if(f.kind==='decal'){var left=f.life-f.t,rr=f.grow?f.r*(0.25+0.75*k):f.r;f.o.scale.set(rr,rr,1);f.o.material.opacity=f.op*(f.grow?k:1)*(left<f.fade?Math.max(0,left/f.fade):1)}
+    else if(f.kind==='shrink'){var sr=f.r*(1-0.85*k)+0.05;f.o.scale.set(sr,sr,1);f.o.material.opacity=0.5+0.45*k}
+    else if(f.kind==='hail'){f.o.visible=true;f.o.position.set(f.x+0.5*(1-k),5*(1-k)+0.1,f.z);if(k>=1&&pLive<120)puff(f.x,0.12,f.z,2,0xffffff,1.1,0.9,0.1,0.22,5,0)}
+    else if(f.kind==='beat'){ringL(f.x,f.z,f.r,f.c,0);k=1}
+    else if(f.kind==='vbolt'){
+      f.et-=dt;
+      if(f.et<=0){f.et=0.05;for(i=1;i<BSEG;i++)f.j[i]=(Math.random()-0.5)*0.9;f.j[0]=f.j[BSEG]=0;setBoltV(f.o,f,0.07);setBoltV(f.o2,f,0.17);setBoltV(f.o3,f,0.3)}
+      f.o.material.opacity=1-k*k;f.o2.material.opacity=0.85*(1-k*k);f.o3.material.opacity=0.7*(1-k);
+    }
+    if(k>=1){if(f.o)fxGive(f.p,f.o);if(f.o2)fxGive(f.p,f.o2);if(f.o3)fxGive(f.p,f.o3);CFX.splice(j,1)}
+  }
+}
+function cfxClear(){CFX.forEach(function(f){if(f.o)fxGive(f.p,f.o);if(f.o2)fxGive(f.p,f.o2);if(f.o3)fxGive(f.p,f.o3)});CFX=[];TWICE.forEach(function(o){o.visible=false})}
+// once a frame, after the core has placed every unit: buildings keep their heading, danced units show it, frozen towers wear ice
+function c1Frame(dt){
+  var i,u,d,tw,o,sec=performance.now()/1000;
+  for(i=0;i<units.length;i++){u=units[i];d=T[u.type];
+    if(d.bld){u.model.rotation.set(0,0,0);if(u.dAcc>0&&!(u.deploy>0))u.dAcc=Math.max(0,u.dAcc-u.max/d.life*dt)} // its own decay is not shown as damage numbers
+    var on=u.khor>0&&u.hp>0;
+    if(on!==!!u.kOn){u.kOn=on;if(!(u.deploy>0)){var s=u.rr*(on?1.15:1);u.ring.scale.set(s,s,1)}}
+    if(on){u.kT-=dt;if(u.kT<=0){u.kT=0.4;if(!reduce&&pLive<120)spark(u.x+(Math.random()-0.5)*0.3,0.12,u.z+(Math.random()-0.5)*0.3,0,1.2,0,Math.random()<0.5?0xff5a3d:0xffd76a,0.14,0.45,0,0)}}
+  }
+  for(i=0;i<towers.length;i++){tw=towers[i];o=TWICE[i];
+    var fz=tw.alive&&tw.frozen>0&&mode!=='home';
+    if(fz&&!o){o=TWICE[i]=new THREE.Mesh(G.oct,new THREE.MeshBasicMaterial({color:0xbfeeff,transparent:true,opacity:0.36,depthWrite:false}));o.frustumCulled=false;o.renderOrder=3;scene.add(o)}
+    if(o){o.visible=!!fz;if(fz){var h=tw.king?5.4:4.4;o.position.set(tw.x,h*0.47,tw.z);o.scale.set(tw.king?1.9:1.55,h*0.56,tw.king?1.9:1.55);if(!reduce)o.rotation.y=sec*0.3+i}}
+  }
+  cfxStep(dt);
+  try{tutFrame(dt)}catch(e){}
+}
+var stepFxC=stepFx;stepFx=function(dt){stepFxC(dt);c1Frame(dt)};
+var clearFieldC=clearField;clearField=function(){cfxClear();clearFieldC()};
+
+/* ----- sounds made here (no samples for them in sounds.json): hail rattle, thunder, the doli phrase of Khorumi (3 + 2) ----- */
+function c1Snd(kind){
+  try{
+    var o=snd&&snd.opt,c=snd._t.ctx(),out=snd._t.master();if(!o||!o.s||!c||!out||c.state!=='running')return;
+    var w=performance.now();if(c1Snd.l&&c1Snd.k===kind&&w-c1Snd.l<90)return;c1Snd.l=w;c1Snd.k=kind;
+    var g=c.createGain(),t=c.currentTime+0.01;g.gain.value=0.55*(o.sv>=0?o.sv:1);g.connect(out);
+    var tone=function(at,f0,f1,d,type,v){var os=c.createOscillator(),e=c.createGain();os.type=type||'sine';os.frequency.setValueAtTime(f0,t+at);if(f1!==f0)os.frequency.exponentialRampToValueAtTime(f1,t+at+d);
+      e.gain.setValueAtTime(0.0001,t+at);e.gain.exponentialRampToValueAtTime(v||0.5,t+at+0.008);e.gain.exponentialRampToValueAtTime(0.0001,t+at+d);os.connect(e);e.connect(g);os.start(t+at);os.stop(t+at+d+0.03)};
+    var noise=function(at,d,v,ft,fq){var n=Math.floor(c.sampleRate*d),bf=c.createBuffer(1,n,c.sampleRate),a=bf.getChannelData(0),i;for(i=0;i<n;i++)a[i]=(Math.random()*2-1)*Math.pow(1-i/n,2);
+      var s=c.createBufferSource(),e=c.createGain(),f=c.createBiquadFilter();f.type=ft||'highpass';f.frequency.value=fq||1200;e.gain.value=v||0.5;s.buffer=bf;s.connect(f);f.connect(e);e.connect(g);s.start(t+at)};
+    var i;
+    if(kind==='hail'){for(i=0;i<7;i++)noise(i*0.035+Math.random()*0.02,0.03,0.35+Math.random()*0.2,'highpass',2600+Math.random()*1800)}
+    else if(kind==='rumble'){noise(0,1.1,0.5,'lowpass',160);tone(0,70,48,1.0,'sine',0.25)}
+    else if(kind==='thunder'){noise(0,0.12,0.9,'highpass',1800);noise(0.03,1.0,0.9,'lowpass',240);tone(0.02,90,40,0.9,'sine',0.5)}
+    else if(kind==='khorumi'){[0,0.48].forEach(function(at){tone(at,150,70,0.16,'sine',0.9);noise(at,0.03,0.25,'lowpass',500)});[0.16,0.32,0.64].forEach(function(at){noise(at,0.05,0.5,'bandpass',1900);tone(at,420,300,0.05,'triangle',0.25)})}
+    setTimeout(function(){try{g.disconnect()}catch(e){}},1600);
+  }catch(e){}
+}
+
+/* ----- models. Three new units reuse existing models (one line each); the two buildings are cut from the Svaneti pack (arena2.json),
+   with a plain-shape stand-in until that pack is there. BAQ_MODEL is the one value to change when Baqbaq-Devi gets its own model. ----- */
+var BAQ_MODEL='devi';
+var MRE={nagazi:{of:'wolf',h:0.9,hk:1.06,tint:0xf0e2c0},baqbaq:{of:BAQ_MODEL,h:2.65,hk:1.3,tint:0xc9b6f4},orbi:{of:'paskunji',h:1.1,hk:1.1,tint:0xa08878}};
+(function(){
+  var k,q,L,f;
+  for(k in MRE){q=LOOK[MRE[k].of];if(!q)continue;L={};for(f in q)L[f]=q[f];L.h=MRE[k].h;LOOK[k]=L;T[k].ph=Math.round(L.h*HS*100)/100}
+})();
+var TINTM={};
+function c1Tint(g,tint){
+  g.traverse(function(n){
+    var m=n.isMesh&&n.material;if(!m||!m.userData||!m.userData.hero||n.userData.ol)return;
+    var id=m.uuid+'|'+tint,o,f;
+    if(!TINTM[id]){o={};for(f in m.ho)o[f]=m.ho[f];o.color=tint;TINTM[id]=heroMat(m.hm,m.hteam,o)}
+    n.material=TINTM[id];
+  });
+}
+var makePrimC=makePrim;makePrim=function(type,team){return makePrimC(MRE[type]?MRE[type].of:type,team)};
+var makeModelC=makeModel;makeModel=function(type,team){
+  var d=T[type],R=MRE[type],g,M,D,f;
+  if(d&&d.bld)return bldModel(type,team);
+  if(!R)return makeModelC(type,team);
+  M=THREE.SkeletonUtils?MH[R.of]:null;
+  try{if(HL.man&&HL.man.heroes[R.of]){HL.use[R.of]=++HL.tick;if(!M&&!HL.w[R.of]&&!(HL.bad[R.of]&&Date.now()-HL.bad[R.of]<HL.RETRY))heroNeed([R.of])}}catch(e){}
+  if(M){
+    if(!M.c1)M.c1={};
+    D=M.c1[type];
+    if(!D){D=M.c1[type]=Object.create(M);D.L={};for(f in M.L)D.L[f]=M.L[f];D.L.h=M.L.h*R.hk;D.c1=null}
+    MH[type]=D;T[type].ph=Math.round(D.L.h*HS*100)/100;
+  }
+  try{g=makeModelC(type,team)}finally{if(M)delete MH[type]}
+  try{if(g&&g.userData&&g.userData.mixer)c1Tint(g,R.tint)}catch(e){}
+  return g;
+};
+// the loading card before a match and the memory keeper know heroes by their own keys: a stand-in asks for the model it borrows
+var matchKeysC=matchKeys;matchKeys=function(a,b){
+  var o=matchKeysC(a,b),i,n=o.length,q;
+  function add(k){if(k&&o.indexOf(k)<0)o.push(k)}
+  for(i=0;i<n;i++){q=o[i];if(MRE[q])add(MRE[q].of);if(T[q].spawn&&MRE[T[q].spawn])add(MRE[T[q].spawn].of)}
+  return o;
+};
+var BLDG={};
+function bldGeo(type,team){
+  var id=type+team,c=BLDG[id];if(c)return c;
+  var A=ARENAS[0],B=new SVB(A,!team),d=T[type],h=d.ph,tc=lin3(TEAMC[team]),td=lin3(team?0x8f1f1f:0xa86a00),tl=lin3(team?0xff8a7a:0xffe9a0),wood=lin3(0x6b4526),S,s,hw,yb;
+  if(type==='svkoshki'){
+    S=SV.P.side;s=h/S.h*1.2;hw=0.297*s;yb=0.795*h;
+    B.put('side',0,0,0,h,0,{sx:1.2,sz:1.2,haze:0});
+    B.box(0,yb,hw+0.02,hw*2+0.08,0.09,0.05,tc,0).box(0,yb,-hw-0.02,hw*2+0.08,0.09,0.05,tc,0).box(hw+0.02,yb,0,0.05,0.09,hw*2+0.08,tc,0).box(-hw-0.02,yb,0,0.05,0.09,hw*2+0.08,tc,0);
+    B.box(0,h-0.05,0,0.045,0.5,0.045,wood,0.3).cloth(0.025,h+0.42,0,0.5,0.32,1,tc,td,1);B.box(0,h+0.44,0,0.07,0.07,0.07,tl,0.6);
+    B.cloth(0,0.6*h,0.25*s+0.03,0.36,0.72,1,tc,tl);
+  }else{
+    S=SV.P.barn;s=h/S.h;
+    B.put('barn',0,0,0,h,0,{haze:0});
+    B.box(S.rx*s*0.62,0,S.rz*s*0.95,0.05,h*1.18,0.05,wood,0.3).cloth(S.rx*s*0.62+0.025,h*1.16,S.rz*s*0.95,0.46,0.3,1,tc,td,1);
+    B.cloth(0,h*0.62,S.rz*s+0.04,0.4,0.5,1,tc,tl);
+  }
+  return BLDG[id]=B.geo();
+}
+function bldPrim(type,team){
+  var g=new THREE.Group(),tc=TEAMC[team],r;
+  if(type==='svkoshki'){
+    P('box',0xb9b3a4,0.74,2.2,0.74,0,1.1,0,g);P('box',0xa7a194,0.86,0.3,0.86,0,2.05,0,g);
+    r=P('cone',0x4a4f5c,0.66,0.5,0.66,0,2.45,0,g);r.rotation.y=Math.PI/4;P('box',tc,0.9,0.1,0.9,0,1.84,0,g);
+  }else{
+    P('box',0xb5ab98,1.15,0.7,0.95,0,0.35,0,g);r=P('cone',0x7a6a3c,0.95,0.55,0.8,0,0.98,0,g);r.rotation.y=Math.PI/4;
+    P('box',0x4a3320,0.26,0.42,0.05,0,0.21,0.48,g);P('box',tc,1.2,0.08,1.0,0,0.7,0,g);
+  }
+  return g;
+}
+function bldModel(type,team){
+  var g=new THREE.Group(),m=null;
+  if(SV.ok&&SV.P.side&&SV.P.barn){try{svMats();m=new THREE.Mesh(bldGeo(type,team),SV.mat);m.rotation.y=team?0:Math.PI;m.castShadow=true}catch(e){m=null}}
+  if(!m){try{m=bldPrim(type,team);if(!team)m.rotation.y=Math.PI}catch(e){m=new THREE.Group()}}
+  g.add(m);g.userData={bld:1};return g;
+}
+// the pack with the building props is normally there (Svaneti is everyone's arena); ask for it anyway when a deck holds a building
+function c1NeedSv(keys){try{if(SV.st===0&&(keys||[]).some(function(k){return T[k]&&T[k].bld}))svLoad()}catch(e){}}
+
+/* ----- card pictures of the spells and buildings (drawn here; the three units are rendered from their models like every hero) ----- */
+function cArt(bg1,bg2,body){return '<svg class="c1a" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="7" fill="'+bg2+'"/><path d="M0 7a7 7 0 017-7h20a7 7 0 017 7v15H0z" fill="'+bg1+'" opacity=".5"/><path d="M0 7a7 7 0 017-7h20a7 7 0 017 7v7H0z" fill="'+bg1+'" opacity=".75"/>'+body+'</svg>'}
+var CART={
+  setkva:cArt('#d4eefc','#8fc4e6','<path d="M4.500 13.500a4.800 4.800 0 014.300-4.800A6.800 6.800 0 0121.800 7a5 5 0 017.700 6.500z" fill="#7d8c9f"/><path d="M4.500 13.500c.1-1 .5-2 1.200-2.700 3.500 1.700 16 1.900 23 .3.500.700.800 1.500.800 2.400z" fill="#5f6d80"/><g stroke="#fff" stroke-width="1.300" stroke-linecap="round" opacity=".85"><path d="M9.800 15.300l-1.300 2.600M16.800 15.800l-1.300 2.600M23.800 15.300l-1.300 2.600M12.800 21.800l-1.300 2.600M20.800 22.300l-1.300 2.600"/></g><g fill="#fff" stroke="#6d9cc4" stroke-width=".7"><circle cx="7.800" cy="20.200" r="2"/><circle cx="14.800" cy="20.800" r="2.200"/><circle cx="21.800" cy="20.200" r="2"/><circle cx="10.800" cy="26.900" r="2.300"/><circle cx="18.800" cy="27.400" r="2.400"/><circle cx="26.300" cy="26.300" r="1.700"/></g>'),
+  zamtari:cArt('#2f63c9','#142a6e','<g stroke="#eaf8ff" stroke-width="2.200" stroke-linecap="round"><path d="M17 5v24M6.600 11l20.800 12M27.400 11L6.600 23"/></g><g stroke="#9fdcff" stroke-width="1.400" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M14.200 7.300L17 9.800l2.800-2.500M14.200 26.700l2.800-2.500 2.800 2.500M7.200 14.700l3.600-1.200-.7-3.700M26.800 19.300l-3.600 1.200.7 3.700M26.800 14.700l-3.600-1.200.7-3.700M7.200 19.300l3.600 1.200-.7 3.700"/></g><circle cx="17" cy="17" r="2.600" fill="#fff"/><g fill="#cfefff"><path d="M5 4l.7 1.600L7.300 6.300 5.700 7 5 8.600 4.300 7 2.700 6.300l1.600-.7zM29 26l.6 1.400 1.400.6-1.400.6-.6 1.400-.6-1.400-1.400-.6 1.400-.6zM29.500 3.500l.5 1.100 1.100.5-1.100.5-.5 1.100-.5-1.100-1.100-.5 1.100-.5z"/></g>'),
+  riskhva:cArt('#5a3a9a','#141a44','<path d="M0 34V27l6-6 4 3.500 6-8 5.500 6.500 4-3.500 8.500 8V34z" fill="#0d1230"/><path d="M5 11a4.500 4.500 0 014-4.500 6.500 6.500 0 0112.500-1.300A5 5 0 0129 11z" fill="#3b4265"/><path d="M5 11c.1-.9.400-1.700 1-2.400 4 1.400 15 1.500 22.300.2.400.6.700 1.400.7 2.200z" fill="#2a3052"/><path d="M19.500 9.500h-5l-3.300 8.300h3.600l-2.600 9.700 9.500-12h-4.400z" fill="#ffe36b" stroke="#fff8c8" stroke-width=".9" stroke-linejoin="round"/><path d="M21.500 15.500l3.800 1-2 3.200" fill="none" stroke="#ffe36b" stroke-width="1.400" stroke-linecap="round" stroke-linejoin="round"/>'),
+  khorumi:cArt('#ffcf6a','#d9482b','<g fill="#5a1d12" opacity=".5"><circle cx="6.500" cy="9" r="1.800"/><path d="M4 11.200h5l1.500 5.300-2 .5-.5 6h-3l-.5-6-2-.5z"/><circle cx="27.500" cy="9" r="1.800"/><path d="M25 11.200h5l1.500 5.300-2 .5-.5 6h-3l-.5-6-2-.5z"/></g><ellipse cx="17" cy="24.500" rx="9.500" ry="4.200" fill="#7a2416"/><path d="M7.500 15.500v9c0 2.300 4.300 4.200 9.500 4.200s9.500-1.900 9.500-4.200v-9z" fill="#b8321f"/><g stroke="#ffd76a" stroke-width="1" fill="none"><path d="M7.500 17.500l4.700 8.500 4.800-8.500 4.800 8.500 4.700-8.500"/></g><ellipse cx="17" cy="15.500" rx="9.500" ry="4.200" fill="#f6e6c4" stroke="#ffd76a" stroke-width="1.300"/><g stroke="#6b3a1c" stroke-width="1.800" stroke-linecap="round"><path d="M9 5l9.500 10M25 5l-9.500 10"/></g><circle cx="8.700" cy="4.700" r="1.500" fill="#8a4a22"/><circle cx="25.300" cy="4.700" r="1.500" fill="#8a4a22"/>'),
+  svkoshki:cArt('#bfe2f7','#7fb4dc','<path d="M0 34V25l7-9 5 6 6-10 6 9 4-4 6 7v10z" fill="#e8f1f8"/><path d="M0 34v-6l7-6 6 4 7-5 6 4 8-3v12z" fill="#6f9a62"/><path d="M12.500 10h9l1.300 21H11.200z" fill="#b9b3a6"/><path d="M12.500 10h9l.2 3h-9.400z" fill="#8d887d"/><path d="M11.500 10.500L17 4l5.500 6.500z" fill="#4f5566"/><g fill="#4a443c"><rect x="15.800" y="14" width="2.400" height="3.200" rx="1.200"/><rect x="15.800" y="20" width="2.400" height="3.200" rx="1.200"/><rect x="15.300" y="26.500" width="3.400" height="4.500" rx="1.200"/></g><path d="M17 4V1.200" stroke="#6b4526" stroke-width=".9"/><path d="M17 1.200h4.800l-1.200 1.500 1.200 1.500H17z" fill="#f5b83d"/><path d="M13 18.500h8M12.700 24.500h8.600" stroke="#9a9488" stroke-width=".6"/>'),
+  qokhi:cArt('#cfe9c0','#84b56e','<path d="M0 34v-9l8-7 6 4 7-6 6 5 7-3v16z" fill="#6f9a62"/><path d="M0 34v-5h34v5z" fill="#5d8a52"/><path d="M5.500 18.500h17v11h-17z" fill="#bdb4a2"/><path d="M5.500 18.500h17v2.200h-17z" fill="#8d8474"/><path d="M3 19.500L14 9.500l11 10z" fill="#8a7a3e"/><path d="M5.500 19.500L14 11.800l8.500 7.700z" fill="#a7954c"/><rect x="11.500" y="22.500" width="5" height="7" rx="1" fill="#4a3320"/><g stroke="#9c9484" stroke-width=".6"><path d="M6 23.500h5M17 25.500h5M6 27.500h5"/></g><g fill="#f4ead2" stroke="#8a7a5c" stroke-width=".6" stroke-linejoin="round"><path d="M24.500 30.500v-4.800c0-1.800 1-3 2.800-3.300l-.4-2 1.700 1.100 1.700-1.100-.3 2.100c1 .6 1.500 1.500 1.500 2.800l-1.800.8v4.400z"/></g><circle cx="28.300" cy="24.400" r=".55" fill="#3a2a1a"/><circle cx="30.300" cy="24.600" r=".5" fill="#3a2a1a"/>')
+};
+(function(){var k;for(k in CART){try{HL.pk[k]=1}catch(e){}}try{HL.pk.baqbaq=1}catch(e){}})();
+// Baqbaq-Devi's picture is the picture of the model it borrows, tinted like the model (CSS)
+var picC=pic;pic=function(k){return CART[k]?CART[k]:(k==='baqbaq'&&PORTRAIT[BAQ_MODEL]?'<img alt="" class="c1baq" src="'+PORTRAIT[BAQ_MODEL]+'">':picC(k))};
+/* ----- the rule-based bot (team 1; its half is z < 0). Reference: design2/spec.md A6 and design2/sim/patch.js.
+   Skill s = trophies / 1000: at 0 every decision is the old random bot's (stepBot0), at 1 none is. BOT_EDGE stays as it was.
+   BM.mir is for the test bench only: the same code then plays the other side in a mirrored world and its plays are collected, not played. ----- */
+var BM={ai:1,s:0,fix:null,eEn:5,eT:0,sup:0,mir:null,old:0,last:0};
+var BST={def:0,spell:0,push:0,sup:0,cyc:0,old:0,fixd:0,think:0};
+BOT_QUICK=0; // the think interval below replaces the old "answers sooner" factor
+function bLerp(a,b,k){return a+(b-a)*k}
+function bRole(k){var d=T[k];
+  if(d.spell)return 'spell';if(d.bld)return 'bld';if(d.heal)return 'heal';if(d.towersOnly)return 'win';
+  if(isRanged(k))return 'ranged';if((d.count||1)>=3)return 'swarm';
+  if(d.hp>=1500)return 'tank';if(d.hp>=650)return 'mini';return 'fast'}
+function bAir(k){return hitsAir(k)}
+function bVal(u){var d=T[u.type];return (d.cost||1)/(d.count||1)*clamp(u.hp/u.max,0.3,1)}
+function bPX(u,dl){return u.x+(u.moving?Math.sin(u.face)*T[u.type].speed*dl:0)}
+function bPZ(u,dl){return u.z+(u.moving?Math.cos(u.face)*T[u.type].speed*dl:0)}
+function bDmg(d){return (d.spU||0)+(d.burnDps||0)*(d.burnDur||0)*0.66}
+// every play of team 1 passes here: the position is made legal for the card (never an illegal play, whatever rule asked for it)
+function botFix(slot,x,z){
+  var k=hand[1][slot],d=T[k],i,c,u,best=null;
+  if(!d||d.cost>energy[1]+1e-9)return null;
+  if(d.spell){
+    if(BM.old&&d.sp==='buff'){ // the old bot throws every spell at enemies: the dance goes on its own front fighters, or is kept
+      for(i=0;i<units.length;i++){u=units[i];if(u.team===1&&u.hp>0&&!T[u.type].bld&&!T[u.type].heal&&u.z>-2.5&&(!best||u.z>best.z))best=u}
+      if(!best)return null;x=best.x;z=best.z;
+    }
+    return [clamp(x,-5.4,5.4),clamp(z,-9.7,9.7)];
+  }
+  x=clamp(x,-4.8,4.8);
+  if(d.bld){
+    z=clamp(z,-8.8,-1.3);if(bldOk(1,x,z))return [x,z];
+    c=[[x<0?-0.9:0.9,-3.9],[x<0?0.9:-0.9,-3.9],[x<0?-1.5:1.5,-6.4],[x<0?1.5:-1.5,-6.4],[0,-2.6],[-3.9,-3.2],[3.9,-3.2],[0,-5.2]];
+    for(i=0;i<c.length;i++)if(bldOk(1,c[i][0],c[i][1])){BST.fixd++;return c[i]}
+    return null;
+  }
+  return [x,clamp(z,-8.8,-reach(1,x))];
+}
+function BOTPLAY(s,x,z){play(1,s,x,z)}
+// best centre for a spell. mine=false: enemy units (damage / freeze); mine=true: own units (buff)
+function bSpot(d,mine){
+  var best=null,i,j,a,e,cx,cz,r=d.radius,dl=(d.delay||0.32),dm=bDmg(d),tm=mine?1:0,pass,V,K,nn,x,z;
+  for(i=0;i<units.length;i++){a=units[i];if(a.team!==tm||a.hp<=0||(T[a.type].bld&&mine))continue;
+    cx=bPX(a,dl);cz=bPZ(a,dl);
+    for(pass=0;pass<2;pass++){V=0;K=0;nn=0;x=0;z=0;
+      for(j=0;j<units.length;j++){e=units[j];if(e.team!==tm||e.hp<=0)continue;
+        if(dist(bPX(e,dl),bPZ(e,dl),cx,cz)>r*0.92)continue;
+        nn++;x+=bPX(e,dl);z+=bPZ(e,dl);
+        if(mine){if(!T[e.type].bld&&!T[e.type].heal)V+=bVal(e)}
+        else if(dm>0){if(e.hp<=dm){V+=bVal(e);K++}else V+=bVal(e)*dm/e.hp*0.6}
+        else V+=bVal(e);
+      }
+      if(pass===0&&nn>1){cx=x/nn;cz=z/nn}
+    }
+    if(!best||V>best.v)best={x:cx,z:cz,v:V,n:nn,k:K};
+  }
+  return best;
+}
+function bLowTower(){var w=null;towers.forEach(function(t){if(t.team===0&&t.alive&&(!w||t.hp<w.hp))w=t});return w}
+function bSpells(s,threat){
+  var i,k,d,sp,t,w=bLowTower(),m=botMul||1;
+  for(i=0;i<4;i++){k=hand[1][i];d=T[k];if(!d.spell||d.cost>energy[1])continue;
+    if(Math.random()>bLerp(0.45,1,s))continue; // low leagues often miss the moment
+    if(d.sp==='buff'){sp=bSpot(d,true);if(sp&&sp.v>=3.5&&sp.z>-1.2&&sp.n>=2){BOTPLAY(i,sp.x,sp.z);return true}continue}
+    if(d.sp==='freeze'){
+      sp=bSpot(d,false);
+      if(sp&&sp.v>=5&&sp.z<-2.2){BOTPLAY(i,sp.x,sp.z);return true}
+      // offence: own fighters at an enemy tower: freeze the tower (and whoever defends it)
+      var hit=0;t=null;towers.forEach(function(q){if(q.team===0&&q.alive&&!(q.frozen>0)){var v=0;units.forEach(function(u){if(u.team===1&&u.hp>0&&T[u.type].dmg>0&&dist(u.x,u.z,q.x,q.z)<3.2)v+=bVal(u)});if(v>hit){hit=v;t=q}}});
+      if(t&&hit>=3.5){BOTPLAY(i,t.x,t.z-0.6);return true}
+      continue;
+    }
+    // damage spells
+    if(w&&d.spT*m>=w.hp){BOTPLAY(i,w.x,w.z);return true} // it finishes a tower
+    sp=bSpot(d,false);
+    if(sp){
+      var tb=0;towers.forEach(function(q){if(q.team===0&&q.alive&&dist(q.x,q.z,sp.x,sp.z)<=d.radius+TOWER_R)tb=d.spT/260});
+      if((sp.n>=3&&sp.v+tb>=d.cost*0.8)||sp.v+tb>=d.cost*1.1||(sp.k>=2&&sp.v+tb>=d.cost*0.9)){BOTPLAY(i,sp.x,sp.z);return true}
+    }
+    // time is nearly up and towers are level: spell damage decides the HP tie-break; or energy is about to overflow
+    if(w&&((!ot&&clock<10)||(energy[1]>=9.6&&!threat))&&d.spT>0){BOTPLAY(i,w.x,w.z);return true}
+  }
+  return false;
+}
+function bCheapest(f){var b=-1,i,k;for(i=0;i<4;i++){k=hand[1][i];if(T[k].cost<=energy[1]&&f(k,T[k])&&(b<0||T[k].cost<T[hand[1][b]].cost))b=i}return b}
+function bFind(f){var b=-1,bs=-1e9,i,k,v;for(i=0;i<4;i++){k=hand[1][i];if(T[k].cost>energy[1])continue;v=f(k,T[k],bRole(k));if(v>bs){bs=v;b=i}}return bs>-1e8?{i:b,v:bs}:null}
+function stepBotNew(){
+  var s=BM.s,i,u,d,li,th=[0,0],thU=[[],[]],df=[0,0],dfA=[0,0],stack=[0,0],lead=[null,null],zc=bLerp(0.4,1.7,s),jit=bLerp(1.6,0.25,s);
+  // estimate of the opponent's energy (it only knows what it has seen played); kept for a later rule, nothing reads it yet
+  BM.eEn=Math.min(10,BM.eEn+enRate()*Math.max(0,now-BM.eT));BM.eT=now;
+  if(now<botNx)return;
+  botNx=now+bLerp(2.4,0.7,s)*(0.7+0.6*Math.random());BST.think++;
+  if(Math.random()<1-s){BST.old++;var keep=botNx;botNx=0;BM.old=1;try{stepBot0()}finally{BM.old=0}botNx=keep;return} // a careless moment: the old random play
+  for(i=0;i<units.length;i++){u=units[i];if(u.hp<=0)continue;d=T[u.type];li=u.x<0?0:1;
+    if(u.team===0){if(d.bld)continue;if(u.z<zc||(d.towersOnly&&u.z<zc+1.5)){th[li]+=bVal(u);thU[li].push(u)}else stack[li]+=bVal(u)}
+    else{if(d.dmg>0&&!d.towersOnly&&u.z<1.5){df[li]+=bVal(u);if(bAir(u.type))dfA[li]+=bVal(u)}
+      if(!d.bld&&!d.heal&&(!lead[li]||u.z>lead[li].z))lead[li]=u}
+  }
+  var need=[0,0],L,big,allFly,nSmall,rangedT,tOnly;
+  for(li=0;li<2;li++){
+    allFly=thU[li].length>0;tOnly=thU[li].length>0;
+    thU[li].forEach(function(e){if(!T[e.type].fly)allFly=false;if(!T[e.type].towersOnly)tOnly=false});
+    var tw=towers[3+li],credit=tw&&tw.alive&&!tOnly?(tw.hp>500?1.2:0.4):0;
+    need[li]=th[li]-0.9*(allFly?dfA[li]:df[li])-credit;
+  }
+  L=need[0]>need[1]?0:1;
+  var threat=need[L]>0.5&&thU[L].length>0;
+  if(bSpells(s,threat)){BST.spell++;botNx+=0.3;return}
+  var x,z,pick,r;
+  if(threat){
+    big=null;nSmall=0;rangedT=null;allFly=true;
+    thU[L].forEach(function(e){if(!big||e.max>big.max)big=e;if(e.max<=260)nSmall++;if(isRanged(e.type)&&e.max<=700&&(!rangedT||e.z<rangedT.z))rangedT=e;if(!T[e.type].fly)allFly=false});
+    tOnly=!!T[big.type].towersOnly;
+    var pull=tOnly&&!(big.tl&&big.tl.king!==undefined); // a tower-seeker that already hits a tower is locked on it: a building no longer pulls it
+    var splashT=thU[L].some(function(e){var q=T[e.type];return !!(q.splash||q.sweep||q.crit)});
+    pick=bFind(function(k,q,r){
+      var v=0;
+      if(r==='spell')return -1e9;
+      if(allFly&&!bAir(k))return -1e9;
+      if(r==='win')return -4;
+      if(r==='heal')return df[L]>1?-1:-5;
+      if(r==='bld')v=q.dmg>0?(pull?6:(T[big.type].giant||big.max>=1500?3.5:2)):(pull?4.5:(tOnly?2.2:0.5));
+      else if(r==='ranged')v=(big.max>=700?3:1.6)+(q.splash&&nSmall>=3?3:0)+(allFly?3:0);
+      else if(r==='swarm')v=(thU[L].length<=2&&!splashT?3.2:(splashT?0.2:1.2))+(tOnly?1:0);
+      else if(r==='fast')v=(rangedT?3.2+(q.hunt?1:0):1.2)+(q.air&&allFly?2:0);
+      else if(r==='mini')v=(rangedT?2.2:1.8)+(nSmall>=3?0.8:0);
+      else v=need[L]>=5?3:1; // tank
+      v-=Math.abs(q.cost-Math.max(1,need[L]))*0.45;if(q.cost>need[L]+2.5)v-=1.2;
+      return v;
+    });
+    if(!pick||pick.v<0.2){ // nothing sensible: with spare energy drop anything that can fight
+      if(energy[1]<bLerp(5,8,s)&&need[L]<3)return;
+      pick=bFind(function(k,q,r){return r==='spell'||r==='heal'||(allFly&&!bAir(k))?-1e9:(r==='win'?-3:0)-q.cost*0.1});
+      if(!pick)return;
+    }
+    d=T[hand[1][pick.i]];r=bRole(hand[1][pick.i]);
+    if(r==='bld'){x=(L?1:-1)*0.9;z=-3.9}
+    else if(r==='ranged'){x=big.x*0.45;z=clamp(big.z-3.3,-7.2,-1.5)} // kite towards the middle, where the king tower also reaches
+    else if(rangedT&&(r==='fast'||r==='mini')){
+      if(rangedT.z>0.9&&need[L]<4)return; // wait until it has crossed
+      x=rangedT.x;z=clamp(rangedT.z-0.4-T[rangedT.type].speed,-8.6,-1.3)}
+    else{x=big.x+(big.x<0?0.5:-0.5);z=clamp(big.z-1.0-T[big.type].speed,-7.8,-1.3)}
+    if(r!=='bld'){x+=(Math.random()-0.5)*jit;z+=(Math.random()-0.5)*jit*0.6}
+    BST.def++;BM.sup=now+6;BOTPLAY(pick.i,clamp(x,-4.8,4.8),clamp(z,-8.8,-1.3));return;
+  }
+  // ---- no threat: support a push, start one, or cycle ----
+  var late=ot||clock<=60,a=towers.filter(function(t){return t.team===0&&!t.king&&t.alive}),side;
+  side=Math.random()<0.5?0:1;
+  if(a.length===1)side=a[0].x<0?0:1;else if(a.length===2&&a[0].hp!==a[1].hp)side=(a[0].hp<a[1].hp?a[0]:a[1]).x<0?0:1;
+  var pocket=a.length<2?(a.length===1?(a[0].x<0?1:0):side):-1; // a fallen tower's side
+  // 1. support: a fighter of ours is walking in: put a shooter / healer behind it, a tank in front of shooters
+  for(li=0;li<2;li++){u=lead[li];if(!u||u.z<-6.5)continue;
+    var uv=0,hasR=false,hasT=false;units.forEach(function(e){if(e.team===1&&e.hp>0&&!T[e.type].bld&&(e.x<0?0:1)===li&&Math.abs(e.z-u.z)<4){uv+=bVal(e);if(isRanged(e.type)||T[e.type].heal)hasR=true;if(e.max>=700)hasT=true}});
+    if(uv<2.4&&now>BM.sup)continue;
+    if(energy[1]<(late?3:bLerp(4,5,s)))continue;
+    pick=bFind(function(k,q,r){
+      if(r==='spell'||r==='bld')return -1e9;
+      if(hasT&&!hasR)return r==='ranged'?3:(r==='heal'?2.5:(r==='swarm'?1:0));
+      if(!hasT)return r==='tank'||r==='mini'||r==='win'?3:(r==='swarm'?1:0);
+      return r==='heal'?1.5:(r==='swarm'||r==='fast'?1.2:0.5);
+    });
+    if(pick&&pick.v>=1&&uv+energy[1]>=bLerp(6,7.5,s)){
+      r=bRole(hand[1][pick.i]);
+      if(r==='ranged'||r==='heal'){x=u.x;z=u.z-1.7}else if(r==='tank'||r==='mini'||r==='win'){x=u.x;z=u.z+1.2}else{x=u.x+0.6;z=u.z-0.8}
+      var lim=pocket===li?4.2:-1.3;
+      BST.sup++;BOTPLAY(pick.i,clamp(x+(Math.random()-0.5)*jit*0.5,-4.8,4.8),clamp(z,-8.6,lim));return;
+    }
+  }
+  // 2. opposite-lane pressure: the opponent is building a push in one lane -> go where it is not
+  if(stack[0]+stack[1]>=4&&Math.random()<0.7*s){side=stack[0]>stack[1]?1:0}
+  var hc=0;for(i=0;i<4;i++)hc+=T[hand[1][i]].cost;hc/=4;
+  var want=late?Math.min(6,hc*1.6+1):Math.min(bLerp(6.5,9.2,s),hc*2+1.5);
+  if(energy[1]<want)return;
+  // 3. start a push: the heaviest body at the back (energy refills while it walks); the spawner hut early; otherwise cycle the cheapest card
+  pick=bFind(function(k,q,r){
+    if(r==='spell'||r==='heal')return -1e9;
+    if(r==='bld')return q.spawn?2.6:-1e9;
+    return (r==='tank'||r==='win'?3:(r==='mini'?2:(r==='ranged'?0.8:1)))+q.cost*0.1;
+  });
+  if(pick&&pick.v>=1.9){
+    d=T[hand[1][pick.i]];r=bRole(hand[1][pick.i]);
+    if(r==='bld'){x=(side?1:-1)*1.5;z=-6.4}
+    else if(pocket>=0&&Math.random()<BOT_POCKET){x=BR[pocket]+(Math.random()-0.5);z=1.4+Math.random()*0.8}
+    else{x=BR[side]+(Math.random()-0.5)*jit;z=energy[1]>=9.5||late?(d.speed<0.6?-3.5:-2.2):-8.2}
+    BST.push++;BM.sup=now+14;BOTPLAY(pick.i,clamp(x,-4.8,4.8),z);return;
+  }
+  i=bCheapest(function(k,q){return !q.spell&&!q.heal&&!(q.bld&&!q.spawn)});
+  if(i>=0&&(energy[1]>=9||T[hand[1][i]].cost<=3)){BST.cyc++;BM.sup=now+8;BOTPLAY(i,clamp(BR[side]+(Math.random()-0.5)*1.6,-4.8,4.8),isRanged(hand[1][i])?-6.5:-3-Math.random()*2);return}
+}
+var stepBotC=stepBot;stepBot=function(){
+  if(!BM.ai){BM.old=1;try{stepBotC()}finally{BM.old=0}return}
+  if(C1.tut){tutBot();return}
+  BM.s=BM.fix===null?botSharp():BM.fix;
+  stepBotNew();
+  try{emBotStep()}catch(e){}
+};
+
+/* ----- the bot's deck: roles first, then fillers, then the average cost is pulled into 3.2 - 4.3 ----- */
+function botPool(){
+  var lv=Math.max(level(),3),tb=state.trBest|0;
+  return ALL.filter(function(k){return T[k].rar!=='l'&&(STARTER.indexOf(k)>=0||(unlockLevel(k)>0&&unlockLevel(k)<=lv)||(unlockTr(k)>0&&unlockTr(k)<=tb))});
+}
+function botDeckNew(s){
+  var pool=botPool(),deck=[],i,n,rest;
+  function avg(){var t=0;deck.forEach(function(k){t+=T[k].cost});return t/deck.length}
+  function take(f){var c=pool.filter(function(k){return deck.indexOf(k)<0&&f(k,T[k])});if(!c.length)return false;deck.push(pickOne(c));return true}
+  function isWin(k,d){return !d.spell&&!d.bld&&(!!d.towersOnly||((d.count||1)===1&&d.hp>=1500))}
+  function isTank(k,d){return !d.spell&&!d.bld&&!d.heal&&!isRanged(k)&&(d.count||1)===1&&d.hp>=650}
+  function isShoot(k,d){return !d.spell&&!d.bld&&isRanged(k)&&d.dmg>0}
+  if(s<0.2){
+    for(n=0;n<30;n++){deck=shuffle(pool.slice()).slice(0,8);if(deck.some(hitsAir))break}
+  }else{
+    take(isWin);take(function(k,d){return isTank(k,d)&&!isWin(k,d)})||take(isTank);
+    take(function(k,d){return isShoot(k,d)&&hitsAir(k)});take(isShoot);
+    take(function(k,d){return d.spell&&bDmg(d)>0&&d.cost<=4});
+    take(function(k,d){return !d.spell&&!d.bld&&d.cost<=2});
+    if(Math.random()<0.6)take(function(k,d){return !!d.bld||(d.spell&&!(bDmg(d)>0&&d.cost<=4))});
+    var core=deck.length;
+    while(deck.length<8&&take(function(k,d){return !d.spell&&!d.bld})){}
+    while(deck.length<8&&take(function(){return true})){}
+    // fillers only: dearest out while the deck is too dear, cheapest out while it is too cheap
+    for(n=0;n<12&&deck.length===8;n++){
+      var av=avg(),hi=av>4.3,lo=av<3.2,bi=-1;if(!hi&&!lo)break;
+      for(i=core;i<8;i++)if(bi<0||(hi?T[deck[i]].cost>T[deck[bi]].cost:T[deck[i]].cost<T[deck[bi]].cost))bi=i;
+      if(bi<0)break;
+      rest=pool.filter(function(k){return deck.indexOf(k)<0&&!T[k].spell&&!T[k].bld&&(hi?T[k].cost<T[deck[bi]].cost:T[k].cost>T[deck[bi]].cost)});
+      if(!rest.length)break;deck[bi]=pickOne(rest);
+    }
+  }
+  var mine=LEG.filter(function(k){return state.owned[k]});
+  if(mine.length&&Math.random()<0.6&&deck.length===8){ // one legendary in a filler place, never at the price of the last card that hits flyers
+    var li=6+Math.floor(Math.random()*2),lk=pickOne(LEG),was=deck[li];
+    if(deck.indexOf(lk)<0){deck[li]=lk;if(!deck.some(hitsAir))deck[li]=was}
+  }
+  return deck;
+}
+botDeckH=function(){if(C1.deck)return C1.deck.slice();return botDeckNew(botSharp())};
+/* ----- every play passes here: the bot's plays are made legal, the test bench may collect them, the tutorial follows the player's ----- */
+var playC=play;play=function(team,slot,x,z){
+  var k=hand[team][slot];
+  if(team===1){
+    var p=botFix(slot,x,z);if(!p)return;
+    if(BM.mir){BM.mir.push([slot,p[0],p[1]]);return}
+    x=p[0];z=p[1];BM.last=now;
+  }else BM.eEn=Math.max(0,BM.eEn-T[k].cost);
+  if(C1.hook)C1.hook(team,k,x,z);
+  playC(team,slot,x,z);
+  if(team===0)try{tutPlayed(k,x,z)}catch(e){}
+};
+var matchInitC=matchInit;matchInit=function(solo){
+  matchInitC(solo);C1.stw=0;C1.sp=-1;BM.eEn=5;BM.eT=0;BM.sup=0;BM.last=0;
+  try{c1NeedSv((state.deck||[]).concat(net.gdeck||[]).concat(queue[1]||[]).concat(hand[1]||[]))}catch(e){}
+};
+
+/* ----- texts: lore, skills (numbers come from T and the level), the card hint ----- */
+function sec1(v){return Math.round(v*10)/10}
+LORE.setkva='მთაში სეტყვა წუთში მოდის და წუთში გადაივლის, მაგრამ რასაც მოხვდება, აღარ ინდობს.';
+LORE.khorumi='ხორუმი აჭარული საბრძოლო ცეკვაა: დოლისა და ჭიბონის ხმაზე მეომრები ბრძოლისთვის ემზადებიან.';
+LORE.zamtari='მთის ზამთარი ერთი სუნთქვით მოდის: რასაც შეეხება, ადგილზე აშეშებს.';
+LORE.riskhva='მთაში ჭექა-ქუხილი უეცრად იცის: ჯერ ცა ბნელდება, მერე მეხი ეცემა. მას ვერც გმირი გაექცევა და ვერც კოშკი.';
+LORE.svkoshki='სვანური კოშკი საუკუნეების განმავლობაში ოჯახის ციხესიმაგრე იყო: ზედა სართულებიდან მტერს იგერიებდნენ.';
+LORE.qokhi='მთის მწყემსის ქოხი: ფარას ნაგაზები დარაჯობენ, მგელსაც კი არ უშვებენ ახლოს.';
+LORE.nagazi='ქართული ნაგაზი მთის მწყემსის ძაღლია: ფარას მგლისა და დათვისგან იცავს.';
+LORE.baqbaq='ბაყბაყ-დევი დევებს შორის უძლიერესია. დევს მოკვეთილი თავი ისევ ამოსდის, ამიტომ მასთან ბრძოლა არ უნდა გაჭიანურდეს.';
+LORE.orbi='ორბი კავკასიონის ერთ-ერთი ყველაზე დიდი ფრინველია: კლდეებზე ბუდობს და საათობით ლივლივებს მწვერვალებს ზემოთ.';
+SKILL.setkva=function(d,m){return [['სეტყვა','შელოცვა: გმირებს '+nR(d.spU*m)+', კოშკებს '+nR(d.spT*m)+' ზიანი. წვრილ ჯგუფს ერთიანად ცელავს.']]};
+SKILL.khorumi=function(d,m){return [['საბრძოლო ცეკვა','შელოცვა: წრეში მოხვედრილი შენი გმირები '+sec1(lvDur(d.dur,m))+' წამი '+Math.round((1-d.rateMul)*100)+'%-ით უფრო სწრაფად ურტყამენ და '+wPct(d.spd)+'-ით უფრო სწრაფად მოძრაობენ.']]};
+SKILL.zamtari=function(d,m){return [['ზამთრის სუნთქვა','შელოცვა: მტრის გმირებსა და კოშკებს '+sec1(lvDur(d.dur,m))+' წამით ყინავს და გმირებს '+nR(d.spU*m)+' ზიანს აყენებს.']]};
+SKILL.riskhva=function(d,m){return [['მეხი','შელოცვა: გმირებს '+nR(d.spU*m)+', კოშკებს '+nR(d.spT*m)+' ზიანი; გმირებს ნახევარი წამით აშეშებს. ჩამოვარდნას '+d.delay+' წამი სჭირდება.']]};
+SKILL.svkoshki=function(d,m){return [['შენობა',d.life+' წამი დგას და ახლოს მოსულ მტერს ესვრის, მფრინავსაც. დევი ჯერ მას ესხმის.']]};
+SKILL.qokhi=function(d,m){return [['შენობა',d.life+' წამი დგას და ყოველ '+d.every+' წამში ნაგაზს უშვებს. დანგრევისას კიდევ ერთი გამოდის.']]};
+SKILL.nagazi=function(){return [['ერთგული','იაფი და სწრაფი მეცხვარე ძაღლი: კარგია მარტო დარჩენილი მსროლელის წინააღმდეგ.']]};
+SKILL.baqbaq=function(d,m){return [['მრავალთავა','ერთი მოქნევით ყველა ახლომდგომ მტერს ურტყამს.'],['თავები ისევ ამოსდის','წამში '+nR(d.regen*m)+' სიცოცხლეს იბრუნებს.']]};
+SKILL.orbi=function(){return [['ჰაერის მტაცებელი','დაფრინავს და ურტყამს მიწაზეც და ჰაერშიც. მიწაზე მდგომი ახლო მებრძოლები ვერ წვდებიან.']]};
+SKILL.rashi=function(){return [['გადაფრენა','მდინარეს და გმირებს ზემოდან უვლის და პირდაპირ კოშკზე მიდის. შენობებსაც ზემოდან უვლის.']]};
+SKILL.devi=function(d,m,R){return [['მეორე თავი','მხოლოდ კოშკებსა და შენობებზე მიდის. როცა სიცოცხლის ნახევარი რჩება, დარტყმებს შორის დრო '+R.enrage+'%-ით უმოკლდება.']]};
+alTips();
+
+/* ----- roles: a new one for buildings; the flyers' line names the wing badge ----- */
+var FLY_TIP='მიწაზე მდგომი ახლო მებრძოლები ვერ წვდებიან: აჩერებენ მსროლელები, კოშკები, შენობები და ნიშნით <b>ჰაერსაც ურტყამს</b> მონიშნული გმირები.';
+RICO.bld='<path d="M3 15V7.500L8 2.500l5 5V15h-3.200v-4H6.200v4z"/><path d="M11 3h1.800v2.600L11 3.800z"/>';
+ROLES.bld=['შენობა','#b9a27a','არ მოძრაობს და თანდათან ცვდება: გარკვეულ დროს დგას.','დადგი შუაში, კოშკების წინ: დევი ჯერ მას მიადგება.'];
+if(ROLE_ORDER.indexOf('bld')<0)ROLE_ORDER.push('bld');
+ROLE_OF.setkva=['spell'];ROLE_OF.zamtari=['spell','','','ესროლე მაშინ, როცა მტერი შენს კოშკთან მოვიდა, ან როცა შენი გმირები მის კოშკს ურტყამენ: გაყინული კოშკი არ ისვრის.'];
+ROLE_OF.riskhva=['spell','','','ნელა ჩამოდის: ესროლე კოშკს ან იქ, სადაც მტერი დგას და არ მოძრაობს.'];
+ROLE_OF.khorumi=['spell','','','ესროლე შენს გმირებს, როცა ხიდს გადავიდნენ: მტრებს არაფერს უშვრება.'];
+ROLE_OF.svkoshki=['bld'];ROLE_OF.qokhi=['bld','მომხმობი','','დადგი უკან, მეფის კოშკთან ახლოს: რაც უფრო დიდხანს დგას, მით მეტი ნაგაზი გამოვა.'];
+ROLE_OF.nagazi=['kill'];ROLE_OF.baqbaq=['tank','','','ძვირია და ნელი: დასვი უკან, რომ ენერგია აგროვო, და მკურნალი მიაყოლე.'];
+ROLE_OF.orbi=['fight','მფრინავი','',FLY_TIP];
+ROLE_OF.rashi[3]=FLY_TIP;if(ROLE_OF.paskunji)ROLE_OF.paskunji[3]='თვითონ არ იბრძვის: გაუშვი ძლიერი გმირების თავზე. '+FLY_TIP;
+ALL.forEach(function(k){var r=ROLE_OF[k]||['fight'];T[k].role=r[0];if(r[1])T[k].tag=r[1]});
+CAST=null;
+
+/* ----- numbers on the hero sheet ----- */
+var statsOfC=statsOf;statsOf=function(k,m){
+  var d=T[k],a;
+  if(d.sp){
+    a=[];
+    if(d.sp==='buff'||d.sp==='freeze')a.push([d.sp==='buff'?'ხანგრძლივობა, წამი':'გაყინვა, წამი',sec1(lvDur(d.dur,m))]);
+    if(d.spU>0)a.push(['ზიანი გმირებს',nR(d.spU*m)]);
+    if(d.spT>0)a.push(['ზიანი კოშკებს',nR(d.spT*m)]);
+    return a;
+  }
+  a=statsOfC(k,m);
+  if(d.spawn){a.push(['ნაგაზის სიცოცხლე',nR(T[d.spawn].hp*m)]);a.push(['ნაგაზის ზიანი',nR(T[d.spawn].dmg*m)])}
+  if(d.regen)a.push(['აღდგენა წამში',nR(d.regen*m)]);
+  return a;
+};
+upRows=function(a,b){var h='';a.forEach(function(r,i){var n=b[i][1];h+='<span>'+r[0]+'</span><b>'+r[1]+'</b><i>→</i><b class="nx">'+n+'</b><em>+'+sec1(n-r[1])+'</em>'});return h};
+var AIRB='<span class="airb" role="img" aria-label="ჰაერსაც ურტყამს"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="#4aa8ff"/><path d="M3 10c2-.5 3.500-2 4.500-5 1 2 1 4-.5 6z" fill="#fff"/><path d="M11 12V5.500M8.800 7.500L11 5l2.200 2.500" fill="none" stroke="#fff" stroke-width="1.400" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
+ICO.bd='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 15V7.500L8 2.500l5 5V15h-3.200v-4H6.200v4z" fill="#e3cfa0"/></svg>';
+ICO.ar='<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="#4aa8ff"/><path d="M3 10c2-.5 3.500-2 4.500-5 1 2 1 4-.5 6z" fill="#fff"/><path d="M11 12V5.500M8.800 7.500L11 5l2.200 2.500" fill="none" stroke="#fff" stroke-width="1.400" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+chipsOf=function(k,m){
+  var d=T[k],h=chip('en',d.cost,'ენერგია');
+  if(d.spell){
+    h+=chip('rg',d.radius,'რადიუსი');
+    if(d.sp==='buff')return h+chip('rt',sec1(lvDur(d.dur,m))+' წმ','ხანგრძლივობა')+chip('tg','შენი გმირები');
+    if(d.sp==='freeze')h+=chip('rt',sec1(lvDur(d.dur,m))+' წმ','გაყინვა');
+    if(d.delay>=1)h+=chip('rt',d.delay+' წმ','ჩამოვარდნა');
+    return h+chip('tg','გმირები და კოშკები')+chip('ar','მიწა და ჰაერი','სამიზნე');
+  }
+  h+=chip('hp',nR(d.hp*m)+(d.count?' × '+d.count:''),'სიცოცხლე');
+  if(d.dmg>0){h+=chip('dm',nR(d.dmg*m),'ზიანი');h+=chip('rt',d.rate+' წმ','დარტყმა')}
+  if(d.dmg>0||!d.heal){if(!d.bld||d.dmg>0)h+=chip('rg',isRanged(k)?d.range:'ახლო',isRanged(k)?'მანძილი':'ბრძოლა')}
+  else h+=chip('rg',d.aoe||d.range,d.aoe?'კურნების რადიუსი':'კურნების მანძილი');
+  if(d.bld){h+=chip('bd',d.life+' წმ','დგას');if(d.spawn)h+=chip('ct','ყოველ '+d.every+' წმ','ნაგაზი')}
+  else h+=chip('sp',speedW(d.speed),'სვლა');
+  if(d.dmg>0)h+=d.towersOnly?chip('tg',d.noPull?'მხოლოდ კოშკები':'კოშკები და შენობები'):(hitsAir(k)?chip('ar','მიწა და ჰაერი','სამიზნე'):chip('tg','მხოლოდ მიწა','სამიზნე'));
+  if(d.fly)h+=chip('fl','დაფრინავს');
+  return h;
+};
+var metersOfC=metersOf;metersOf=function(k,m){
+  var a=metersOfC(k,m),d=T[k];
+  if(d.bld&&a.length){a[a.length-1]=['დგას',mPct(d.life,40),d.life+' წამი','sp'];if(d.spawn)a[1]=['ზიანი',mPct(dpsOf(d.spawn,m),castMax().dps,true),'ნაგაზები','dm'];if(!(d.dmg>0))a.splice(2,1)}
+  return a;
+};
+
+/* ----- tiles and hand cards: the type word and the wing badge sit on the picture ----- */
+function c1Pic(k){var t=T[k].spell?'sp':(T[k].bld?'bl':'he');return '<span class="c1p">'+pic(k)+'<i class="c1ty t-'+t+'">'+cardType(k)+'</i>'+(hitsAir(k)?AIRB:'')+'</span>'}
+var tileC=tile;tile=function(k,extra){
+  var h=tileC(k,extra),p=pic(k),tr;
+  if(h.indexOf(p)>=0)h=h.replace(p,function(){return c1Pic(k)});
+  if(!state.owned[k]){tr=unlockTr(k);if(tr)h=h.replace('<span class="sub">ლეველი 0</span>','<span class="sub">'+tr+' თასი</span>')}
+  return h;
+};
+var renderHandC=renderHand;renderHand=function(){
+  try{tutHand()}catch(e){}
+  renderHandC();
+  try{
+    var i,el,im;
+    for(i=0;i<4;i++){el=$('slot-'+i);if(!el||!hitsAir(hand[0][i])||!el.querySelector)continue;
+      im=el.querySelector('img,svg');if(im&&im.insertAdjacentHTML)im.insertAdjacentHTML('afterend',AIRB)}
+  }catch(e){}
+  try{c1Tips()}catch(e){}
+};
+// two one-time lines, the first time such a card is in the opening hand
+function c1Tips(){
+  if(mode!=='home'||C1.tut||!state.tips)return; // (renderHand runs once before the match's mode is set: that is the opening hand)
+  var sp=false,bl=false,tx='';
+  hand[0].forEach(function(k){if(T[k].spell)sp=true;if(T[k].bld)bl=true});
+  if(sp&&!state.tips.sp){state.tips.sp=1;tx='ეს <b>შელოცვაა</b>: გმირი არ არის. ესროლე იქ, სადაც მტრები ერთად დგანან, თუნდაც მოწინააღმდეგის ნახევარზე.'}
+  else if(bl&&!state.tips.bl){state.tips.bl=1;tx='ეს <b>შენობაა</b>: არ მოძრაობს და დროთა განმავლობაში ცვდება. დადგი შენს ნახევარზე, კოშკების წინ.'}
+  if(tx){C1.tip=tx;setTimeout(function(){if(C1.tip&&mode==='play'){$('hint').innerHTML=C1.tip}C1.tip=''},60)}
+}
+
+/* ----- the hero sheet: type word in the header, own stage for the new spells and the buildings, trophy unlock text ----- */
+var cardSheetC=cardSheet;cardSheet=function(k){
+  cardSheetC(k);
+  try{
+    var d=T[k],sh=$('sheet'),hd=sh.querySelector('.hhd'),bx=$('hsBox'),e,tr=unlockTr(k);
+    if(hd){e=hd.querySelector('.rar');if(e&&e.insertAdjacentHTML)e.insertAdjacentHTML('beforebegin','<span class="c1ty big t-'+(d.spell?'sp':(d.bld?'bl':'he'))+'">'+cardType(k)+'</span>')}
+    if(bx&&(d.sp||d.bld)){
+      bx.className+=' c1st';
+      e=bx.querySelector('.hsh');if(e)e.textContent='';
+      if(d.sp){var kids=bx.querySelectorAll('.spg,.spt,.spr,.spx,.spf,.spb'),i;for(i=0;i<kids.length;i++)kids[i].parentNode.removeChild(kids[i]);bx.insertAdjacentHTML('afterbegin','<div class="hsi c1big">'+pic(k)+'</div>')}
+    }
+    if(hitsAir(k)&&hd&&hd.insertAdjacentHTML)hd.insertAdjacentHTML('beforeend','<span class="airl">'+AIRB+'ჰაერსაც ურტყამს</span>');
+    if(!state.owned[k]&&tr){e=sh.querySelector('.upb p');if(e)e.innerHTML='<b>ჯერ არ გაქვს.</b> იხსნება, როცა '+tr+' თასს მიაღწევ. შენი რეკორდი: '+(state.trBest|0)+'.'}
+  }catch(e){}
+};
+
+/* ----- unlocks by best trophies; old saves; the trophy road ----- */
+function c1Grant(){ // gives every card whose threshold the record has reached; returns the new keys
+  var got=[],t,k;
+  for(t in UNLOCK_TR){k=UNLOCK_TR[t];if(+t<=(state.trBest|0)&&T[k]&&!state.owned[k]){state.owned[k]={lvl:1,sh:0};got.push(k)}}
+  got.sort(function(a,b){return unlockTr(a)-unlockTr(b)});
+  return got;
+}
+function hasProgress(s){return s.wins>0||s.xp>0||s.tr>0||s.trBest>0||!!(s.st&&s.st.b&&s.st.b.w+s.st.b.l+s.st.b.d>0)}
+function c1Norm(s){
+  var old=hasProgress(s);
+  if(s.tut===undefined)s.tut=old?1:0;
+  s.tut=clamp(s.tut|0,0,2);
+  if(s.nc===undefined)s.nc=old?0:1;
+  s.nc=s.nc?1:0;
+  if(!s.tips||typeof s.tips!=='object')s.tips={};
+  s.tips={sp:s.tips.sp?1:0,bl:s.tips.bl?1:0};
+  if(s.st&&typeof s.st==='object')['sp','bl','stw'].forEach(function(f){var v=Math.floor(+s.st[f]);s.st[f]=v>0&&isFinite(v)?v:0});
+  return s;
+}
+var normC=norm;norm=function(s){return c1Norm(normC(s))};
+c1Norm(state);
+var settleC=settle;settle=function(res,left,tw){
+  var R=settleC(res,left,tw),got=c1Grant();
+  if(got.length){got.forEach(function(k){R.lines.push('ახალი ბარათი: <b>'+T[k].name+'</b>')});save()}
+  return R;
+};
+function c1NewCards(){ // once, for a save that is older than these cards
+  if(state.nc||mode!=='home')return;
+  var sd=$('shade');if(!sd||!sd.hidden){setTimeout(c1NewCards,2500);return}
+  var got=c1Grant(),n=Object.keys(UNLOCK_TR).length,h;
+  state.nc=1;if(!save())return;
+  h='<h3>ახალი ბარათები</h3><p>თამაშს '+n+' ახალი ბარათი დაემატა: შელოცვები, შენობები და ახალი გმირები. '+(got.length?'შენი თასებით უკვე გაგეხსნა:':'პირველი 50 თასზე იხსნება.')+'</p>';
+  if(got.length){h+='<div class="grid c1new">';got.forEach(function(k){h+=tile(k,'')});h+='</div>'}
+  h+='<p>'+(got.length<n?'დანარჩენს თასების გზაზე ნახავ.':'ყველა უკვე შენია.')+'</p><button type="button" class="big" data-act="close">კარგი</button>';
+  sheetKey=null;openSheet(h);renderHome();
+}
+function c1Road(){
+  var box=$('lgRoad'),rows,ts,i,j,t,k,done,el,ref;if(!box||!box.children||!document.createElement)return;
+  rows=box.children;ts=Object.keys(UNLOCK_TR).map(Number).sort(function(a,b){return a-b});
+  var lg=[];for(j=0;j<rows.length;j++)lg.push(rows[j]);
+  for(i=0;i<ts.length;i++){t=ts[i];k=UNLOCK_TR[t];done=!!state.owned[k];
+    el=document.createElement('div');el.className='step c1row'+(done?' done':'');
+    el.innerHTML='<span class="n">'+(done?'✓':'')+'</span>'+pic(k)+'<span><b>'+T[k].name+'</b><br><span class="lgat">'+CUP+' '+t+' · '+cardType(k)+'</span></span><span class="st">'+(done?'გახსნილია':'დარჩა '+Math.max(0,t-(state.trBest|0))+' თასი')+'</span>';
+    ref=null;for(j=0;j<lg.length;j++)if(LG[j]&&LG[j][1]>t){ref=lg[j];break}
+    box.insertBefore(el,ref);
+  }
+}
+var renderHomeC=renderHome;renderHome=function(){
+  var got=c1Grant();if(got.length)save(); // (the test buttons move trophies without a match)
+  renderHomeC();
+  try{c1Road()}catch(e){}
+  try{
+    var g=$('deckGrid'),w=$('airWarn'),bad;
+    if(!w&&g&&g.parentNode&&document.createElement){w=document.createElement('p');w.id='airWarn';w.className='note';w.hidden=true;g.parentNode.insertBefore(w,g.nextSibling)}
+    bad=state.deck.length===8&&!state.deck.some(function(k){return hitsAir(k)||(T[k].spell&&bDmg(T[k])>0)});
+    if(w){w.hidden=!bad;w.innerHTML=bad?AIRB+' ამ დასტაში მფრინავს ვერავინ წვდება.':''}
+    var lk=$('lockGrid');if(lk&&lk.firstChild&&lk.firstChild.tagName==='P')lk.firstChild.textContent='ყველა ბარათი გახსნილია.';
+  }catch(e){}
+  if(!state.nc)setTimeout(c1NewCards,700);
+};
+
+/* ----- daily tasks, statistics, achievements ----- */
+function c1Daily(pool,mine){
+  if(mine.some(function(k){return T[k].spell}))pool.push({k:'sp',n:4,g:60});
+  if(mine.some(function(k){return T[k].bld}))pool.push({k:'bl',n:3,g:60});
+}
+var dailyTextC=dailyText;dailyText=function(x){
+  if(x.k==='sp')return 'გამოიყენე '+x.n+' შელოცვა';
+  if(x.k==='bl')return 'დადგი '+x.n+' შენობა';
+  if(x.k==='hero'&&T[x.h]&&(T[x.h].spell||T[x.h].bld))return (T[x.h].bld?'დადგი ':'გამოიყენე ')+T[x.h].name+' '+x.n+'\u2011ჯერ';
+  return dailyTextC(x);
+};
+var matchDoneC=matchDone;matchDone=function(res,forfeit,tw){
+  var pl=(played||[]).slice(),sp=0,bl=0,R;
+  pl.forEach(function(k){if(T[k]){if(T[k].spell)sp++;else if(T[k].bld)bl++}});
+  R=matchDoneC(res,forfeit,tw);
+  try{
+    var a=state.st;a.sp=(a.sp|0)+sp;a.bl=(a.bl|0)+bl;a.stw=(a.stw|0)+(C1.stw|0);C1.stw=0;
+    if(!forfeit){if(sp)dailyAdd('sp',sp,null,true);if(bl)dailyAdd('bl',bl,null,true);R.done=dailyNew.slice()}
+    save();
+  }catch(e){}
+  return R;
+};
+var achListC=achList;achList=function(){
+  var l=achListC(),a=state.st;
+  l.forEach(function(x){if(x[0]==='სრული დასტა')x[1]='გახსენი ყველა ბარათი'});
+  l.push(['შემლოცველი','გამოიყენე 50 შელოცვა',a.sp|0,50,6]);
+  l.push(['მშენებელი','დადგი 25 შენობა',a.bl|0,25,9]);
+  l.push(['ზეცის რისხვა','დაანგრიე კოშკი შელოცვით',a.stw|0,1,12]);
+  return l;
+};
+var profileMainC=profileMain;profileMain=function(){return profileMainC().replace('გახსნილი გმირი','გახსნილი ბარათი')};
+
+/* ----- duel protocol: both sides must speak the same version, or no duel starts ----- */
+C1.pv=Object.create(null);
+function pvOf(code){return C1.pv[code]||1}
+function pvSheet(nick,theirs){
+  if(mode!=='home')return;
+  sheetKey=null;
+  openSheet('<h3>ვერსიები განსხვავდება</h3><p>შენ და <b>'+esc(nick)+'</b> თამაშის სხვადასხვა ვერსიაზე ხართ, ამიტომ დუელი ვერ დაიწყება.</p><p><b>ორივემ განაახლეთ თამაში</b> და თავიდან სცადეთ.</p><button type="button" class="big" data-act="close">გასაგებია</button>');
+}
+var sendToV=sendTo;sendTo=function(c,m){if(m&&(m.t==='hi'||m.t==='invite'||m.t==='accept'||m.t==='start'||m.t==='rm'))m.pv=PROTO;sendToV(c,m)};
+var inviteC=invite;invite=function(code){
+  var f=friend(code);
+  if(f&&online(code)&&mode==='home'&&pvOf(code)!==PROTO){pvSheet(f.nick);return}
+  inviteC(code);
+};
+var onMsgC=onMsg;onMsg=function(c,m){
+  if(m&&typeof m==='object'){
+    if(m.t==='hi'){var hc=cleanCode(m.code);if(hc.length===6)C1.pv[hc]=clamp((m.pv|0)||1,1,999)}
+    else if(m.t==='invite'||m.t==='accept'||m.t==='start'||m.t==='rm'){
+      var code=c&&c._code,ff=code&&friend(code),pv=(m.pv|0)||1;
+      if(code)C1.pv[code]=pv;
+      if(ff&&pv!==PROTO){
+        if(m.t==='invite')sendToV(c,{t:'busy'});
+        if(m.t==='accept'&&net.waiting===code)net.waiting=null;
+        if(m.t==='start'&&net.accepted===code)net.accepted=null;
+        if(m.t==='rm')sendToV(c,{t:'rmno',why:'left'});
+        try{gateHide()}catch(e){}
+        pvSheet(ff.nick);return;
+      }
+      if(m.t==='invite'&&(C1.tut||C1.tutAsk)){sendToV(c,{t:'busy'});return}
+    }
+  }
+  onMsgC(c,m);
+};
+
+/* ----- help: the wing badge; the tutorial can be played again ----- */
+var helpBodyC=helpBody;helpBody=function(p){
+  var h=helpBodyC(p);
+  if(p==='rules')h=h.replace(/<\/ul>$/,'<li>'+AIRB+' ფრთის ნიშანი ბარათზე ნიშნავს: ეს გმირი მფრინავსაც ურტყამს. დასტაში ერთი ასეთი მაინც გყავდეს.</li><li>გმირი, რომელმაც დარტყმა დაიწყო, სამიზნეს აღარ ცვლის, სანამ მას არ მოკლავს ან კოშკს არ დაანგრევს. გაყინვა და უკან გადაგდება სამიზნეს თავიდან აარჩევინებს.</li><li>კოშკებს და შენობებს მიწაზე მოსიარულე გმირები გვერდს უვლიან.</li><li><b>შელოცვას</b> მოედანზე ნებისმიერ ადგილას ისვრი. <b>შენობა</b> მხოლოდ შენს ნახევარზე იდგმება, არ მოძრაობს და თანდათან ცვდება.</li></ul>');
+  if(p==='cases')h=h.replace('ახალ გმირებს ლეველი ხსნის, ლეგენდარულებს კი მხოლოდ ქეისი.','ახალ ბარათებს ლეველი და თასები ხსნის, ლეგენდარულებს კი მხოლოდ ქეისი.');
+  return h;
+};
+var stHelpC=stHelp;stHelp=function(){return stHelpC()+'<button type="button" class="ghost" data-st="tut">სწავლების თავიდან გავლა</button>'};
+var stActC=stAct;stAct=function(a,el){if(a==='tut'){if(mode==='home'&&state.deck.length===8&&artReady()){closeSheet();tutStart()}return}stActC(a,el)};
+/* ----- the first match, guided (spec A8). state.tut: 0 not offered yet, 1 finished, 2 skipped. A guided match pays nothing and counts
+   for nothing (no trophies, xp, daily progress or statistics): it never reaches settle(). C1.tut = {step, t, ...} while it runs;
+   step 9 = the player pressed "skip": the same match goes on as plain practice. ----- */
+var TUT_HAND=['komble','chinka','ali','mze','aluda','khut','qursha','aragveli'];
+var TUT_TXT=['',
+  'ეს შენი <b>ენერგიაა</b>. თავისით ივსება, და ყველა ბარათს თავისი ფასი აქვს.',
+  'აირჩიე <b>კომბლე</b>: შეეხე ბარათს.',
+  'ახლა შეეხე <b>მონიშნულ ადგილს</b> ხიდთან. გმირი 1 წამში ჩაერთვება ბრძოლაში.',
+  'კომბლე თვითონ მიდის მტრის კოშკისკენ. <b>კოშკი მას ესვრის</b>: უყურე მის სიცოცხლეს.',
+  'მოწინააღმდეგემ <b>ჭინკები</b> გამოუშვა! დასვი შენი <b>ჭინკები</b> მათ გზაზე, შენი კოშკის წინ.',
+  'კარგია! მეფის კოშკს <b>სძინავს</b>, სანამ არ დაარტყამ ან გვერდითა კოშკს არ დაკარგავ. ახლა შენით ითამაშე: <b>დაანგრიე ერთი კოშკი</b>.'];
+var TUT_SPOT={3:[-2.6,2.2],5:[2.6,3.5]},tutRing=null;
+function tutEl(id,tag,cls){var e=$(id);if(!e&&document.createElement&&document.body){e=document.createElement(tag);e.id=id;if(cls)e.className=cls;e.hidden=true;document.body.appendChild(e)}return e}
+function tutOffer(){
+  C1.tutAsk=true;sheetKey=null;
+  openSheet('<h3>პირველი ბრძოლა</h3><p>გაჩვენებ, როგორ თამაშობენ: ორ წუთში ყველაფერს ისწავლი.</p><button type="button" class="big" data-tut="go">დავიწყოთ</button><button type="button" class="ghost" data-tut="skip">ვიცი, გამოტოვე</button>');
+  C1.tutAsk=true;
+}
+function tutStart(){
+  C1.tutAsk=false;C1.tutArm=true;
+  startMatch();
+  setTimeout(function(){if(C1.tutArm&&mode==='home'&&!HL.gate)C1.tutArm=false},15000);
+}
+// called from renderHand: the first call of a guided match happens inside startMatch, before the mode changes
+function tutHand(){
+  if(!C1.tutArm||mode!=='home')return;
+  C1.tutArm=false;
+  hand[0]=TUT_HAND.slice(0,4);queue[0]=TUT_HAND.slice(4);
+  C1.tut={step:0,t:0,free:false,botAt:0,first:state.tut===0,low:false,spot:null,sel:''};
+  try{if(state.live){delete state.live;save()}}catch(e){} // a guided match that is closed half-way is not a lost match
+  tutGo(1);
+}
+function tutGo(n){
+  var Q=C1.tut;if(!Q)return;
+  Q.step=n;Q.t=0;Q.hc=0;Q.low=false;Q.spot=TUT_SPOT[n]||null;Q.sel=n===2||n===3?'komble':(n===5?'chinka':'');
+  if(n===5){try{spawnCard(1,'chinka',2.6,-2,botMul||1)}catch(e){}Q.botAt=now+6}
+  if(n===6){Q.botAt=now+4;botNx=now+4}
+  if(n>=2&&n<=5&&selected>=0&&hand[0][selected]!==Q.sel){selected=-1;aim.on=false}
+  tutDraw();
+}
+function tutDraw(){
+  var Q=C1.tut,b=tutEl('tutB','div'),sk=tutEl('tutSkip','button'),bd=document.body,n=Q?Q.step:0,i,el,up;
+  if(!b||!sk||!bd)return;
+  bd.className=String(bd.className||'').replace(/\s*tut-\w+/g,'');
+  for(i=0;i<4;i++){el=$('slot-'+i);if(el&&el.classList){el.classList.remove('tuthi');el.classList.remove('tutdim')}}
+  if(!Q||n<1||n>6){b.hidden=true;sk.hidden=true;return}
+  bd.className+=' tut-on tut-s'+n;
+  up=n===4;
+  b.className=(up?'up':'dn')+(n===6?' free':'');
+  b.innerHTML='<span>'+(Q.low?'დაელოდე ენერგიას…':TUT_TXT[n])+'</span><i>'+(up?'▲':'▼')+'</i>';
+  b.hidden=false;
+  if(!sk.textContent){sk.type='button';sk.textContent='გამოტოვება'}
+  sk.hidden=false;
+  if(n>=2&&n<=5)for(i=0;i<4;i++){el=$('slot-'+i);if(!el||!el.classList)continue;
+    if(Q.sel&&hand[0][i]===Q.sel)el.classList.add('tuthi');else el.classList.add('tutdim')}
+  try{$('hint').innerHTML=''}catch(e){}
+}
+function tutOff(){
+  var b=$('tutB'),sk=$('tutSkip'),bd=document.body;
+  if(b)b.hidden=true;if(sk)sk.hidden=true;if(tutRing)tutRing.visible=false;
+  if(bd)bd.className=String(bd.className||'').replace(/\s*tut-\w+/g,'');
+}
+function tutSkip(){
+  var Q=C1.tut;if(!Q||Q.step>6)return;
+  if(Q.first&&state.tut===0){state.tut=2;save()}
+  Q.step=9;Q.free=true;tutOff();botNx=now+2;
+  renderHand();
+  try{$('hint').innerHTML='სავარჯიშო ბრძოლა: თასები არ იცვლება.'}catch(e){}
+}
+// the placement rule of steps 3 and 5 (called from aimAt); false = red ring
+function c1AimOk(d,x,z){
+  var Q=C1.tut;if(!Q||Q.step>6)return true;
+  if(Q.step!==3&&Q.step!==5&&Q.step!==6)return false;
+  if(Q.spot&&dist(x,z,Q.spot[0],Q.spot[1])>(Q.step===3?1.5:2))return false;
+  return true;
+}
+function c1AimNo(){try{$('hint').innerHTML='ცოტა უფრო ახლოს, მონიშნულ წრეში.';var b=$('tutB');if(b&&C1.tut&&C1.tut.spot&&b.firstChild)b.firstChild.innerHTML='ცოტა უფრო ახლოს, მონიშნულ წრეში.'}catch(e){}}
+var pickSlotC=pickSlot;pickSlot=function(i){
+  var Q=C1.tut;
+  if(Q&&Q.step<=6&&mode==='play'){
+    if(Q.step===1||Q.step===4)return;
+    if(Q.step!==6&&(i<0||i>3||hand[0][i]!==Q.sel))return;
+    if(Q.step===5&&energy[0]<T.chinka.cost)return;
+  }
+  pickSlotC(i);
+  if(Q&&Q.step<6)try{$('hint').innerHTML=''}catch(e){}
+  if(Q&&Q.step===2&&selected>=0)tutGo(3);
+  else if(Q&&Q.step===3&&selected<0)tutGo(2);
+};
+function tutPlayed(k){
+  var Q=C1.tut;if(!Q)return;
+  if(Q.step===3&&k==='komble')tutGo(4);
+  else if(Q.step===5&&k==='chinka')tutGo(6);
+  else if(Q.step<=6)tutDraw();
+}
+// the bot of the guided match: silent until step 6, then the old random bot, one card in six seconds at most
+function tutBot(){
+  var Q=C1.tut;
+  if(Q.step<6||now<Q.botAt)return;
+  BM.s=0;BM.old=1;var l0=BM.last;
+  try{stepBot0()}finally{BM.old=0}
+  if(BM.last!==l0)Q.botAt=now+6;
+}
+var tickC=tick;tick=function(dt){
+  var Q=C1.tut;
+  if(Q&&Q.step<=6){
+    if(Q.step===6&&clock-dt<=0){tutEnd();return}
+    tickC(dt);
+    if(mode!=='play')return;
+    if(Q.step<6)clock=MATCH;
+    if(Q.step===6&&towers.some(function(t){return !t.alive}))tutEnd();
+    return;
+  }
+  tickC(dt);
+};
+function tutFrame(dt){
+  var Q=C1.tut,sec=performance.now()/1000,sp,s,lo;
+  if(!Q||Q.step>6||mode!=='play'){if(tutRing&&tutRing.visible)tutRing.visible=false;return}
+  Q.t+=dt;
+  if(Q.step<6&&!Q.hc){Q.hc=1;try{$('hint').innerHTML=''}catch(e){}}
+  if(Q.step===1&&Q.t>=4)tutGo(2);
+  else if(Q.step===4&&(Q.t>=12||(towers[3]&&towers[3].hp<towers[3].max-1)))tutGo(5);
+  else if(Q.step===5){lo=energy[0]<T.chinka.cost&&selected<0;if(lo!==Q.low){Q.low=lo;tutDraw()}}
+  sp=Q.step===4?[towers[3].x,towers[3].z]:(Q.spot&&(Q.step===3||selected>=0)?Q.spot:null);
+  if(sp){
+    if(!tutRing){tutRing=fxMesh(G.ring);tutRing.rotation.x=-Math.PI/2;tutRing.renderOrder=4}
+    s=(Q.step===4?1.5:(Q.step===3?1.0:1.2))*(reduce?1:1+Math.sin(sec*5)*0.1);
+    tutRing.visible=true;tutRing.position.set(sp[0],0.11,sp[1]);tutRing.scale.set(s,s,1);
+    tutRing.material.color.setHex(Q.step===4?0xffe36b:0x5dff8a);tutRing.material.opacity=reduce?0.95:0.6+0.35*Math.abs(Math.sin(sec*2.5));
+  }else if(tutRing)tutRing.visible=false;
+}
+function tutEnd(){
+  var Q=C1.tut,first;if(!Q||mode!=='play')return;
+  first=Q.first&&state.tut===0;
+  mode='over';tutOff();units.forEach(function(u){u.moving=false});
+  if(first){state.tut=1;state.cases.w++}
+  try{delete state.live}catch(e){}
+  played=[];save();sndEnd('win');
+  setTimeout(function(){
+    C1.tut=null;goHome();sheetKey=null;
+    openSheet('<h3>სწავლება დასრულდა</h3>'+(first?'<p>საჩუქარი: <b>ხის ქეისი</b></p>':'')+'<p>ბარათი ღირს ენერგია: ნუ დახარჯავ ყველაფერს ერთად.</p><p>ტანკი წინ, მსროლელი და მკურნალი უკან.</p><p>'+AIRB+' ფრთის ნიშნიანი გმირი მფრინავსაც ურტყამს.</p>'+
+      '<button type="button" class="big" data-act="close">მთავარ ეკრანზე</button>');
+  },reduce?0:900);
+}
+// a guided or practice match never pays out: its endings stop here
+var finishC=finish;finish=function(forfeit){
+  var Q=C1.tut;
+  if(!Q){finishC(forfeit);return}
+  if(mode!=='play')return;
+  if(Q.step<=6&&!forfeit){tutEnd();return}
+  mode='over';tutOff();C1.tut=null;played=[];
+  try{delete state.live;save()}catch(e){}
+  sndEnd('none');goHome();
+  if(!forfeit)infoSheet('სავარჯიშო ბრძოლა დასრულდა',['ეს ბრძოლა სავარჯიშო იყო: თასები და გამოცდილება არ შეცვლილა.']);
+};
+var goHomeC=goHome;goHome=function(){if(C1.tut&&mode!=='over')C1.tut=null;tutOff();goHomeC()};
+if(document.addEventListener){
+  // the first tap on the fight button of a new player offers the guided match (the button's own listener is not reached)
+  document.addEventListener('click',function(ev){
+    var t=ev.target,f=$('fight');
+    if(!f||!t||!(t===f||(f.contains&&f.contains(t))))return;
+    if(state.tut!==0||mode!=='home'||state.deck.length!==8||!artReady()||f.disabled)return;
+    ev.stopPropagation();ev.preventDefault();tabSync();if(liveCheck())return;
+    if(state.tut===0)tutOffer();
+  },true);
+  document.addEventListener('pointerdown',function(){var Q=C1.tut;if(Q&&Q.step===1&&Q.t>0.6&&mode==='play')tutGo(2)},true);
+  document.addEventListener('click',function(ev){
+    var t=ev.target&&ev.target.closest?ev.target.closest('[data-tut],#tutSkip'):null,a;if(!t)return;
+    if(t.id==='tutSkip'){tutSkip();return}
+    a=t.getAttribute('data-tut');
+    if(a==='go'){closeSheet();tutStart()}
+    else if(a==='skip'){state.tut=2;save();closeSheet();startMatch()}
+  });
+}
+var closeSheetT=closeSheet;closeSheet=function(){C1.tutAsk=false;closeSheetT()};
+
+/* ----- test bench (never called by the game) ----- */
+if(window.__c1Test)window.__c1Test({C1:C1,BM:BM,BST:BST,PROTO:PROTO,UNLOCK_TR:UNLOCK_TR,hitsAir:hitsAir,cardType:cardType,bldOk:bldOk,botDeckNew:botDeckNew,botPool:botPool,bRole:bRole,
+  bot:function(){stepBot()},botState:function(v){if(v){botWant=v.w;botNx=v.n}return {w:botWant,n:botNx}},clock:function(v){if(v!==undefined)clock=v;return {clock:clock,ot:ot,now:now}},
+  tutStart:tutStart,tutGo:tutGo,tutSkip:tutSkip,tutEnd:tutEnd,tutOffer:tutOffer,pickSlot:function(i){pickSlot(i)},c1AimOk:c1AimOk,
+  onMsg:function(c,m){onMsg(c,m)},invite:function(c){invite(c)},norm:function(s){return norm(s)},c1Grant:c1Grant,dailyRoll:dailyRoll,dailyText:function(x){return dailyText(x)},achList:function(){return achList()},
+  statsOf:function(k,m){return statsOf(k,m)},chipsOf:function(k,m){return chipsOf(k,m)},tile:function(k){return tile(k,'')},finish:function(f){finish(f)},later:function(){return later},
+  sel:function(){return selected},hostPlay:function(m){hostPlay(m)},applySnap:function(m){applySnap(m)},lvDur:lvDur,CART:CART,MRE:MRE,castL:castL,hailL:hailL,thunderL:thunderL,khorL:khorL,frostL:frostL,
+  makeModel:function(t,tm){return makeModel(t,tm)},botMul:function(v){if(v!==undefined)botMul=v;return botMul},cardSheet:function(k){cardSheet(k)},stepTower:stepTower,
+  queue:function(){return queue},pvOf:pvOf,sendSnap:sendSnap,startDuel:function(a,b,c,d){startDuel(a,b,c,d)}});
+/*END-CONTENT1-JS*/
 /* ================= loop ================= */
 function tick(dt){
   var i,j,u;
@@ -7132,7 +8341,8 @@ function tick(dt){
   for(i=0;i<units.length;i++)for(j=i+1;j<units.length;j++){
     var a=units[i],b=units[j];if(T[a.type].fly||T[b.type].fly)continue;
     var dx=b.x-a.x,dz=b.z-a.z,d2=dx*dx+dz*dz;
-    if(d2<0.3&&d2>0.0001){var d=Math.sqrt(d2),p=(0.55-d)*0.25;dx/=d;dz/=d;a.x-=dx*p;a.z-=dz*p;b.x+=dx*p;b.z+=dz*p}
+    var ab=T[a.type].bld,bb=T[b.type].bld,rr=ab||bb?0.95:0.55;
+    if(d2<(ab||bb?0.9:0.3)&&d2>0.0001){var d=Math.sqrt(d2),p=(rr-d)*0.25;dx/=d;dz/=d;if(ab&&!bb){b.x+=2*dx*p;b.z+=2*dz*p}else if(bb&&!ab){a.x-=2*dx*p;a.z-=2*dz*p}else if(!ab){a.x-=dx*p;a.z-=dz*p;b.x+=dx*p;b.z+=dz*p}}
   }
   for(i=0;i<units.length;i++){u=units[i];
     u.x=clamp(u.x,-5,5);u.z=clamp(u.z,-9.2,9.2);
@@ -7154,6 +8364,7 @@ function tick(dt){
     if(d.revive&&!e.revived){e.revived=true;e.hp=e.max*0.3;e.poison=0;e.frozen=0;ringFx(e.x,e.z,1.2,0xffffff);return true}
     if(e.poison>0&&!e.borrowed&&e.type!=='wolf'){e.poison=0;e.team=1-e.team;e.home=e.team;e.hp=e.max*0.4;e.borrowed=6;e.frozen=0;e.fear=0;e.charm=0;ringFx(e.x,e.z,1,0x9be36b);return true}
     if(e.squad){e.squad.alive--;e.squad.fallen++}
+    if(d.bld)bldFall(e,d);
     dieFx(e);return false;
   });
   if(mode==='play'&&(clock<=0||(ot&&crowns(0)!==crowns(1))))timeUp();
@@ -7242,7 +8453,7 @@ function frame(t){
     var po=mode==='play'&&reach(0,i?1:-1)<0;
     if(po&&!pk[i])pocketPop(i);
     if(pkT[i]>0)pkT[i]-=rdt;
-    var pz=po?Math.max(zo,pkT[i]>0?(reduce?0.3:0.22+0.16*Math.abs(Math.sin(t/170))):0):0;
+    var pz=po?Math.max(troop&&T[hand[0][selected]].bld?0:zo,pkT[i]>0?(reduce?0.3:0.22+0.16*Math.abs(Math.sin(t/170))):0):0;
     zoneP[i].visible=pz>0;zoneP[i].material.opacity=pkO[i]=pz;
   }
   if(toastLeft>0){toastLeft-=rdt;if(toastLeft<=0)$('toast').hidden=true}
