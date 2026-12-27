@@ -259,10 +259,10 @@ table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums} th,
         <tr><td>ლეგენდარული გმირი</td><td>1%</td><td>5%</td><td>20%</td></tr></table>
         <p class="note">ყოველი მე-5 მოგება ვერცხლის ქეისია, ყოველი მე-15 ოქროსი. თუ 59 ქეისში ლეგენდარული არ ამოვიდა, მე-60 გარანტირებულია. <span id="pityNote"></span></p>
       </section>
-      <section><h2>სატესტო ღილაკები</h2>
-        <p class="note" style="margin:0 0 8px">მხოლოდ ტესტირებისთვის: ნამდვილ თამაშში ეს ღილაკები არ იქნება.</p>
-        <div class="row"><button type="button" class="pill" id="tWin">+1 მოგება ბრძოლის გარეშე</button><button type="button" class="pill" id="tWin10">+10 მოგება</button><button type="button" class="pill" id="tGold">+500 ოქრო</button><button type="button" class="pill" id="tReset">პროგრესის განულება</button><button type="button" class="pill" id="tTrUp">+100 თასი</button><button type="button" class="pill" id="tTrDn">−100 თასი</button><button type="button" class="pill" id="tDaily">დავალებების განულება</button><button type="button" class="pill" id="tLeg">+ოქროს ქეისი ლეგენდარულით</button><button type="button" class="pill" id="tAll">ყველა გმირის გახსნა</button></div>
-      </section>
+      <section class="tsec"><details class="tst" id="tstBox"><summary>სატესტო <small>(შეეხე გასახსნელად)</small></summary>
+        <p class="note tstn">მხოლოდ ტესტირებისთვის: ეს ღილაკები თამაშის გამოშვებამდე წაიშლება.</p>
+        <div class="row"><button type="button" class="pill" id="tWin">+1 მოგება ბრძოლის გარეშე</button><button type="button" class="pill" id="tWin10">+10 მოგება</button><button type="button" class="pill" id="tGold">+500 ოქრო</button><button type="button" class="pill" id="tReset">პროგრესის განულება</button><button type="button" class="pill" id="tTrUp">+100 თასი</button><button type="button" class="pill" id="tTrDn">−100 თასი</button><button type="button" class="pill" id="tDaily">დავალებების განულება</button><button type="button" class="pill" id="tLeg">+ოქროს ქეისი ლეგენდარულით</button><button type="button" class="pill" id="tAll">ყველა გმირის გახსნა</button><button type="button" class="pill" id="tArena">არენის ნახვა</button></div>
+      </details></section>
     </div>
   </div>
 
@@ -1333,6 +1333,93 @@ body.rm .emb.out{transform:none;transition:opacity .18s linear}
 .emb.go .a-squish,.emlive .a-squish{transform-origin:50% 100%;animation:eaSquish .6s ease-in-out infinite}
 body.rm .emo [class^="a-"],body.lo .emo [class^="a-"]{animation:none!important}
 /*END-ALIVE-CSS*/
+/*HEROTECH-CSS*/
+/* hero tech (build 9): the loading moment before a match, the hero sheet's loading state */
+#hgate{position:fixed;left:0;right:0;top:0;bottom:0;z-index:38;display:flex;align-items:center;justify-content:center;padding:18px;
+  background:radial-gradient(120% 70% at 50% 30%,rgba(74,53,192,.9) 0,rgba(23,23,92,.95) 60%,rgba(10,8,50,.97) 100%);animation:hgin .18s ease-out both}
+#hgate[hidden]{display:none}
+#hgate .hgc{width:100%;max-width:340px;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
+#hgate .hgt{font-size:22px;font-weight:900;color:#fff6dc;text-shadow:0 3px 0 rgba(10,8,60,.6)}
+#hgate .hgr{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;width:100%;padding:9px;border-radius:18px;background:linear-gradient(180deg,rgba(58,80,173,.9),rgba(29,42,110,.9));box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 6px 16px rgba(0,0,0,.35)}
+#hgate .hgr.fo{background:linear-gradient(180deg,rgba(190,60,90,.9),rgba(110,26,60,.9))}
+#hgate .hgp{position:relative;aspect-ratio:1;border-radius:13px;background:rgba(10,8,60,.45);overflow:hidden;display:flex;align-items:center;justify-content:center}
+#hgate .hgp img,#hgate .hgp svg{width:100%;height:100%;object-fit:contain;filter:grayscale(.85) brightness(.8);opacity:.9;transition:filter .25s,opacity .25s,transform .25s;transform:scale(.9)}
+#hgate .hgp.ok img,#hgate .hgp.ok svg{filter:none;opacity:1;transform:none}
+#hgate .hgp:not(.ok)::after{content:"";position:absolute;left:50%;top:50%;width:18px;height:18px;margin:-11px 0 0 -11px;border-radius:50%;border:3px solid rgba(255,255,255,.25);border-top-color:#ffd53f;animation:hgspin .8s linear infinite}
+#hgate .hgv{font-style:normal;font-size:20px;font-weight:900;color:#ffd53f;text-shadow:0 2px 0 #7a3c00,0 0 14px rgba(255,200,60,.7);margin:-4px 0}
+#hgate .hgb{width:100%;height:12px;border-radius:8px;background:rgba(10,8,60,.6);overflow:hidden;box-shadow:inset 0 1px 2px rgba(0,0,0,.5)}
+#hgate .hgb span{display:block;height:100%;width:0;border-radius:8px;background:linear-gradient(90deg,#ffd53f,#ff9a1f);transition:width .2s}
+#hgate small{font-size:12.5px;font-weight:600;color:rgba(255,255,255,.85)}
+#hgate .ghost{margin-top:2px}
+@keyframes hgin{from{opacity:0}to{opacity:1}}
+@keyframes hgspin{to{transform:rotate(360deg)}}
+.hstage.hld .hsi img{animation:none;filter:grayscale(.5) brightness(.8) drop-shadow(0 8px 10px rgba(5,4,40,.45))}
+.hstage.hld::after{content:"იტვირთება…";position:absolute;left:50%;bottom:9px;transform:translateX(-50%);padding:4px 12px 4px 30px;border-radius:12px;background:rgba(10,8,60,.72);font-size:11.5px;font-weight:700;color:#fff;white-space:nowrap;pointer-events:none}
+.hstage.hld::before{content:"";position:absolute;z-index:1;left:50%;bottom:13px;width:11px;height:11px;margin-left:-46px;border-radius:50%;border:2.5px solid rgba(255,255,255,.3);border-top-color:#ffd53f;animation:hgspin .8s linear infinite;pointer-events:none}
+body.rm #hgate,body.rm #hgate .hgp::after,body.rm .hstage.hld::before{animation:none}
+/*END-HEROTECH-CSS*/
+/*FIX3-CSS*/
+/* ---------- fix pass 3 ---------- */
+/* the test buttons: one collapsed, clearly labelled box at the end of the road tab */
+.tsec{margin-top:6px}
+.tst{border:1.5px dashed rgba(255,255,255,.35);border-radius:16px;background:rgba(10,8,60,.35);padding:0 12px}
+.tst>summary{list-style:none;display:flex;align-items:center;gap:8px;min-height:48px;cursor:pointer;font-weight:800;font-size:14px;color:#ffe9a8;-webkit-tap-highlight-color:transparent}
+.tst>summary::-webkit-details-marker{display:none}
+.tst>summary::before{content:"";flex:none;width:20px;height:20px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23ffe9a8' d='M21.700 6.300l-3.600 3.600-3.900-.100-.100-3.900 3.600-3.600a6 6 0 00-7.500 7.700L2.600 17.600a2.700 2.700 0 003.800 3.800l7.600-7.600a6 6 0 007.700-7.500z'/%3E%3C/svg%3E") center/contain no-repeat}
+.tst>summary::after{content:"";margin-left:auto;width:9px;height:9px;border-right:2.5px solid #ffe9a8;border-bottom:2.5px solid #ffe9a8;transform:rotate(45deg) translate(-2px,-2px);transition:transform .15s}
+.tst[open]>summary::after{transform:rotate(-135deg) translate(-2px,-2px)}
+.tst>summary small{font-weight:600;font-size:11.5px;color:var(--dim);margin-left:2px}
+.tst[open]>summary small{display:none}
+.tst .tstn{margin:0 0 10px}
+#tab-road table th{font-size:11.5px;white-space:nowrap}
+.tst .row{padding-bottom:12px}
+/* the copy fallback */
+#cpBox{position:fixed;top:0;right:0;bottom:0;left:0;z-index:60;display:grid;place-items:center;padding:18px;background:rgba(8,6,48,.78)}
+#cpBox[hidden]{display:none}
+#cpBox .cpc{width:100%;max-width:340px;display:flex;flex-direction:column;gap:10px;padding:16px 14px;border-radius:20px;background:linear-gradient(180deg,#4558ea,#2a2596 60%,#1f1c7a);box-shadow:0 12px 32px rgba(0,0,30,.6),inset 0 1px 0 rgba(255,255,255,.3)}
+#cpBox b{font-size:16px}
+#cpBox p{margin:0;font-size:13px;line-height:1.4;color:#e6e9ff}
+#cpBox textarea{width:100%;box-sizing:border-box;resize:none;border:0;border-radius:12px;padding:10px;background:#fff6dc;color:#1c1a5a;font:800 20px/1.3 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.08em;text-align:center;-webkit-user-select:text;user-select:text}
+/* role chips on tiles: every pixel of the tile's width, and no icon when the word needs the room (class set by f3Chips) */
+.tile .rl{max-width:100%;padding:2px 5px 2px 3px;gap:2px;letter-spacing:-.01em}
+.tile .rl.noi{padding:2px 5px}
+.tile .rl.noi svg{display:none}
+.tile .rl b{text-overflow:clip}
+/* hero sheet: "the deck is full" sits above the pinned buttons */
+#sheet .dfull{margin:0;padding:8px 11px;border-radius:12px;background:rgba(10,10,60,.4);font-size:13px;color:#ffe9a8}
+/* avatar of an animal: the whole animal, not a zoomed-in flank */
+.av img.an{width:104%;height:104%;margin-top:2%;object-fit:contain}
+/* what a case holds: the table must fit a phone */
+#tab-road table{width:100%;table-layout:fixed;border-collapse:collapse}
+#tab-road table th:first-child,#tab-road table td:first-child{width:37%;text-align:left;overflow-wrap:anywhere}
+#tab-road table th,#tab-road table td{padding:7px 4px;font-size:12.5px;line-height:1.25;text-align:center;overflow-wrap:anywhere;vertical-align:middle}
+/* emote tray: text emotes are words to read, not decoration */
+.emt .emtx{font-size:10.5px;font-weight:900;letter-spacing:-.02em;line-height:1.08;padding:4px 2px 5px;max-width:calc(100% - 2px);overflow-wrap:anywhere}
+.emsl .emt .emtx{font-size:8.5px;padding:3px 1px 4px}
+.emres .emt .emtx{font-size:9.5px}
+/* narrow phones (320-374 px): the tray is a low two-row strip, the mute switch sits beside it; it no longer hides the player's towers */
+@media (max-width:374px){
+  #emTray{left:max(8px,env(safe-area-inset-left));right:max(8px,env(safe-area-inset-right));width:auto;max-width:none;padding:6px;border-radius:16px;display:grid;grid-template-columns:1fr 46px;column-gap:6px;align-items:stretch}
+  #emTray[hidden]{display:none}
+  #emTray .emg{gap:4px}
+  #emTray .emt{height:38px;border-radius:11px}
+  #emTray .emt .emo{width:32px;height:32px}
+  #emTray .emt .emtx{font-size:9.5px;padding:2px 1px 3px}
+  #emTray .emm{grid-column:2;grid-row:1;flex-direction:column;justify-content:center;gap:5px;min-height:0;margin:0;padding:0 0 0 6px;border-top:0;border-left:1px solid rgba(255,255,255,.14)}
+  #emTray .emm b{display:none}
+  #emTray .emm .sw{width:38px;height:24px}#emTray .emm .sw i{width:18px;height:18px}#emTray .emm .sw.on i{transform:translateX(14px)}
+  #emTray #emNote{grid-column:1 / 3}
+  #emTray #emNote:empty{display:none}
+}
+/* narrow phones: the case table's header and the daily tasks' reward line fit their boxes */
+@media (max-width:374px){
+  #tab-road table th{font-size:10px;letter-spacing:-.03em}
+  #tab-road table th:first-child,#tab-road table td:first-child{width:35%}
+  #tab-road table th,#tab-road table td{font-size:11.5px;padding:6px 2px}
+  .dt{overflow:hidden}
+  .dt .drw{white-space:normal;flex-wrap:wrap;row-gap:1px;font-size:10px;line-height:1.15}
+}
+/*END-FIX3-CSS*/
 </style>
 <div id="boot" role="status" aria-live="polite"><div class="bootbox"><h1 class="dg" aria-label="DidGori: Legends of Georgia"><svg class="dgw" viewBox="0 0 264 70" aria-hidden="true"><defs><linearGradient id="dgG" gradientUnits="userSpaceOnUse" x1="0" y1="8" x2="0" y2="60"><stop offset="0" stop-color="#fff08a"/><stop offset=".5" stop-color="#ffd53f"/><stop offset="1" stop-color="#ff9a1f"/></linearGradient><linearGradient id="dgW" gradientUnits="userSpaceOnUse" x1="0" y1="8" x2="0" y2="60"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#dfe6ff"/></linearGradient></defs><g class="lt" style="--i:0" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M8 10V58M8 10h9a24 24 0 0 1 0 48H8" stroke="#0f0d4a" stroke-width="15" transform="translate(0 4.500)"/><path d="M8 10V58M8 10h9a24 24 0 0 1 0 48H8" stroke="#1c1a7a" stroke-width="15"/><path d="M8 10V58M8 10h9a24 24 0 0 1 0 48H8" stroke="url(#dgW)" stroke-width="9"/></g><g class="lt" style="--i:1" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M59 29V58" stroke="#0f0d4a" stroke-width="15" transform="translate(0 4.500)"/><path d="M59 29V58" stroke="#1c1a7a" stroke-width="15"/><path d="M59 29V58" stroke="url(#dgW)" stroke-width="9"/><path class="dgd" d="M59 6l2.600 5.400 5.400 2.600-5.400 2.600-2.600 5.400-2.600-5.400-5.400-2.600 5.400-2.600z" fill="#ffd53f" stroke="#1c1a7a" stroke-width="2.600" stroke-linejoin="round"/></g><g class="lt" style="--i:2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M72 45a13 13 0 1 0 26 0a13 13 0 1 0-26 0M98 10V58" stroke="#0f0d4a" stroke-width="15" transform="translate(0 4.500)"/><path d="M72 45a13 13 0 1 0 26 0a13 13 0 1 0-26 0M98 10V58" stroke="#1c1a7a" stroke-width="15"/><path d="M72 45a13 13 0 1 0 26 0a13 13 0 1 0-26 0M98 10V58" stroke="url(#dgW)" stroke-width="9"/></g><g class="lt" style="--i:3" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M157 17A24 24 0 1 0 164 34H149" stroke="#0f0d4a" stroke-width="15" transform="translate(0 4.500)"/><path d="M157 17A24 24 0 1 0 164 34H149" stroke="#1c1a7a" stroke-width="15"/><path d="M157 17A24 24 0 1 0 164 34H149" stroke="url(#dgG)" stroke-width="9"/></g><g class="lt" style="--i:4" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M181 45a13 13 0 1 0 26 0a13 13 0 1 0-26 0" stroke="#0f0d4a" stroke-width="15" transform="translate(0 4.500)"/><path d="M181 45a13 13 0 1 0 26 0a13 13 0 1 0-26 0" stroke="#1c1a7a" stroke-width="15"/><path d="M181 45a13 13 0 1 0 26 0a13 13 0 1 0-26 0" stroke="url(#dgG)" stroke-width="9"/></g><g class="lt" style="--i:5" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M225 33V58M225 45a13 13 0 0 1 13-13" stroke="#0f0d4a" stroke-width="15" transform="translate(0 4.500)"/><path d="M225 33V58M225 45a13 13 0 0 1 13-13" stroke="#1c1a7a" stroke-width="15"/><path d="M225 33V58M225 45a13 13 0 0 1 13-13" stroke="url(#dgG)" stroke-width="9"/></g><g class="lt" style="--i:6" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M256 29V58" stroke="#0f0d4a" stroke-width="15" transform="translate(0 4.500)"/><path d="M256 29V58" stroke="#1c1a7a" stroke-width="15"/><path d="M256 29V58" stroke="url(#dgG)" stroke-width="9"/><path class="dgd" d="M256 6l2.600 5.400 5.400 2.600-5.400 2.600-2.600 5.400-2.600-5.400-5.400-2.600 5.400-2.600z" fill="#fff6dc" stroke="#1c1a7a" stroke-width="2.600" stroke-linejoin="round"/></g></svg><span class="dgs">Legends of Georgia</span><span class="dgk">საქართველოს ლეგენდები</span></h1><p class="dgc" id="bootCopy">© 2026 Koshki Games · k.chkharto</p><p id="bootTxt">იტვირთება გმირები და არენა…</p><div class="track"><div id="bootBar" style="width:4%"><span id="bootRun" aria-hidden="true"></span></div></div><p id="bootPct">0%</p><button type="button" class="ghost" id="bootSkip" hidden>მენიუში შესვლა</button></div></div>
 <div id="glLost" role="alert" hidden><div class="bootbox"><p><b>გრაფიკა გაითიშა.</b> ასე ხდება, როცა გვერდი დიდხანს იყო დაფარული და ტელეფონმა მეხსიერება გაათავისუფლა.</p><button type="button" class="big" id="glReload">გვერდის გადატვირთვა</button></div></div>
@@ -1344,22 +1431,23 @@ body.rm .emo [class^="a-"],body.lo .emo [class^="a-"]{animation:none!important}
 <script>
 (function(){
 'use strict';
-var BUILD='7'; // bump on every release: packs are fetched with ?v=BUILD and open pages offer a reload when the server has a higher number
+var BUILD='10'; // bump on every release: packs are fetched with ?v=BUILD and open pages offer a reload when the server has a higher number
 var $=function(id){return document.getElementById(id)};
 /* first visit: heroes (models.json) and arena (arena.json) load behind a loading screen. m / a: 0 loading, 1 ready, -1 failed for good (plain shapes are used).
    A pack is put to use in one step and only on the menu, so a match never shows half-loaded art. Sounds load later on their own. */
-var art={m:0,a:0,pm:0,pa:0,pendM:null,pendA:null,skip:false,shown:null},booted=false;
+var art={m:0,a:0,p:0,pm:0,pa:0,pendM:null,pendA:null,skip:false,shown:null},booted=false;
 function artReady(){return art.m!==0&&art.a!==0}
 function artPct(){return Math.round((art.m?1:art.pm)*50+(art.a?1:art.pa)*50)}
 function artFlush(){
   if(mode!=='home')return;
   var f=art.pendA;if(f){art.pendA=null;try{f()}catch(e){art.a=-1}}
+  f=SV.pend;if(f){SV.pend=null;try{f()}catch(e){SV.ok=false;SV.st=-1;try{buildArena(THEME);buildTowers()}catch(e2){}}}
   f=art.pendM;if(f){art.pendM=null;try{f()}catch(e){art.m=-1}}
   artStep();
 }
 function artStep(){
   var ok=artReady(),b=$('boot');
-  if(ok||art.skip){if(!b.hidden)b.hidden=true}
+  if(ok||art.skip||art.p===1){if(!b.hidden)b.hidden=true}
   else{$('bootBar').style.width=Math.max(4,artPct())+'%';$('bootPct').textContent=artPct()+'%'}
   if(!booted||mode!=='home')return;
   if(ok!==art.shown){art.shown=ok;renderHome()}else fightBtn();
@@ -1385,11 +1473,11 @@ var T={
   ali:{name:'ალი',rar:'c',cost:3,hp:500,dmg:88,rate:0.8,range:0.8,speed:1.1,ambush:3,
     tip:'<b>ჩასაფრება.</b> პირველი დარტყმა სამმაგი ზიანია.'},
   qursha:{name:'ყურშა',rar:'c',cost:3,hp:680,dmg:85,rate:0.8,range:0.8,speed:1.1,swim:true,hunt:true,ph:1.2,
-    tip:'<b>ნახტომი.</b> მდინარეს ხიდის გარეშე ახტება და ჯერ მსროლელებს ესხმის.'},
+    tip:'<b>ნახტომი.</b> მდინარეზე ხიდის გარეშე გადახტება და ჯერ მსროლელებს ესხმის თავს.'},
   mze:{name:'მზეთუნახავი',rar:'c',cost:4,hp:520,dmg:35,rate:1,range:3,speed:0.7,heal:70,
     tip:'<b>მზის სხივი.</b> ყველაზე დაჭრილ მოკავშირეს ახლოს წამში 70-ით კურნავს.'},
   aragveli:{name:'არაგველები',rar:'c',cost:4,hp:300,dmg:60,rate:1,range:1.3,speed:0.7,count:3,last:1.5,
-    tip:'<b>ბოლომდე.</b> სამი შუბოსანი; ბოლო დარჩენილი 50%-ით ძლიერად ურტყამს.'},
+    tip:'<b>ბოლომდე.</b> სამი შუბოსანი; ბოლო დარჩენილი 50%-ით უფრო ძლიერად ურტყამს.'},
   tsiqara:{name:'წიქარა',rar:'c',cost:4,hp:880,dmg:160,rate:1.5,range:0.9,speed:0.85,charge:true,ph:1.3,
     tip:'<b>გაქანება.</b> გარბენის შემდეგ პირველი დარტყმა ორმაგია და მტერს უკან აგდებს.'},
   ochokochi:{name:'ოჩოკოჩი',rar:'c',cost:4,hp:880,dmg:205,rate:1.8,range:0.9,speed:0.55,thorns:25,ph:1.9,
@@ -1399,7 +1487,7 @@ var T={
   rashi:{name:'რაში',rar:'e',cost:3,hp:600,dmg:85,rate:1,range:0.8,speed:1.1,fly:true,towersOnly:true,ph:1.5,
     tip:'<b>გადაფრენა.</b> მდინარეს და გმირებს ზემოდან უვლის და პირდაპირ კოშკზე მიდის.'},
   kaji:{name:'ქაჯი',rar:'e',cost:4,hp:340,dmg:180,rate:2.8,range:3.6,speed:0.6,splash:0.8,ph:1.85,
-    tip:'<b>ქაჯეთის ყინვა.</b> რამდენიმე მტერს ერთად აზიანებს; ყოველი მეოთხე შელოცვა ყინავს.'},
+    tip:'<b>ქაჯური შელოცვა.</b> შორიდან ისვრის შელოცვას: ერთად მდგომ ყველა მტერს 180 ზიანს აყენებს.'},
   dali:{name:'დალი',rar:'e',cost:4,hp:340,dmg:68,rate:1.2,range:4,speed:0.65,crit:3,
     tip:'<b>ოქროს ისარი.</b> ყოველი მესამე ისარი ორმაგი ზიანია და გვერდით მდგომებსაც ხვდება.'},
   ochopintre:{name:'ოჩოპინტრე',rar:'e',cost:4,hp:880,dmg:75,rate:1.1,range:0.9,speed:0.7,summon:6,ph:1.9,
@@ -1407,25 +1495,25 @@ var T={
   paskunji:{name:'ფასკუნჯი',rar:'e',cost:4,hp:520,dmg:0,rate:1,range:0,speed:0.85,heal:45,aoe:2.5,fly:true,ph:1.2,
     tip:'<b>ბუმბული.</b> დაფრინავს და გარშემო ყველა მოკავშირეს წამში 45-ით კურნავს.'},
   mindia:{name:'მინდია',rar:'e',cost:4,hp:520,dmg:40,rate:1,range:3,speed:0.7,heal:90,cleanse:true,
-    tip:'<b>ბუნების ენა.</b> ერთ მოკავშირეს წამში 90-ით კურნავს და გაყინვას და შხამს უხსნის.'},
+    tip:'<b>ბუნების ენა.</b> ერთ მოკავშირეს წამში 90-ით კურნავს და შხამს უხსნის.'},
   avtandil:{name:'ავთანდილი',rar:'e',cost:4,hp:700,dmg:95,rate:1.1,range:3.8,speed:0.9,mobile:true,
     tip:'<b>სვლაში სროლა.</b> ისვრის გაუჩერებლად, სიარულის დროს.'},
   pridon:{name:'ფრიდონი',rar:'e',cost:4,hp:840,dmg:124,rate:1.1,range:1.2,speed:0.75,swim:true,water:true,
     tip:'<b>წყლის შვილი.</b> მდინარეს ნებისმიერ ადგილას კვეთს; წყალთან 20%-ით მეტ ზიანს აყენებს.'},
   gvel:{name:'გველეშაპი',rar:'e',cost:4,spell:true,radius:1.8,
     tip:'<b>ცეცხლის ქროლვა.</b> შელოცვა: გმირებს 320, კოშკებს 130 ზიანი; მიწა 3 წამი იწვის.'},
-  devi:{name:'დევი',rar:'e',cost:5,hp:2800,dmg:95,rate:1.5,range:0.7,speed:0.45,towersOnly:true,giant:true,enrage:true,ph:2.3,
+  devi:{name:'დევი',rar:'e',cost:5,hp:3000,dmg:105,rate:1.5,range:0.7,speed:0.45,towersOnly:true,giant:true,enrage:true,ph:2.3,
     tip:'<b>მეორე თავი.</b> მხოლოდ კოშკებზე მიდის; სიცოცხლის ნახევარზე 30%-ით სწრაფად ურტყამს.'},
   kherkh:{name:'ხერხეულიძეები',rar:'e',cost:6,hp:210,dmg:40,rate:1,range:0.8,speed:0.75,count:9,bros:true,ph:1.2,
     tip:'<b>ძმობა.</b> ცხრა ძმა; ყოველი დაცემული დანარჩენებს 10%-ით მეტ ზიანს აძლევს.'},
-  medea:{name:'მედეა',rar:'l',cost:4,hp:340,dmg:40,rate:1.3,range:3.4,speed:0.65,poison:true,
+  medea:{name:'მედეა',rar:'l',cost:4,hp:340,dmg:35,rate:1.3,range:3.4,speed:0.65,poison:true,
     tip:'<b>კოლხური შხამი.</b> მოწამლული მტერი 5 წამი სიცოცხლეს კარგავს. <b>მონუსხვა.</b> შხამით მოკლული მტერი 6 წამით მის მხარეზე დგება.'},
   amirani:{name:'ამირანი',rar:'l',cost:5,hp:950,dmg:122,rate:1.2,range:0.9,speed:0.7,fury:true,revive:true,ph:1.9,
-    tip:'<b>ჯაჭვის რისხვა.</b> რაც ნაკლები სიცოცხლე აქვს, მით ძლიერად ურტყამს. <b>მიჯაჭვული არ კვდება.</b> ერთხელ დგება 30% სიცოცხლით.'},
+    tip:'<b>ჯაჭვის რისხვა.</b> რაც ნაკლები სიცოცხლე აქვს, მით უფრო ძლიერად ურტყამს. <b>მიჯაჭვული არ კვდება.</b> ერთხელ დგება 30% სიცოცხლით.'},
   kopala:{name:'კოპალა',rar:'l',cost:5,hp:1070,dmg:145,rate:1.3,range:0.9,speed:0.65,bolt:6,slayer:true,
     tip:'<b>ლახტის ელვა.</b> ყოველ 6 წამში ელვა 180 ზიანით, გადადის 3 მტერზე. <b>დევთა მმუსვრელი.</b> გოლიათებს ორმაგად აზიანებს.'},
   saakadze:{name:'სააკაძე',rar:'l',cost:5,hp:1220,dmg:145,rate:1.2,range:0.9,speed:0.7,aura:3,ph:1.75,
-    tip:'<b>დიდი მოურავი.</b> ახლომდებარე მოკავშირეებს 25%-ით მეტი ზიანი აქვთ. <b>შეტევის ნიშანი.</b> ისინი 15%-ით სწრაფად მოძრაობენ.'},
+    tip:'<b>დიდი მოურავი.</b> ახლომდებარე მოკავშირეებს 25%-ით მეტი ზიანი აქვთ. <b>შეტევის ნიშანი.</b> ისინი 15%-ით უფრო სწრაფად მოძრაობენ.'},
   gorgasali:{name:'გორგასალი',rar:'l',cost:5,hp:1260,dmg:160,rate:1.3,range:0.9,speed:0.7,fear:2,siege:1.5,ph:1.85,
     tip:'<b>მგლის თავი.</b> გამოსვლისას ახლომდებარე მტრები 2 წამით უკან იხევენ. <b>ციხეთა ამღები.</b> კოშკებს 50%-ით მეტ ზიანს აყენებს.'},
   tariel:{name:'ტარიელი',rar:'l',cost:6,hp:1530,dmg:210,rate:1.3,range:0.9,speed:0.7,rage:true,bro:true,ph:1.9,
@@ -1475,7 +1563,7 @@ if(!state.code||!state.nick||!state.friends){state.code=state.code||mkCode();sta
 function level(){var l=1;for(var i=1;i<XPL.length;i++)if(state.xp>=XPL[i])l=i+1;return l}
 function rnd(a,b){return a+Math.floor(Math.random()*(b-a+1))}
 function pickOne(a){return a[Math.floor(Math.random()*a.length)]}
-var ARENA_NAMES=['სოფელი','ციხის ეზო','ზამთარი'];
+var ARENA_NAMES=['სვანეთი','სოფელი','ციხის ეზო','ზამთარი'];
 function themeOf(lv){return lv<=5?0:(lv<=10?1:2)}
 function addXp(n){ // returns summary lines for new levels: unlocked heroes and arenas
   var before=level(),lines=[];state.xp+=n;var after=level();
@@ -1645,7 +1733,10 @@ var SH_GF='varying vec2 vUv;uniform vec4 uRect;uniform vec3 c1;uniform vec3 c2;u
   ' float big=fbm(p*0.22+11.0),mid=fbm(p*0.9+3.0),fine=vn(p*9.0)*0.6+vn(p*23.0)*0.4;\n'+
   ' vec3 col=cOut*(0.9+0.2*big);\n'+
   ' if(uStyle<0.5){col*=0.95+0.1*mid;col=mix(col,col*vec3(0.82,0.93,0.8),smoothstep(0.55,0.75,fbm(p*0.5+31.0))*0.5);}\n'+
-  ' if(uStyle>1.5){col=mix(col,col*vec3(0.86,0.91,1.0),smoothstep(0.35,0.7,mid)*0.6);}\n'+
+  ' if(uStyle>1.5&&uStyle<2.5){col=mix(col,col*vec3(0.86,0.91,1.0),smoothstep(0.35,0.7,mid)*0.6);}\n'+
+  ' if(uStyle>2.5){col*=0.93+0.14*mid;col=mix(col,col*vec3(1.1,1.07,0.8),smoothstep(0.5,0.78,fbm(p*0.35+17.0))*0.6);col=mix(col,col*vec3(0.75,0.92,0.8),smoothstep(0.58,0.8,fbm(p*0.55+5.0))*0.55);\n'+
+  '  vec2 gl=p*4.2;vec2 gi=floor(gl),gf=fract(gl)-0.5;float gh=h21(gi+3.0);vec2 go=(vec2(h21(gi+7.0),h21(gi+13.0))-0.5)*0.6;float gd=1.0-smoothstep(0.1,0.19,length(gf-go));\n'+
+  '  vec3 gc=gh>0.96?vec3(0.95,0.3,0.25):(gh>0.9?vec3(0.64,0.5,0.96):(gh>0.8?vec3(1.0,0.86,0.3):vec3(0.98,0.98,0.94)));col=mix(col,gc,gd*step(0.64,gh)*0.9);}\n'+
   ' float ap=box(p-uApron.xy,uApron.zw,0.08);\n'+
   ' if(uStyle>0.5&&uStyle<1.5){vec2 g=p/vec2(1.5,1.0);g.x+=floor(g.y)*0.5;vec2 id=floor(g),f=fract(g);float m=min(min(f.x,1.0-f.x)*1.5,min(f.y,1.0-f.y));\n'+
   '  vec3 st=cApron*(0.88+0.2*h21(id))*(0.94+0.12*fine);st*=0.72+0.28*smoothstep(0.0,0.05,m);col=mix(col,st,ap);}\n'+
@@ -1658,6 +1749,9 @@ var SH_GF='varying vec2 vUv;uniform vec4 uRect;uniform vec3 c1;uniform vec3 c2;u
   ' else if(uStyle<1.5){vec2 g=fp/vec2(1.2,0.60625);g.x+=floor(g.y)*0.5;vec2 id=floor(g),f=fract(g);float m=min(min(f.x,1.0-f.x)*2.0,min(f.y,1.0-f.y));\n'+
   '  fc=mix(c1,c2,h21(id+5.0))*(0.93+0.14*h21(id))*(0.95+0.1*fine);fc*=0.7+0.3*smoothstep(0.0,0.07,m);fc*=0.94+0.1*mid;}\n'+
   ' else{fc*=0.97+0.05*mid;fc=mix(fc,fc*vec3(0.84,0.9,1.0),smoothstep(0.4,0.75,fbm(fp*0.7+9.0))*0.55);fc+=step(0.985,h21(floor(fp*40.0)))*0.05;}\n'+
+  ' if(uStyle>2.5){fc=mix(c1,c2,chk*0.6);fc*=0.92+0.16*mid;fc*=0.95+0.1*fine;fc=mix(fc,fc*vec3(1.12,1.08,0.78),smoothstep(0.55,0.8,big)*0.5);fc=mix(fc,fc*vec3(0.78,0.95,0.82),smoothstep(0.6,0.78,fbm(fp*0.6+41.0))*0.5);\n'+
+  '  vec2 fl=fp*5.0;vec2 fi=floor(fl),ff=fract(fl)-0.5;float fh=h21(fi+3.0);vec2 fo=(vec2(h21(fi+7.0),h21(fi+13.0))-0.5)*0.6;float fd=1.0-smoothstep(0.09,0.16,length(ff-fo));\n'+
+  '  vec3 fw=fh>0.975?vec3(0.95,0.32,0.26):(fh>0.95?vec3(0.66,0.52,0.96):(fh>0.91?vec3(1.0,0.87,0.32):vec3(0.98,0.98,0.94)));fc=mix(fc,fw,fd*step(0.87,fh)*0.8*smoothstep(0.9,1.6,abs(abs(fp.x)-2.6)));}\n'+
   ' float edge=min(5.4-abs(fp.x),9.7-abs(fp.y));\n'+
   ' fc*=0.95+0.05*smoothstep(0.0,1.2,edge);\n'+
   ' col=mix(col,col*0.8,box(fp,vec2(5.6,9.9),0.14)*(1.0-inF)*0.7);\n'+
@@ -1665,10 +1759,17 @@ var SH_GF='varying vec2 vUv;uniform vec4 uRect;uniform vec3 c1;uniform vec3 c2;u
   ' float ln=0.0;for(int i=0;i<2;i++){float bx=i==0?-2.6:2.6;float w=0.62+0.12*(vn(vec2(fp.y*1.7,float(i)*9.0))-0.5);\n'+
   '  ln=max(ln,(1.0-smoothstep(w-0.1,w+0.06,abs(fp.x-bx)))*smoothstep(0.55,0.9,abs(fp.y))*(1.0-smoothstep(5.0,5.5,abs(fp.y))));}\n'+
   ' fc=mix(fc,cLane*(0.9+0.2*fine),ln*uLane);\n'+
+  ' if(uStyle>2.5){float tr=0.0;for(int k=0;k<3;k++){vec2 tp=k==0?vec2(-2.6,5.6):(k==1?vec2(2.6,5.6):vec2(0.0,8.1));float rr=k==2?1.5:1.15;\n'+
+  '  tr=max(tr,1.0-smoothstep(rr-0.3,rr+0.15+0.3*(mid-0.5),length(vec2(fp.x-tp.x,abs(fp.y)-tp.y))));}\n'+
+  '  float kp=(1.0-smoothstep(0.3,0.55,abs(abs(fp.y)-6.85)+0.3*(mid-0.5)))*(1.0-smoothstep(2.4,2.9,abs(fp.x)));\n'+
+  '  fc=mix(fc,cLane*(0.86+0.24*fine),max(tr,kp*0.85)*uLane);fc=mix(fc,vec3(0.8,0.78,0.72),step(0.92,h21(floor(fp*13.0)))*max(max(ln,tr),kp)*0.45);}\n'+
   // wet bank along the river
   ' float bank=(1.0-smoothstep(0.7,1.05+0.1*mid,abs(fp.y)));fc=mix(fc,fc*vec3(0.62,0.66,0.6),bank*0.75);\n'+
+  ' if(uStyle>2.5){float gb=1.0-smoothstep(0.8,1.22+0.3*mid,abs(fp.y));vec3 gv=vec3(0.76,0.74,0.68)*(0.84+0.3*h21(floor(fp*8.0+0.3*fine)))*(0.92+0.16*fine);\n'+
+  '  fc=mix(fc,gv,gb*0.9);fc=mix(fc,fc*vec3(0.66,0.76,0.8),(1.0-smoothstep(0.68,0.92,abs(fp.y)))*0.6);}\n'+
   ' col=mix(col,fc,inF);\n'+
   ' float ob=(1.0-smoothstep(0.7,1.1+0.15*mid,abs(p.y)))*(1.0-inF)*step(abs(p.x),uRw);col=mix(col,col*vec3(0.62,0.66,0.6),ob*0.7);\n'+
+  ' if(uStyle>2.5){float go2=(1.0-smoothstep(0.8,1.45+0.5*mid,abs(p.y)))*(1.0-inF);col=mix(col,vec3(0.76,0.74,0.68)*(0.84+0.3*h21(floor(p*8.0)))*(0.92+0.16*fine),go2*0.88);col=mix(col,col*vec3(0.66,0.76,0.8),(1.0-smoothstep(0.68,0.95,abs(p.y)))*(1.0-inF)*0.6);}\n'+
   // shadows of the scenery, thrown along the sun and softened
   ' float sh=0.0;if(uHasMask>0.5){vec2 o=uTex*2.2;sh=texture2D(tMask,vUv).r*0.2;\n'+
   '  sh+=(texture2D(tMask,vUv+vec2(o.x,0.0)).r+texture2D(tMask,vUv-vec2(o.x,0.0)).r+texture2D(tMask,vUv+vec2(0.0,o.y)).r+texture2D(tMask,vUv-vec2(0.0,o.y)).r)*0.12;\n'+
@@ -1680,14 +1781,16 @@ var SH_MV='uniform vec3 uD;uniform vec4 uRect;varying float vY;void main(){vec3 
   ' gl_Position=vec4((p.x-uRect.x)/(uRect.y-uRect.x)*2.0-1.0,(p.z-uRect.z)/(uRect.w-uRect.z)*2.0-1.0,0.0,1.0);}';
 var SH_MF='varying float vY;void main(){if(vY<0.07)discard;gl_FragColor=vec4(1.0);}';
 var SH_WV='varying vec2 vP;void main(){vec4 wp=modelMatrix*vec4(position,1.0);vP=wp.xz;gl_Position=projectionMatrix*viewMatrix*wp;}';
-var SH_WF='varying vec2 vP;uniform float uT;uniform vec3 cDeep;uniform vec3 cShal;uniform vec3 cFoam;uniform float uIce;uniform float uLow;\n'+SH_N+
+var SH_WF='varying vec2 vP;uniform float uT;uniform vec3 cDeep;uniform vec3 cShal;uniform vec3 cFoam;uniform float uIce;uniform float uLow;uniform float uSpd;uniform float uBr;\n'+SH_N+
   'void main(){\n float e=abs(vP.y)/0.7;vec3 c;\n'+
   ' if(uIce>0.5){float n=fbm(vP*1.3),cr=abs(vn(vP*2.1+4.0)-vn(vP.yx*1.7-2.0));float ln=1.0-smoothstep(0.0,0.035,cr);\n'+
   '  c=mix(cDeep,cShal,n*0.7+0.3*smoothstep(0.5,1.0,e));c=mix(c,cFoam,ln*0.45);c+=smoothstep(0.62,0.8,vn(vP*vec2(0.9,3.0)+1.0))*0.08;\n'+
   '  c=mix(c,cFoam,smoothstep(0.8+0.12*n,1.0,e)*0.9);}\n'+
-  ' else{vec2 q=vec2(vP.x*0.8-uT*0.45,vP.y*3.4);float n1=vn(q*1.6+vec2(0.0,uT*0.13)),n2=uLow>0.5?n1:vn(q*3.3-vec2(uT*0.4,0.0));\n'+
+  ' else{float tt=uT*uSpd;vec2 q=vec2(vP.x*0.8-tt*0.45,vP.y*3.4);float n1=vn(q*1.6+vec2(0.0,tt*0.13)),n2=uLow>0.5?n1:vn(q*3.3-vec2(tt*0.4,0.0));\n'+
   '  float rip=n1*0.6+n2*0.4;c=mix(cDeep,cShal,clamp(smoothstep(0.3,1.0,e)*0.65+rip*0.45,0.0,1.0));\n'+
   '  c+=cFoam*smoothstep(0.045,0.0,abs(rip-0.5))*0.22*(1.0-e*0.6);\n'+
+  '  if(uBr>0.0){float bx=min(abs(vP.x+2.6),abs(vP.x-2.6));float bf=(1.0-smoothstep(0.85,1.5,bx))*smoothstep(0.42,0.78,vn(vec2(vP.x*2.2-tt*1.6,vP.y*7.0)));c=mix(c,cFoam,bf*uBr);\n'+
+  '   c=mix(c,cFoam,smoothstep(0.6,0.9,vn(vec2(vP.x*0.7-tt*0.9,vP.y*9.0)))*0.3*uBr);}\n'+
   '  float f=smoothstep(0.8+0.1*n2,1.0,e+0.07*sin(vP.x*3.1+uT*1.7));c=mix(c,cFoam,f*0.85);}\n'+
   ' gl_FragColor=vec4(c,1.0);\n}';
 function grInit(){
@@ -1695,7 +1798,7 @@ function grInit(){
   GR.outer=new THREE.Mesh(G.plane,new THREE.MeshBasicMaterial({color:0x58984f}));GR.outer.rotation.x=-Math.PI/2;GR.outer.scale.set(110,110,1);GR.outer.position.set(0,-0.03,-6);scene.add(GR.outer);
   GR.gmat=new THREE.MeshBasicMaterial({color:0xffffff});
   GR.mesh=new THREE.Mesh(G.plane,GR.gmat);GR.mesh.rotation.x=-Math.PI/2;GR.mesh.scale.set(GR.x1-GR.x0,GR.z1-GR.z0,1);GR.mesh.position.set((GR.x0+GR.x1)/2,0,(GR.z0+GR.z1)/2);scene.add(GR.mesh);
-  GR.wmat=new THREE.ShaderMaterial({uniforms:{uT:{value:0},cDeep:{value:new THREE.Color()},cShal:{value:new THREE.Color()},cFoam:{value:new THREE.Color()},uIce:{value:0},uLow:{value:0}},vertexShader:SH_WV,fragmentShader:SH_WF});
+  GR.wmat=new THREE.ShaderMaterial({uniforms:{uT:{value:0},cDeep:{value:new THREE.Color()},cShal:{value:new THREE.Color()},cFoam:{value:new THREE.Color()},uIce:{value:0},uLow:{value:0},uSpd:{value:1},uBr:{value:0}},vertexShader:SH_WV,fragmentShader:SH_WF});
   GR.water=new THREE.Mesh(G.plane,GR.wmat);GR.water.rotation.x=-Math.PI/2;GR.water.position.set(0,0.012,0);scene.add(GR.water);
   // real shadows (high tier): the units and towers throw them onto this see-through plane
   GR.smat=new THREE.ShadowMaterial({color:0x0c1830,opacity:0.34,depthWrite:false});
@@ -1706,7 +1809,7 @@ function grPaint(A,src){
   grInit();
   var W=A.W,L=A.L,st=A.gs||0,gl2=renderer.capabilities,size=Math.min(GFX.tier<2?1024:2048,gl2.maxTextureSize||1024);
   GR.outer.material.color.setHex(A.outer);
-  GR.water.scale.set(A.rw||64,1.4,1);GR.wmat.uniforms.cDeep.value.setHex(W[0]);GR.wmat.uniforms.cShal.value.setHex(W[1]);GR.wmat.uniforms.cFoam.value.setHex(W[2]);GR.wmat.uniforms.uIce.value=st===2?1:0;
+  GR.water.scale.set(A.rw||64,1.4,1);GR.wmat.uniforms.cDeep.value.setHex(W[0]);GR.wmat.uniforms.cShal.value.setHex(W[1]);GR.wmat.uniforms.cFoam.value.setHex(W[2]);GR.wmat.uniforms.uIce.value=st===2?1:0;GR.wmat.uniforms.uSpd.value=A.ws||1;GR.wmat.uniforms.uBr.value=A.wb||0;
   try{
     if(!GR.rt||GR.rt.width!==size){
       if(GR.rt)GR.rt.dispose();
@@ -1777,7 +1880,7 @@ function gfxPick(){ // the tier to start with: the saved choice, else a guess fr
 function gfxBench(){
   if(GFX.want!=='auto'||GFX.bench>=0||!LIB||!renderer.getContext)return;
   try{
-    var keys=['aluda','kherkh','kaji','devi','komble','dali'],list=[],i,gl=renderer.getContext(),px=new Uint8Array(4),t0,ms;
+    var keys=benchKeys(),list=[],i,gl=renderer.getContext(),px=new Uint8Array(4),t0,ms;
     for(i=0;i<12;i++){var m=makeModel(keys[i%keys.length],i%2);if(!m.userData.mixer)continue;m.position.set(-3.5+(i%6)*1.4,0,i<6?2:-2);
       scene.add(m);list.push(m)}
     if(list.length<6){list.forEach(function(m){scene.remove(m)});return}
@@ -1940,8 +2043,283 @@ ABatch.prototype.into=function(g){
   if(this.S.length){var sg=new THREE.BufferGeometry();sg.setAttribute('position',new THREE.Float32BufferAttribute(this.S,3));var sm=new THREE.Mesh(sg,ASHM);sm.userData.own=1;sm.userData.blob=1;sm.visible=GFX.tier<3;sm.renderOrder=1;g.add(sm)}
 };
 function seeded(s){return function(){s=(s*16807)%2147483647;return s/2147483647}}
+/*SV-BEGIN ----- Svaneti: the first arena, built from textured props (arena2.json: one atlas + quantised meshes, made with Meshy) plus terrain, peaks,
+   walls, haystacks and flags made here. Scenery = two meshes (props, land) with ONE material; a tower = one mesh + its hidden ruin.
+   Light: the painted-hero formula (litP) baked per vertex, texture decoded from sRGB and encoded once in the shader, haze baked per vertex.
+   Until the pack is there (or if it fails) the arena is drawn as ARENAS[fb] (the old winter arena). ----- */
+var SV={st:0,ok:false,P:{},tex:null,mat:null,mat0:null,pend:null,mesh:null,white:[0.9,0.78],prev:-1,TW:{},busy:false};
+var SV_LO=0.5,SV_HI=1.17,SV_SAT=0.78,SV_W=[1,1,1];
+function arenaNow(){return SV.prev>=0?SV.prev:themeOf(level())}
+function arenaDef(i){var A=ARENAS[i]||ARENAS[0];return A.sv&&!SV.ok?ARENAS[A.fb]:A}
+function svSS(a,b,x){x=(x-a)/(b-a);x=x<0?0:(x>1?1:x);return x*x*(3-2*x)}
+var SV_V='attribute vec4 lc;attribute float wv;uniform float uT;varying vec2 vUv;varying vec4 vL;\n'+
+  'void main(){vUv=uv;vL=lc;vec3 p=position;float w=wv*wv;\n p.x+=sin(uT*1.9+p.z*1.1+p.y*1.4)*w*0.3;p.z+=cos(uT*1.4+p.x*0.9+p.y*0.7)*w*0.16;\n gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.0);}';
+var SV_F='uniform sampler2D tMap;uniform vec3 uHaze;uniform float opacity;varying vec2 vUv;varying vec4 vL;\n'+SH_TONE+SH_PT+
+  'void main(){vec3 a=pow(texture2D(tMap,vUv).rgb,vec3(2.2))*vL.rgb*2.0;a=toneP(a);a=mix(a,uHaze,vL.a);gl_FragColor=vec4(a,opacity);}';
+function svB64(s,T){var b=atob(s),n=b.length,u=new Uint8Array(n),i;for(i=0;i<n;i++)u[i]=b.charCodeAt(i);return new T(u.buffer)}
+function svLoad(){
+  if(SV.st!==0||SV.busy||!window.fetch)return;SV.busy=true;
+  getPack('arena2.json').then(function(r){if(!r.ok)throw new Error('http');return r.json()}).then(function(pk){
+    if(!pk||!pk.parts||!pk.atlas||!pk.parts.king)throw new Error('pack');
+    var im=new Image();im.onload=function(){try{svTake(pk,im)}catch(e){SV.st=-1}};im.onerror=function(){SV.st=-1};im.src=pk.atlas;
+  }).catch(function(){SV.st=-1});
+}
+function svTake(pk,im){
+  var k,q,i,n,p16,p,n8,nr,u16,uv;
+  for(k in pk.parts){q=pk.parts[k];n=q.n;p16=svB64(q.p,Int16Array);n8=svB64(q.nr,Int8Array);u16=svB64(q.uv,Uint16Array);p=new Float32Array(n*3);nr=new Float32Array(n*3);uv=new Float32Array(n*2);
+    for(i=0;i<n*3;i++){p[i]=p16[i]/32767*q.sc;nr[i]=n8[i]/127}for(i=0;i<n*2;i++)uv[i]=u16[i]/65535;
+    SV.P[k]={p:p,nr:nr,uv:uv,ix:svB64(q.ix,Uint16Array),h:q.h,rx:q.rx,rz:q.rz,n:n}}
+  SV.white=pk.white||SV.white;
+  var src=im,mx=renderer.capabilities.maxTextureSize||2048,want=GFX.tier<2?1024:2048;
+  if(want>mx)want=mx;
+  if(im.width>want){var c=document.createElement('canvas');c.width=c.height=want;c.getContext('2d').drawImage(im,0,0,want,want);src=c}
+  var t=new THREE.Texture(src);t.flipY=false;t.minFilter=THREE.LinearMipmapLinearFilter;t.magFilter=THREE.LinearFilter;t.generateMipmaps=true;
+  t.anisotropy=Math.min(4,renderer.capabilities.getMaxAnisotropy?renderer.capabilities.getMaxAnisotropy():1);t.needsUpdate=true;SV.tex=t;
+  SV.st=1;SV.pend=function(){SV.ok=true;if(ARENAS[THEME]&&ARENAS[THEME].sv){buildArena(THEME);buildTowers()}};
+  artFlush();
+}
+function svMats(){
+  if(SV.mat)return;grInit();
+  var u={tMap:{value:SV.tex},uHaze:{value:new THREE.Color()},opacity:{value:1},uExp:SHU.uExp,uT:GR.wmat.uniforms.uT};
+  SV.mat=new THREE.ShaderMaterial({uniforms:u,vertexShader:SV_V,fragmentShader:SV_F});
+  SV.mat0=new THREE.ShaderMaterial({uniforms:{tMap:u.tMap,uHaze:u.uHaze,opacity:{value:0.8},uExp:SHU.uExp,uT:u.uT},vertexShader:SV_V,fragmentShader:SV_F,transparent:true});
+}
+/* batch: indexed, position + uv + lc (light rgb / 2, haze) + wv (sway weight) */
+function SVB(A,rot){
+  var d=new THREE.Vector3(A.L.dir[0],A.L.dir[1],A.L.dir[2]).normalize(),M=A.M,k=M.hk,a=M.ha,i;
+  if(rot){d.x=-d.x;d.z=-d.z}
+  this.d=[d.x,d.y,d.z];this.K=[];this.S=[];this.G=[];this.o=[0,0,0];
+  for(i=0;i<3;i++){this.K[i]=M.key[i]*k;this.S[i]=M.sky[i]*a;this.G[i]=M.gnd[i]*a}
+  this.nrm=1/Math.max(this.S[0]+this.K[0],this.S[1]+this.K[1],this.S[2]+this.K[2]);this.hza=M.hza;this.ex=1+(M.exp-1)*0.5;
+  this.p=[];this.u=[];this.c=[];this.w=[];this.ix=[];this.n=0;
+}
+SVB.prototype.lit=function(nx,ny,nz){
+  var d=this.d,nl=nx*d[0]+ny*d[1]+nz*d[2],dd=svSS(-0.35,0.6,nl)*0.85+svSS(0.55,0.95,nl)*0.15,hk=ny*0.5+0.5,o=this.o,i,lum;
+  for(i=0;i<3;i++)o[i]=(this.G[i]+(this.S[i]-this.G[i])*hk+this.K[i]*dd)*this.nrm;
+  lum=o[0]*0.3+o[1]*0.59+o[2]*0.11;
+  for(i=0;i<3;i++)o[i]=SV_LO+(SV_HI-SV_LO)*(lum+(o[i]-lum)*SV_SAT);
+  return o;
+};
+SVB.prototype.haze=function(x,z){var f=clamp((-z-16)/26,0,1),f2=clamp((Math.abs(x)-13)/18,0,1);return Math.max(f,f2)*this.hza};
+// the linear colour that comes out as `hex` on flat sunlit ground (so the land meets the painted ground texture without a seam)
+SVB.prototype.flat=function(hex){var l=this.lit(0,1,0),c=lin3(hex),e=this.ex;return [c[0]/(l[0]*e),c[1]/(l[1]*e),c[2]/(l[2]*e)]};
+// a part of the pack: h = wanted height; o: sx,sy,sz (extra scale), tint [r,g,b], wave, haze, dark, cut(x,y,z) -> keep triangle?
+SVB.prototype.put=function(name,x,y,z,h,ry,o){
+  var S=SV.P[name];if(!S)return this;o=o||{};
+  var s=(h||S.h)/S.h,sx=s*(o.sx||1),sy=s*(o.sy||1),sz=s*(o.sz||1),cs=Math.cos(ry||0),sn=Math.sin(ry||0),n=S.n,p=S.p,nr=S.nr,uv=S.uv,ix=S.ix,b=this.n,i,a,px,py,pz,wx,wz,l,ao,hz,
+      t=o.tint||SV_W,wv=o.wave||0,dk=o.dark===undefined?1:o.dark,H=S.h*sy,P=this.p,C=this.c,U=this.u,W=this.w,cut=o.cut,m;
+  for(i=0;i<n;i++){
+    a=i*3;px=p[a]*sx;py=p[a+1]*sy;pz=p[a+2]*sz;wx=x+px*cs+pz*sn;wz=z-px*sn+pz*cs;P.push(wx,y+py,wz);
+    l=this.lit(nr[a]*cs+nr[a+2]*sn,nr[a+1],-nr[a]*sn+nr[a+2]*cs);
+    ao=(0.78+0.22*clamp(py/0.45,0,1))*(0.95+0.08*clamp(py/H,0,1))*dk*127.5;
+    hz=o.haze===undefined?this.haze(wx,wz):o.haze;
+    C.push(l[0]*t[0]*ao,l[1]*t[1]*ao,l[2]*t[2]*ao,hz*255);U.push(uv[i*2],uv[i*2+1]);W.push(wv?clamp(py/H,0,1)*wv*255:0);
+  }
+  n=ix.length;
+  if(cut){for(i=0;i<n;i+=3){m=1;for(a=0;a<3&&m;a++){px=(b+ix[i+a])*3;if(!cut(P[px],P[px+1],P[px+2]))m=0}if(m)this.ix.push(b+ix[i],b+ix[i+1],b+ix[i+2])}}
+  else for(i=0;i<n;i++)this.ix.push(b+ix[i]);
+  this.n+=S.n;return this;
+};
+SVB.prototype.vtx=function(x,y,z,nx,ny,nz,col,m,hz,wv){
+  var l=this.lit(nx,ny,nz);m=(m===undefined?1:m)*127.5;this.p.push(x,y,z);this.u.push(SV.white[0],SV.white[1]);
+  this.c.push(l[0]*col[0]*m,l[1]*col[1]*m,l[2]*col[2]*m,(hz===undefined?this.haze(x,z):hz)*255);this.w.push((wv||0)*255);return this.n++;
+};
+SVB.prototype.tri=function(a,b,c,col,m,hz,wv){
+  var ux=b[0]-a[0],uy=b[1]-a[1],uz=b[2]-a[2],vx=c[0]-a[0],vy=c[1]-a[1],vz=c[2]-a[2],nx=uy*vz-uz*vy,ny=uz*vx-ux*vz,nz=ux*vy-uy*vx,l=Math.sqrt(nx*nx+ny*ny+nz*nz)||1;nx/=l;ny/=l;nz/=l;
+  var i=this.vtx(a[0],a[1],a[2],nx,ny,nz,col,m,hz,wv?wv[0]:0);this.vtx(b[0],b[1],b[2],nx,ny,nz,col,m,hz,wv?wv[1]:0);this.vtx(c[0],c[1],c[2],nx,ny,nz,col,m,hz,wv?wv[2]:0);
+  this.ix.push(i,i+1,i+2);return this;
+};
+SVB.prototype.quad=function(a,b,c,d,col,m,hz,wv){this.tri(a,b,c,col,m,hz,wv?[wv[0],wv[1],wv[2]]:0);this.tri(a,c,d,col,m,hz,wv?[wv[0],wv[2],wv[3]]:0);return this};
+// box standing on y, turned by ry, optionally irregular (j = jitter of the corners): walls, stones, poles, planks
+SVB.prototype.box=function(x,y,z,w,h,d,col,ry,j,rn,m){
+  var cs=Math.cos(ry||0),sn=Math.sin(ry||0),v=[],i,px,pz,q;j=j||0;
+  for(i=0;i<8;i++){px=(i&1?0.5:-0.5)*w*(1+(rn?(rn()-0.5)*j:0));pz=(i&2?0.5:-0.5)*d*(1+(rn?(rn()-0.5)*j:0));q=(i&4?h*(1+(rn?(rn()-0.5)*j:0)):0);v.push([x+px*cs+pz*sn,y+q,z-px*sn+pz*cs])}
+  this.quad(v[4],v[6],v[7],v[5],col,m);this.quad(v[2],v[6],v[4],v[0],col,m);this.quad(v[1],v[5],v[7],v[3],col,m);this.quad(v[0],v[4],v[5],v[1],col,m);this.quad(v[3],v[7],v[6],v[2],col,m);
+  return this;
+};
+// dry-stone wall from (x0,z0) to (x1,z1): two courses of irregular stones and cap stones
+SVB.prototype.wall=function(x0,z0,x1,z1,rn,hgt){
+  var dx=x1-x0,dz=z1-z0,len=Math.sqrt(dx*dx+dz*dz),n=Math.max(1,Math.round(len/0.46)),ry=Math.atan2(-dz,dx),i,t,c,k,hh=hgt||0.42,cols=[0xb7b2a4,0xa9a79c,0xc6c0b0,0x9c9a92,0xbdb6a2];
+  for(i=0;i<n;i++){
+    t=(i+0.5)/n;k=cols[Math.floor(rn()*5)];c=lin3(k);
+    this.box(x0+dx*t,-0.02,z0+dz*t,len/n*1.04,hh*0.56,0.34,c,ry+(rn()-0.5)*0.14,0.3,rn,0.95+rn()*0.15);
+    if(i<n-1||n===1){t=(i+1)/n-(n===1?0.5:0);c=lin3(cols[Math.floor(rn()*5)]);this.box(x0+dx*t,hh*0.5,z0+dz*t,len/n*0.9,hh*0.5,0.28,c,ry+(rn()-0.5)*0.2,0.34,rn,1+rn()*0.14)}
+  }
+  return this;
+};
+// a squat pillar of stacked stones (wall ends, gate posts, bridge footings)
+SVB.prototype.post=function(x,z,w,h,rn){
+  var cols=[0xbdb7a8,0xaeaba0,0xc9c3b3],n=h>0.5?3:2,i,y=-0.02,hh;
+  for(i=0;i<n;i++){hh=h/n*(1+(i?0:0.15));this.box(x,y,z,w*(1-i*0.12),hh,w*(1-i*0.12),lin3(cols[Math.floor(rn()*3)]),rn()*1.5,0.3,rn,0.95+rn()*0.14);y+=hh*0.96}
+  return this;
+};
+// haystack: a rounded golden cone on a pole
+SVB.prototype.hay=function(x,y,z,r,h,rn){
+  var n=10,R=[[0.96,0],[1.1,0.26],[0.9,0.6],[0.42,0.9],[0.05,1.04]],c0=lin3(0xcf9a30),c1=lin3(0xf3d268),i,j,a,b,k;
+  function pt(q,ang){return [x+Math.sin(ang)*r*R[q][0],y+h*R[q][1],z+Math.cos(ang)*r*R[q][0]]}
+  for(j=0;j<4;j++)for(i=0;i<n;i++){a=i/n*6.2832+j*0.2;b=(i+1)/n*6.2832+j*0.2;k=j/3;var col=[c0[0]+(c1[0]-c0[0])*k,c0[1]+(c1[1]-c0[1])*k,c0[2]+(c1[2]-c0[2])*k],m=0.86+rn()*0.26;
+    this.tri(pt(j,a),pt(j,b),pt(j+1,b+0.2),col,m);if(j<3)this.tri(pt(j,a),pt(j+1,b+0.2),pt(j+1,a+0.2),col,m)}
+  this.box(x,y+h*0.95,z,0.07,h*0.3,0.07,lin3(0x7a5230),0.4);
+  return this;
+};
+// a hanging banner (pointed end) or a flag on a pole; both sides drawn; wv makes the free end move
+SVB.prototype.cloth=function(x,y,z,w,h,ax,col,col2,flag){
+  // ax: 0 = hangs down in the x-y plane (banner on a wall facing +-z), 1 = flag flying along +x from a pole
+  var a,b,c,d,e,f=[];
+  if(flag){a=[x,y,z];b=[x+w,y-h*0.12,z];c=[x+w,y-h*0.88,z];d=[x,y-h,z];f=[0.05,0.75,0.75,0.05];
+    this.quad(a,d,c,b,col,1,undefined,[f[0],f[3],f[2],f[1]]);this.quad(a,b,c,d,col,0.8,undefined,f)}
+  else{a=[x-w/2,y,z];b=[x+w/2,y,z];c=[x+w/2,y-h*0.8,z];d=[x,y-h,z];e=[x-w/2,y-h*0.8,z];
+    var s=ax<0?-1:1,w0=[0,0,0.3,0.42,0.3];
+    if(s>0){this.tri(a,e,d,col,1,undefined,[0,w0[4],w0[3]]);this.tri(a,d,c,col,1,undefined,[0,w0[3],w0[2]]);this.tri(a,c,b,col,1,undefined,[0,w0[2],0]);
+      this.quad([a[0],y+0.05,z+0.01],[a[0],y-h*0.16,z+0.01],[b[0],y-h*0.16,z+0.01],[b[0],y+0.05,z+0.01],col2,1)}
+    else{this.tri(a,d,e,col,1,undefined,[0,w0[3],w0[4]]);this.tri(a,c,d,col,1,undefined,[0,w0[2],w0[3]]);this.tri(a,b,c,col,1,undefined,[0,0,w0[2]]);
+      this.quad([a[0],y+0.05,z-0.01],[b[0],y+0.05,z-0.01],[b[0],y-h*0.16,z-0.01],[a[0],y-h*0.16,z-0.01],col2,1)}}
+  return this;
+};
+// terrain patch: heights from Hf, colours from Cf(x,z,h,ny); cells that lie flat on the ground are left to the painted ground
+SVB.prototype.land=function(x0,x1,z0,z1,st,Hf,Cf){
+  var nx=Math.round((x1-x0)/st),nz=Math.round((z1-z0)/st),hs=[],id=[],i,j,x,z,e=0.35,self=this;
+  for(j=0;j<=nz;j++)for(i=0;i<=nx;i++){hs.push(Hf(x0+i*st,z0+j*st));id.push(-1)}
+  function vid(i,j){var k=j*(nx+1)+i;if(id[k]<0){var x=x0+i*st,z=z0+j*st,h=hs[k],ax=Hf(x-e,z)-Hf(x+e,z),az=Hf(x,z-e)-Hf(x,z+e),l=Math.sqrt(ax*ax+4*e*e+az*az);id[k]=self.vtx(x,h-0.02,z,ax/l,2*e/l,az/l,Cf(x,z,h,2*e/l),1)}return id[k]}
+  for(j=0;j<nz;j++)for(i=0;i<nx;i++){
+    var k=j*(nx+1)+i;if(hs[k]<=0.001&&hs[k+1]<=0.001&&hs[k+nx+1]<=0.001&&hs[k+nx+2]<=0.001)continue;
+    var a=vid(i,j),b=vid(i,j+1),c=vid(i+1,j+1),d=vid(i+1,j);
+    if((i+j)&1)this.ix.push(a,b,d,b,c,d);else this.ix.push(a,b,c,a,c,d);
+  }
+  return this;
+};
+// faceted peak: rock below, snow above a ragged snow line; hz = haze
+SVB.prototype.peak=function(x,z,r,h,sd,o){
+  o=o||{};var rn=seeded(sd),n=o.n||12,lv=[0,0.16,0.33,0.5,0.66,0.8,0.91,1],nl=lv.length,R=[],i,j,q,a,rock=lin3(o.rock||0x8a93a3),rock2=lin3(o.rock2||0x6c768c),rock3=lin3(0x9aa0aa),snow=lin3(0xf6f9ff),snow2=lin3(0xdfe9f6),grass=lin3(o.grass||0x6a9a5c),
+      hz=o.hz===undefined?0.3:o.hz,sl=o.snow===undefined?0.5:o.snow,gl=o.green===undefined?0.14:o.green,y0=o.y||0,ph=rn()*6.28,ph2=rn()*6.28;
+  for(j=0;j<nl;j++){R.push([]);for(i=0;i<n;i++){a=i/n*6.2832+j*0.17;var bt=1+0.2*Math.sin(3*a+ph)+0.1*Math.sin(5*a+ph2);
+    q=j===nl-1?0:r*Math.pow(1-lv[j],0.9)*bt*(0.88+rn()*0.24)+r*0.03;
+    R[j].push([x+Math.sin(a)*q+(o.lean||0)*lv[j]*r,y0+h*lv[j]*(j===nl-1||j===0?1:(0.93+rn()*0.14)),z+Math.cos(a)*q])}}
+  function col(ya,yb,yc,up){var t=((ya+yb+yc)/3-y0)/h+(rn()-0.5)*0.1;if(t>sl+(up?-0.06:0.05))return rn()<0.7?snow:snow2;if(t<gl)return grass;return rn()<0.45?rock:(rn()<0.6?rock2:rock3)}
+  for(j=0;j<nl-1;j++)for(i=0;i<n;i++){var k=(i+1)%n,A=R[j][i],B=R[j][k],C=R[j+1][k],D=R[j+1][i],m=0.92+rn()*0.16;
+    this.tri(A,B,C,col(A[1],B[1],C[1],0),m,hz);if(j<nl-2)this.tri(A,C,D,col(A[1],C[1],D[1],1),m,hz)}
+  return this;
+};
+SVB.prototype.geo=function(){
+  var g=new THREE.BufferGeometry(),n=this.n,c=new Uint8Array(n*4),w=new Uint8Array(n),i,v;
+  for(i=0;i<n*4;i++){v=this.c[i];c[i]=v<0?0:(v>255?255:v)}for(i=0;i<n;i++){v=this.w[i];w[i]=v<0?0:(v>255?255:v)}
+  g.setAttribute('position',new THREE.BufferAttribute(new Float32Array(this.p),3));g.setAttribute('uv',new THREE.BufferAttribute(new Float32Array(this.u),2));
+  g.setAttribute('lc',new THREE.BufferAttribute(c,4,true));g.setAttribute('wv',new THREE.BufferAttribute(w,1,true));
+  g.setIndex(new THREE.BufferAttribute(n>65535?new Uint32Array(this.ix):new Uint16Array(this.ix),1));
+  return g;
+};
+// the lie of the land: flat round the field, slopes left and right (cut by the river valley), a higher shelf behind, a low bank in front
+function svH(x,z){
+  var dx=Math.abs(x)-7.7,db=-z-12.6,df=z-11.9,d=Math.max(dx,db,df);if(d<=0)return 0;
+  var rv=svSS(1.5,3.8,Math.abs(z)),side=dx>0?(2.4*svSS(0,5,dx)+2.2*svSS(4,13,dx))*rv:0,back=db>0?(2.3*svSS(0,4.2,db)+3.6*svSS(3.6,10,db)):0,front=df>0?1.1*svSS(0,4,df):0;
+  var h=Math.max(side,back,front)+(side>0&&back>0?Math.min(side,back)*0.55:0);
+  h+=(Math.sin(x*0.9+z*0.7)+Math.sin(x*0.37-z*0.53+1.3))*0.2*svSS(0.6,3.5,d)*(dx>0&&db<=0?rv:1);
+  return h>0?h:0;
+}
+function svBuild(A,g,B0){
+  svMats();SV.mat.uniforms.uHaze.value.setHex(A.M.haze);
+  var B=new SVB(A),L=new SVB(A),r=seeded(41),lo=GFX.tier<2,i,PI=Math.PI;
+  function at(nm,x,z,h,ry,o){B.put(nm,x,svH(x,z)-0.04,z,h,ry,o);return at}
+  function tree(nm,x,z,h){B.put(nm,x,svH(x,z)-0.05,z,h*(0.9+r()*0.25),r()*6.28,{wave:nm==='fir'?0.3:0.38,tint:[0.92+r()*0.14,0.94+r()*0.1,0.9+r()*0.14]})}
+  // --- the field: bridges with stone footings, walls along the edges ---
+  BR.forEach(function(x){
+    B.put('bridge',x,-0.42,0,0,PI/2,{sx:1.34,sy:0.86,sz:1.1,cut:function(px,py){return py>-0.02}});
+    [[-1,-1],[1,-1],[-1,1],[1,1]].forEach(function(q,j){B.post(x+q[0]*1.1,q[1]*1.22,0.42,0.36,r)});
+  });
+  TWSPOT.forEach(function(p){B0.shade(p[0]-B0.d[0]*0.5,p[1]-B0.d[2]*0.5,1.1)});
+  var wr=seeded(7);
+  [[-5.98,-10.3,-5.98,-6.6],[-5.98,-4.9,-5.98,-1.75],[-5.98,1.75,-5.98,4.6],[-5.98,6.2,-5.98,10.3],[5.98,-10.3,5.98,-7.4],[5.98,-5.6,5.98,-1.75],[5.98,1.75,5.98,5.4],[5.98,7,5.98,10.3],
+   [-5.98,-10.35,-1.5,-10.35],[1.5,-10.35,5.98,-10.35],[-5.98,10.35,-1.2,10.35],[1.2,10.35,5.98,10.35]].forEach(function(w){B.wall(w[0],w[1],w[2],w[3],wr)});
+  [[-5.98,-10.35],[5.98,-10.35],[-5.98,10.35],[5.98,10.35],[-1.3,10.35],[1.3,10.35],[-1.6,-10.35],[1.6,-10.35]].forEach(function(p,j){B.post(p[0],p[1],0.5,0.74,wr)});
+  // wooden gate leaves in the near wall
+  [-1,1].forEach(function(s){for(i=0;i<3;i++){var gd=0.17+i*0.26;B.box(s*(1.2-Math.cos(0.5)*gd),0.03,10.35+Math.sin(0.5)*gd,0.24,0.52+0.05*(i%2),0.05,lin3(i%2?0x8a5d36:0x9b6b40),s*0.5,0.08,wr)}
+    B.box(s*(1.2-Math.cos(0.5)*0.43),0.3,10.35+Math.sin(0.5)*0.43+0.03,0.8,0.07,0.04,lin3(0x6b4526),s*0.5)});
+  // --- far side: the village (church, machubi, koshki), stepping up the hill ---
+  at('church',3.5,-12.3,2.5,-0.3)('machubi',-3.6,-12.5,2.7,0.35)('side',-6.7,-12.1,4.7,0.3)('side',6.9,-12.6,4.3,-0.4)('balcony',-0.3,-14.9,2.7,0.05);
+  at('king',2.9,-16.6,5.6,-0.5,{tint:[0.97,0.97,1]})('barn',-6.4,-15.2,2.0,0.5);
+  if(!lo)at('side',-3.9,-17.3,4.8,0.6)('machubi',6.3,-15.4,2.7,-0.5);
+  B.hay(1.0,0,-11.9,0.5,0.95,r).hay(-1.3,0,-12.3,0.42,0.8,r).hay(5.6,svH(5.6,-13.4),-13.4,0.45,0.85,r);
+  // --- left and right of the field ---
+  at('barn',-8.3,-4.3,2.0,PI/2+0.25)('side',-10.3,-8.4,4.8,0.9);if(!lo)at('machubi',-9.4,3.6,2.7,PI/2-0.2);
+  at('barn',8.5,4.2,2.0,-PI/2-0.3);if(!lo)at('balcony',9.2,-5.0,2.6,-PI/2+0.15);else at('machubi',9.3,-5.0,2.6,-PI/2+0.15);
+  B.hay(-7.0,0,5.2,0.5,0.95,r).hay(-7.7,svH(-7.7,6.1),6.1,0.4,0.78,r).hay(7.2,0,-8.4,0.48,0.9,r).hay(7.1,0,7.6,0.44,0.84,r);
+  // rocks with wildflowers, boulders on the river banks
+  [[-6.7,1.9,0.62],[6.7,-2.0,0.66],[-6.75,-6.9,0.58],[6.75,6.3,0.6]].forEach(function(p,j){if(lo&&j>1)return;B.put('rocks',p[0],svH(p[0],p[1])-0.04,p[1],p[2],j*1.3,{})});
+  [[-6.5,0.95,0.5],[-7.6,-1.0,0.62],[6.6,-0.95,0.54],[7.9,1.05,0.6],[-9.4,0.9,0.7],[9.8,-1.1,0.7],[-11.6,-1.2,0.8],[11.8,1.0,0.8],[0.2,11.4,0.5]].forEach(function(p,j){if(j<4||(!lo&&j<7))B.put('boulder',p[0],-0.05,p[1],p[2],j*2.1,{sx:0.8,sz:0.8})});
+  // trees: firs on the slopes, birches near the meadow
+  [[-7.3,-9.6,3.2],[-8.6,-11.4,3.6],[-10.6,-11.6,3.8],[-8.4,-16.6,3.8],[-5.4,-19,4],[-1.2,-18.6,3.8],[1.0,-19.6,4.2],[5.2,-18.4,3.8],[8.0,-18.2,4],[8.5,-10.4,3.3],[10.2,-12.6,3.7],[11.6,-9.4,3.8],
+   [-11.4,-3.6,3.6],[-12.2,5.6,3.8],[-8.4,8.3,3.2],[11.2,-2.4,3.6],[10.4,4.4,3.4],[12.4,6,3.8],[8.4,9.4,3.2],[-7.6,11.6,3.0],[7.7,11.8,3.1],[-12.5,-14.6,4],[12.6,-15,4]].forEach(function(p,j){if(lo?j%2:j%8===7)return;tree('fir',p[0],p[1],p[2])});
+  [[-7.2,-1.9,2.7],[-6.95,7.2,2.5],[7.05,2.1,2.7],[7.3,-6.6,2.5],[-1.9,-13.9,2.6],[4.9,-14.6,2.7],[-8.9,-6.6,2.6],[9.6,0.6,2.6]].forEach(function(p,j){if(lo&&j>4)return;tree('birch',p[0],p[1],p[2])});
+  // --- land: meadow slopes, rock where it is steep, snow high up; the Caucasus behind (an Ushba-like twin peak in the middle) ---
+  var cg=L.flat(A.outer),cg2=L.flat(0x86b955),cg3=L.flat(0x478a4c),cr=lin3(0x8b8f93),cs=lin3(0xf3f7fd);
+  L.land(-30,30,-34,18,1.3,svH,function(x,z,h,ny){
+    var n=Math.sin(x*1.7+z*0.9)*0.5+Math.sin(x*0.6-z*1.3+2)*0.5,k=svSS(0.86,0.7,ny)*svSS(1.2,3,h),s=svSS(6.2,7.6,h+n*0.5),m=0.94+0.08*n,c=[0,0,0],i2;
+    var f3=svSS(0.25,0.75,Math.sin(x*0.45+1.7)*Math.sin(z*0.38+0.6)*0.5+0.5)*svSS(1.5,4,h);
+    for(i2=0;i2<3;i2++){c[i2]=(cg[i2]+(cg2[i2]-cg[i2])*(0.5+0.5*n)*svSS(0.3,2.5,h))*m;c[i2]+=(cg3[i2]-c[i2])*f3*0.7;c[i2]+=(cr[i2]-c[i2])*k;c[i2]+=(cs[i2]-c[i2])*s}
+    return c;
+  });
+  L.peak(-1.6,-30,9.5,25,5,{hz:0.2,snow:0.46,lean:-0.05,n:10}).peak(3.6,-31,8.5,21.5,9,{hz:0.22,snow:0.46,lean:0.06,n:10});
+  L.peak(-15,-27,11,16,3,{hz:0.26,snow:0.52}).peak(15.5,-28,11,17,11,{hz:0.26,snow:0.5}).peak(-26,-18,11,14,7,{hz:0.3,snow:0.55}).peak(27,-17,11,13,13,{hz:0.3,snow:0.56});
+  L.peak(-9.5,-24.5,7.5,8.5,31,{hz:0.12,snow:2,green:0.5,grass:0x4f8f58,rock:0x6f8f66,rock2:0x5d8460,n:10}).peak(9,-25,8,9,33,{hz:0.12,snow:2,green:0.5,grass:0x4f8f58,rock:0x6f8f66,rock2:0x5d8460,n:10});
+  if(!lo)L.peak(-9,-36,12,19,21,{hz:0.36,snow:0.42}).peak(10,-38,13,20,23,{hz:0.38,snow:0.42}).peak(-24,-2,9,9,15,{hz:0.3,snow:0.7}).peak(24,1,9,9.5,17,{hz:0.3,snow:0.72});
+  var m1=new THREE.Mesh(B.geo(),SV.mat),m2=new THREE.Mesh(L.geo(),SV.mat);m1.userData.own=1;m2.userData.own=1;m1.frustumCulled=false;m2.frustumCulled=false;g.add(m2);g.add(m1);SV.mesh=m1;
+  // pollen in the sun (high tier only): one small point cloud, moved in the shader
+  if(GFX.tier>=3&&!reduce){
+    var pn=70,pp=new Float32Array(pn*3),pg=new THREE.BufferGeometry();for(i=0;i<pn;i++){pp[i*3]=(r()-0.5)*15;pp[i*3+1]=0.8+r()*4.5;pp[i*3+2]=(r()-0.5)*24}
+    pg.setAttribute('position',new THREE.BufferAttribute(pp,3));
+    var pm=new THREE.ShaderMaterial({uniforms:{uT:GR.wmat.uniforms.uT,uS:{value:renderer.getPixelRatio()}},transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,
+      vertexShader:'uniform float uT;uniform float uS;varying float vA;void main(){vec3 p=position;float f=p.x*3.1+p.z*1.7;p.x+=sin(uT*0.31+f)*0.9+uT*0.12;p.x=mod(p.x+8.0,16.0)-8.0;p.y+=sin(uT*0.5+f*1.3)*0.35;p.z+=cos(uT*0.23+f)*0.6;vA=0.35+0.3*sin(uT*1.3+f*2.0);gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.0);gl_PointSize=(2.0+1.5*fract(f))*uS;}',
+      fragmentShader:'varying float vA;void main(){vec2 d=gl_PointCoord-0.5;float a=smoothstep(0.5,0.1,length(d))*vA;gl_FragColor=vec4(vec3(1.0,0.96,0.72)*a,a);}'});
+    var pts=new THREE.Points(pg,pm);pts.frustumCulled=false;pts.userData.own=1;pts.renderOrder=3;g.add(pts);
+  }
+}
+/* towers: the Meshy tower + team trim (band under the roof, hanging banners, a flag); the ruin is cut from the same mesh */
+function svTower(team,king,A){
+  svMats();
+  var k=(king?'k':'s')+team,c=SV.TW[k];
+  if(!c){
+    var B=new SVB(A,!team),R=new SVB(A,!team),nm=king?'king':'side',h=king?5.0:4.0,wf=king?1.2:1.14,S=SV.P[nm],s=h/S.h*wf,tc=lin3(TEAMC[team]),td=lin3(team?0x8f1f1f:0xa86a00),tl=lin3(team?0xff8a7a:0xffe9a0),top,i,
+        wood=lin3(0x6b4526),hw=(king?0.256:0.297)*s,yb=(king?0.812:0.795)*h,rn=seeded(team*7+(king?3:1)),po={sx:wf,sz:wf};
+    B.put(nm,0,0,0,h,0,po);
+    // band under the eaves
+    B.box(0,yb,hw+0.02,hw*2+0.1,0.1,0.06,tc,0).box(0,yb,-hw-0.02,hw*2+0.1,0.1,0.06,tc,0).box(hw+0.02,yb,0,0.06,0.1,hw*2+0.1,tc,0).box(-hw-0.02,yb,0,0.06,0.1,hw*2+0.1,tc,0);
+    if(king){
+      // the model has its own pole: a big flag on it, banners from the balcony (front) and on the back wall
+      B.box(0,h-0.1,0,0.06,0.62,0.06,wood,0.3).cloth(0.03,h+0.5,0,0.95,0.56,1,tc,td,1);B.box(0,h+0.5,0,0.1,0.1,0.1,tl,0.6);
+      B.cloth(0,0.652*h,0.335*s+0.03,0.66,1.35,1,tc,tl).cloth(0,0.74*h,-0.245*s-0.03,0.66,1.4,-1,tc,tl);
+      top=h+0.6;
+    }else{
+      B.box(0,h-0.06,0,0.055,0.66,0.055,wood,0.3).cloth(0.03,h+0.56,0,0.66,0.42,1,tc,td,1);B.box(0,h+0.58,0,0.09,0.09,0.09,tl,0.6);
+      B.cloth(0,0.62*h,0.25*s+0.03,0.5,1.05,1,tc,tl).cloth(0,0.62*h,-0.25*s-0.03,0.5,1.05,-1,tc,tl);
+      top=h+0.64;
+    }
+    // ruin: the foot of the same tower with a ragged break, a dark floor inside, fallen stones, the flag on the ground
+    var cut=function(px,py,pz){var a=Math.atan2(px,pz);return py<h*(0.2+0.085*Math.sin(3*a+1+team)+0.05*Math.sin(7*a))};
+    R.put(nm,0,0,0,h,0,{sx:wf,sz:wf,cut:cut});
+    var fl=lin3(0x6a5f50),rr=hw*0.92;for(i=0;i<8;i++){var a0=i/8*6.2832,a1=(i+1)/8*6.2832;R.tri([0,h*0.12,0],[Math.sin(a0)*rr,h*0.12,Math.cos(a0)*rr],[Math.sin(a1)*rr,h*0.12,Math.cos(a1)*rr],fl,1)}
+    for(i=0;i<(king?13:9);i++){var ra=rn()*6.28,rd=i<3?rn()*hw*0.6:hw*1.2+rn()*(king?0.95:0.7),sz=0.16+rn()*0.2;
+      R.box(Math.sin(ra)*rd,i<3?h*0.12:-0.02,Math.cos(ra)*rd,sz*1.3,sz*0.8,sz,lin3([0xd9cfb8,0xc9bfa8,0xe4dcc8,0xb9b0a0][i%4]),rn()*3,0.4,rn,0.92+rn()*0.14)}
+    R.box(hw*1.5,0.0,0.3,0.06,0.06,1.1,wood,0.5);R.quad([hw*1.5+0.1,0.03,0.9],[hw*1.5+0.75,0.03,1.1],[hw*1.5+0.7,0.03,0.6],[hw*1.5+0.12,0.03,0.5],tc,1);
+    
+    c=SV.TW[k]={g:B.geo(),r:R.geo(),top:top};
+  }
+  var g=new THREE.Group(),m=new THREE.Mesh(c.g,team?SV.mat:SV.mat0),ru=new THREE.Mesh(c.r,SV.mat);
+  m.rotation.y=ru.rotation.y=team?0:Math.PI;m.castShadow=true;ru.visible=false;g.add(m);g.add(ru);g.userData.top=c.top;g.userData.ruin=ru;
+  return g;
+}
+// called every frame for every tower with its current squash (sy): a Svaneti tower swaps to its ruin instead of staying a flat pancake
+function svTw(tw,sy){
+  var g=tw.g.children[0],ru=g&&g.userData.ruin;if(!ru)return;
+  var show=!tw.alive&&sy<0.42;g.children[0].visible=!show;ru.visible=show;if(show)ru.scale.y=1/sy;
+}
+/*SV-END*/
 var TWSPOT=[[-2.6,5.6],[2.6,5.6],[0,8.1],[-2.6,-5.6],[2.6,-5.6],[0,-8.1]];
 var ARENAS=[
+/*SV-ARENA*/ /* 1. Svaneti: alpine meadow, Svan towers, a glacial river. Drawn by svBuild / svTower from arena2.json; fb = the arena shown until that pack is there */
+ {sv:1,fb:3,bg:0xa9d6f0,fog:[70,160],outer:0x5fa552,c1:0x7cc264,c2:0x6fb95a,river:0x4fb8c4,lane:0xcdb98c,lo:0.62,gs:3,W:[0x2f9fb4,0x86d8d4,0xf4fffc],ws:1.7,wb:0.7,sh:0x6f86b8,
+  M:{key:[1.38,1.2,0.9],sky:[0.5,0.64,0.88],gnd:[0.3,0.38,0.36],rim:[0.62,0.72,0.86],hk:0.5,ha:0.62,exp:1.03,haze:0xc6e0f2,hza:0.5,shc:0x13254a,sho:0.38,vig:'rgba(10,30,52,.3)'},
+  L:{sky:0xffffff,gnd:0x5a8072,hi:0.66,sun:0xfff2d4,si:0.58,dir:[-8,13,8]}},
+/*SV-ARENA-END*/
  /* 1. village: sunny meadow, thatched houses, mill and chapel behind the far side */
  {bg:0x9fd3ef,fog:[50,125],outer:0x58984f,c1:0x74bb62,c2:0x69b058,river:0x3aa8e0,lane:0xd9c38a,lo:0.5,gs:0,W:[0x1f86cc,0x55c2ee,0xf0fcff],sh:0x7186b4,
   M:{key:[1.32,1.16,0.86],sky:[0.5,0.6,0.74],gnd:[0.3,0.37,0.27],rim:[0.6,0.66,0.74],hk:0.5,ha:0.62,exp:1.02,haze:0xbfe0ee,hza:0.55,shc:0x10203c,sho:0.36,vig:'rgba(12,34,28,.3)'},
@@ -2017,16 +2395,17 @@ var ARENAS=[
 ];
 function buildArena(i){
   if(env){scene.remove(env);env.traverse(function(n){if(n.userData.own)n.geometry.dispose()})}
-  THEME=i;env=new THREE.Group();var A=ARENAS[i],L=A.L,B=new ABatch(L,A.M);moodSet(A);
+  THEME=i;if(ARENAS[i].sv&&SV.st===0)svLoad();env=new THREE.Group();var A=arenaDef(i),L=A.L,B=new ABatch(L,A.M);moodSet(A);
   scene.background=new THREE.Color(A.bg);scene.fog=new THREE.Fog(A.bg,A.fog[0],A.fog[1]);
   hemi.color.setHex(L.sky);hemi.groundColor.setHex(L.gnd);hemi.intensity=L.hi;sun.color.setHex(L.sun);sun.intensity=L.si;sun.position.set(L.dir[0],L.dir[1],L.dir[2]);
-  if(ASRC.rock){A.build(env,B);TWSPOT.forEach(function(p){B.shade(p[0]-B.d[0]*0.5,p[1]-B.d[2]*0.5,1.25)})}
+  if(A.sv)svBuild(A,env,B);
+  else if(ASRC.rock){A.build(env,B);TWSPOT.forEach(function(p){B.shade(p[0]-B.d[0]*0.5,p[1]-B.d[2]*0.5,1.25)})}
   else{if(A.lane!==undefined)BR.forEach(function(x){P('box',0x9a6a3c,1.7,0.16,2.0,x,0.08,0,env)})}
   B.into(env);scene.add(env);
-  grPaint(A,B.mesh||null);
+  grPaint(A,A.sv?SV.mesh:(B.mesh||null));
 }
 gfxApply(gfxPick());
-buildArena(themeOf(level()));
+buildArena(arenaNow());
 function loadArena(){
   if(!THREE.GLTFLoader||!window.fetch){art.a=-1;artStep();return}
   getPack('arena.json').then(function(r){if(!r.ok)throw new Error('http '+r.status);art.pa=0.15;artStep();return r.json()}).then(function(pack){
@@ -2066,7 +2445,8 @@ function setBar(bar,r){r=Math.max(0,Math.min(1,r));bar.userData.fg.scale.x=bar.u
 
 /* ================= towers ================= */
 function makeTower(team,king){
-  var g=new THREE.Group(),c=TEAMC[team],i,A=ARENAS[THEME];
+  var g=new THREE.Group(),c=TEAMC[team],i,A=arenaDef(THEME);
+  if(A.sv)return svTower(team,king,A);
   if(ASRC.rock){ // one baked mesh per tower kind, shared by rebuilt towers
     var k=THEME+':'+team+':'+(king?1:0);
     if(!TWG[k]){var B=new ABatch(A.L,A.M),f=team?0:Math.PI,d=B.d;B.d=[d[0]*Math.cos(f)-d[2]*Math.sin(f),d[1],d[0]*Math.sin(f)+d[2]*Math.cos(f)];A.tower(B,team,king);TWG[k]=B.n?B.geo():null}
@@ -2351,6 +2731,8 @@ function makeModel(type,team){
   if(ud.idle){ud.idle.a.timeScale=0.86+Math.random()*0.28;ud.idle.a.time=Math.random()*ud.idle.d;ud.idle.w=1;ud.idle.a.setEffectiveWeight(1);mixer.update(0)}
   ['Spine1','Spine','Chest','Neck','Head','Jaw','Tail'].forEach(function(n){var b=ud.bn[n];if(b)ud.add.push([b,b.quaternion.clone(),n])});
   outlineFor(o,team);
+  if(M&&M.meta.wp)wpAttach(ud,M,team);
+  if(M&&!ud.mz&&M.meta.mzb&&ud.bn[M.meta.mzb])ud.mz=ud.bn[M.meta.mzb];
   if(L.wings!==undefined){
     if(!WGEO){WGEO=[wingGeo(1),wingGeo(-1)];smoothNormals(WGEO[0],20);smoothNormals(WGEO[1],20)}
     if(!WM[L.wings])WM[L.wings]=heroMat({vc:1,srgb:1,mt:0},undefined,{rigid:1,side:1,color:L.wings});
@@ -2424,6 +2806,7 @@ function animate(ud,e,dt){
       puff(e.x,0.06,e.z,2,0xd8ccb0,0.9,0.35,0.2,0.34,1,1);if(d.giant)shakeCam(0.022,0.1)}
   }
   if(ud.st&&ud.atk.length)ud.atk[ud.k].a.time=ud.T;
+  if(ud.war)wpAim(ud);
   ud.mixer.update(dt);ud.t+=dt;
   if(ud.rm){if(ud.rt>0){ud.rt-=dt;if(ud.rt<=0)ud.ra.fadeOut(0.15)}ud.rm.update(dt)}
   for(i=0;i<ud.add.length;i++)ud.add[i][1].copy(ud.add[i][0].quaternion);
@@ -2467,6 +2850,270 @@ function animDead(ud,dt){
   ud.mixer.update(dt);
   for(i=0;i<ud.add.length;i++)ud.add[i][1].copy(ud.add[i][0].quaternion);
 }
+/*HEROTECH-CORE*/
+/* ===== hero tech (build 9): weapons, and loading heroes only when they are needed =====
+   WEAPONS. A Meshy hero's config may list weapons ("weapon":[{"t":"sabre","hand":"R"}]); the pipeline passes them on in the hero's meta (wp)
+   together with a grip frame per hand (grip: palm centre and axes in the hand bone's own space, measured on the source skeleton before
+   the fingers are baked). The meshes are built here in code (a few hundred triangles each, vertex colours, shared by all heroes), lit by
+   the hero shader's painted path, outlined like the body, and hung on the hand bone. Weapon space: +Y leaves the fist on the thumb side
+   (blade, spear head, upper bow limb), +Z is where the knuckles point (a bow shoots along +Z), X is the palm's normal.
+   A weapon type may name a muzzle: the point a shot leaves from (bow grip, staff head). Heroes without one shoot from a hand bone (meta.mzb).
+   LOADING. models2.json is now a small list: which hero lives in which chunk file (models2-a.json ...), each hero's height, and one sprite
+   sheet with every card portrait. The menu needs nothing else. A hero's chunk is fetched (through getPack, so with ?v=BUILD) the first time
+   the hero is needed - own deck in the background on the menu, both decks before a match, one hero for the hero sheet - and decoded one
+   hero at a time between frames. Decoded heroes stay in memory up to a budget (least recently used go first, never one that is in the
+   deck, on the hero sheet or in a running match). A hero that is not there in time is drawn with its older model or plain shapes; units
+   spawned after it arrives use the real one. Nothing here feeds back into the battle rules. ===== */
+var WPN={g:{},m:{}},RAD=Math.PI/180;
+function wpCol(h){return [(h>>16&255)/255,(h>>8&255)/255,(h&255)/255]}
+// a lofted solid: rings of n points around +Y, stitched and capped. secs: [y, rx, rz, colour, ox, oz] (a ring of radius 0 is a point); tf moves a point
+function wpLoft(B,secs,n,tw,tf){
+  var i,j,a,R=[],s,c,p;
+  for(i=0;i<secs.length;i++){s=secs[i];c=wpCol(s[3]);R[i]=[];
+    for(j=0;j<n;j++){a=(j/n)*Math.PI*2+(tw||0);p=[Math.cos(a)*s[1]+(s[4]||0),s[0],Math.sin(a)*s[2]+(s[5]||0)];if(tf)p=tf(p);R[i].push([p,c])}}
+  function tri(u,v,w){var q=[u,v,w],m;for(m=0;m<3;m++){B.p.push(q[m][0][0],q[m][0][1],q[m][0][2]);B.c.push(q[m][1][0],q[m][1][1],q[m][1][2])}}
+  function on(k){return secs[k][1]>0||secs[k][2]>0}
+  for(i=0;i<secs.length-1;i++)for(j=0;j<n;j++){
+    var k=(j+1)%n,A=R[i][j],Bq=R[i][k],C=R[i+1][j],D=R[i+1][k];
+    if(on(i+1))tri(A,C,D);
+    if(on(i)){if(on(i+1))tri(A,D,Bq);else tri(A,C,Bq)}
+  }
+  if(on(0))for(j=1;j<n-1;j++)tri(R[0][0],R[0][j],R[0][j+1]);
+  i=secs.length-1;if(on(i))for(j=1;j<n-1;j++)tri(R[i][0],R[i][j+1],R[i][j]);
+}
+function wpAlong(o,d){ // a move that lays a solid's +Y along direction d, starting at o
+  var q=new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0,1,0),new THREE.Vector3(d[0],d[1],d[2]).normalize()),v=new THREE.Vector3();
+  return function(p){v.set(p[0],p[1],p[2]).applyQuaternion(q);return [v.x+o[0],v.y+o[1],v.z+o[2]]};
+}
+var WC={st0:0x8794ad,st1:0xc3cee0,st2:0xf4f8ff,gold:0xe9b43c,gold2:0xffe07a,lea:0x6e4023,lea2:0x8a5630,wd0:0x5a3a1e,wd1:0x8c5c2c,wd2:0xb07a3c,red:0xc93a2e,
+  iron:0x596273,ice0:0x7fd4f6,ice1:0xd8f6ff,teal0:0x1d6d78,teal1:0x2fa7a0,leaf:0x5fae3c,str:0xf2e8cc,dk:0x3d2b20};
+function wpBlade(B,top,curve,wide){ // grip, guard and a blade: thin across the palm, wide towards the knuckles; curve bends the blade back (sabre)
+  wpLoft(B,[[-0.2,0,0,WC.gold],[-0.175,0.034,0.034,WC.gold2],[-0.135,0.028,0.028,WC.gold]],6);
+  wpLoft(B,[[-0.135,0.021,0.026,WC.lea],[-0.03,0.023,0.028,WC.lea2],[0.07,0.021,0.026,WC.lea]],6);
+  wpLoft(B,[[-0.115,0.011,0.017,WC.gold],[0,0.019,0.026,WC.gold2],[0.115,0.011,0.017,WC.gold]],4,Math.PI/4,function(p){return [p[0],0.082-p[2],p[1]+(curve?-0.012:0)]});
+  var s=[],i,n=curve?7:4,t,y,w;
+  for(i=0;i<=n;i++){t=i/n;y=0.095+(top-0.095)*t;w=wide*(t<0.75?1-0.16*t:(1-0.12)*(1-(t-0.75)/0.25)+0.001);
+    s.push([y,i===n?0:0.013*(1-0.35*t),i===n?0:w,t<0.5?WC.st0:(t<0.85?WC.st1:WC.st2),0,curve?-curve*t*t:0])}
+  wpLoft(B,s,4,0);
+}
+var WPB={
+  sword:function(B){wpBlade(B,1.0,0,0.052)},
+  sabre:function(B){wpBlade(B,1.0,0.2,0.044)},
+  dagger:function(B){wpBlade(B,0.46,0,0.04)},
+  spear:function(B){
+    wpLoft(B,[[-0.44,0.012,0.012,WC.wd0],[0,0.014,0.014,WC.wd1],[0.45,0.013,0.013,WC.wd2]],6);
+    wpLoft(B,[[0.33,0.012,0.012,WC.red],[0.37,0.034,0.034,WC.red],[0.405,0.015,0.015,WC.gold]],6);
+    wpLoft(B,[[0.45,0.019,0.019,WC.gold],[0.48,0.019,0.019,WC.gold2]],6);
+    wpLoft(B,[[0.48,0.008,0.016,WC.st0],[0.56,0.012,0.046,WC.st1],[0.74,0,0,WC.st2]],4,0);
+  },
+  trident:function(B){
+    wpLoft(B,[[-0.44,0.013,0.013,WC.teal0],[0,0.015,0.015,WC.teal1],[0.42,0.014,0.014,WC.teal0]],6);
+    wpLoft(B,[[-0.125,0.012,0.014,WC.gold],[0,0.018,0.02,WC.gold2],[0.125,0.012,0.014,WC.gold]],4,Math.PI/4,function(p){return [p[0],0.43-p[2],p[1]]});
+    wpLoft(B,[[0.42,0.012,0.014,WC.gold],[0.66,0.011,0.017,WC.gold2],[0.76,0,0,WC.st2]],4,0);
+    [-1,1].forEach(function(sd){wpLoft(B,[[0.43,0.01,0.011,WC.gold,0,sd*0.115],[0.6,0.009,0.014,WC.gold2,0,sd*0.118],[0.69,0,0,WC.st2,0,sd*0.12]],4,0)});
+  },
+  club:function(B){
+    wpLoft(B,[[-0.2,0,0,WC.dk],[-0.185,0.031,0.031,WC.wd0],[-0.02,0.027,0.027,WC.wd0],[0.3,0.045,0.045,WC.wd1],[0.56,0.082,0.082,WC.wd2],[0.72,0.092,0.092,WC.wd1],[0.8,0.066,0.066,WC.wd0],[0.83,0,0,WC.dk]],7);
+    wpLoft(B,[[0.47,0.074,0.074,WC.iron],[0.5,0.08,0.08,WC.st0]],7);
+    for(var i=0;i<5;i++){var a=i/5*Math.PI*2+0.3,d=[Math.cos(a),0.1,Math.sin(a)];
+      wpLoft(B,[[0,0.022,0.022,WC.iron],[0.05,0,0,WC.st1]],4,0,wpAlong([d[0]*0.083,0.64,d[2]*0.083],d))}
+  },
+  mace:function(B){
+    wpLoft(B,[[-0.2,0,0,WC.gold],[-0.18,0.027,0.027,WC.gold2],[-0.15,0.02,0.02,WC.lea],[0.06,0.021,0.021,WC.lea2],[0.08,0.026,0.026,WC.gold],[0.1,0.017,0.017,WC.iron],[0.6,0.019,0.019,WC.st0]],6);
+    wpLoft(B,[[0.57,0,0,WC.iron],[0.6,0.07,0.07,WC.iron],[0.66,0.108,0.108,WC.st0],[0.72,0.12,0.12,WC.st1],[0.78,0.108,0.108,WC.st0],[0.84,0.07,0.07,WC.iron],[0.87,0,0,WC.iron]],8);
+    for(var i=0;i<6;i++){var a=i/6*Math.PI*2,d=[Math.cos(a),0,Math.sin(a)];
+      wpLoft(B,[[0,0.036,0.036,WC.gold],[0.085,0,0,WC.gold2]],4,0,wpAlong([d[0]*0.105,0.72,d[2]*0.105],d))}
+    wpLoft(B,[[0.85,0.034,0.034,WC.gold],[0.95,0,0,WC.gold2]],4,0);
+  },
+  bow:function(B){ // limbs along Y, bent back towards -Z, the string behind the grip; the arrow leaves along +Z
+    var s=[],i,n=12,t,z0;
+    function zc(t){return -0.3*t*t+0.07*t*t*t*t}
+    for(i=0;i<=n;i++){t=-1+2*i/n;var g=Math.abs(t)<0.14,e=Math.abs(t)>0.86;
+      s.push([0.5*t,g?0.022:0.024*(1-0.6*Math.abs(t)),g?0.02:0.014*(1-0.45*Math.abs(t)),g?WC.lea:(e?WC.gold2:(Math.abs(t)<0.5?WC.wd1:WC.wd2)),0,zc(t)])}
+    wpLoft(B,s,4,Math.PI/4);z0=zc(1);
+    wpLoft(B,[[-0.495,0.0045,0.0045,WC.str,0,z0],[0.495,0.0045,0.0045,WC.str,0,z0]],3);
+  },
+  icestaff:function(B){ // Kaji: dark staff, gold claw, a shard of ice
+    wpLoft(B,[[-0.5,0,0,WC.dk],[-0.49,0.015,0.015,WC.dk],[-0.1,0.017,0.017,0x4a3a4e],[0.38,0.02,0.02,0x3b3a66]],6);
+    wpLoft(B,[[0.37,0.022,0.022,WC.gold],[0.4,0.036,0.036,WC.gold2],[0.425,0.024,0.024,WC.gold]],6);
+    wpLoft(B,[[0.41,0,0,WC.ice0],[0.5,0.06,0.06,WC.ice0],[0.54,0.05,0.05,WC.ice1],[0.7,0,0,0xffffff]],4,Math.PI/4);
+    [[1,0.25,0.4],[-0.9,0.3,-0.5],[0.1,0.3,-1]].forEach(function(d){wpLoft(B,[[0,0.022,0.022,WC.ice0],[0.11,0,0,WC.ice1]],4,0,wpAlong([0,0.43,0],d))});
+  },
+  woodstaff:function(B){ // Ochopintre: a gnarled forest staff with a hooked head and two leaves
+    var s=[],i,y;
+    for(i=0;i<=9;i++){y=-0.5+i*0.1;s.push([y,0.015+0.004*Math.sin(i*2.1)+(i>7?0.006:0),0.015+0.004*Math.cos(i*1.7)+(i>7?0.006:0),i%3===0?WC.wd0:WC.wd1,0.008*Math.sin(i*1.3),0.008*Math.cos(i*1.9)])}
+    s.push([0.46,0.026,0.026,WC.wd2,0.02,0.03]);s.push([0.52,0.03,0.03,WC.wd1,0.05,0.07]);s.push([0.555,0.024,0.024,WC.wd0,0.09,0.11]);s.push([0.565,0,0,WC.wd0,0.12,0.13]);
+    wpLoft(B,s,6);
+    [[0.6,0.9,-0.4],[-0.7,0.8,0.2]].forEach(function(d){wpLoft(B,[[0,0,0,WC.leaf],[0.05,0.004,0.03,WC.leaf],[0.12,0,0,0x8fd45a]],4,0,wpAlong([0.03,0.44,0.03],d))});
+  }
+};
+// scale = share of the hero's height per unit of the mesh; mt = metal glint; mz = muzzle in mesh units; rot = default turn in weapon space (degrees)
+var WPD={sword:{s:0.4,mt:1,rot:[-25,0,0]},sabre:{s:0.4,mt:1,rot:[-25,0,0]},dagger:{s:0.4,mt:1,rot:[-25,0,0]},spear:{s:0.92,mt:0.6,rot:[-20,0,0]},trident:{s:0.92,mt:0.6,rot:[-20,0,0]},
+  club:{s:0.5,mt:0.15,rot:[-12,0,0]},mace:{s:0.46,mt:0.8,rot:[-20,0,0]},bow:{s:0.7,mt:0,mz:[0,0,0.05]},icestaff:{s:0.82,mt:0.5,mz:[0,0.56,0],rot:[-50,0,0]},woodstaff:{s:0.86,mt:0,mz:[0.05,0.52,0.07],rot:[-50,0,0]}};
+function wpGeo(t){
+  if(WPN.g[t])return WPN.g[t];
+  var B={p:[],c:[]};WPB[t](B);
+  var g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(B.p,3));g.setAttribute('color',new THREE.Float32BufferAttribute(B.c,3));
+  smoothNormals(g,40);g.computeBoundingSphere();return WPN.g[t]=g;
+}
+function wpMat(mt){var k=mt+(GFX.tier<2?'v':'p');if(!WPN.m[k])WPN.m[k]=heroMat({vc:1,srgb:1,mt:mt,paint:1},undefined,{rigid:1});return WPN.m[k]}
+function wpAttach(ud,M,team){
+  var W=M.meta.wp,G=M.meta.grip||{},i;
+  for(i=0;i<W.length;i++){try{
+    var w=W[i],D=WPD[w.t];if(!D||!WPB[w.t])continue;
+    var bone=ud.bn[w.bone||(w.hand==='L'?'LeftHand':'RightHand')];if(!bone)continue;
+    var gr=!w.bone&&G[w.hand||'R'],hold=new THREE.Group(),geo=wpGeo(w.t),m=new THREE.Mesh(geo,wpMat(D.mt)),sc=(w.s||D.s)*M.height,r=w.rot||D.rot||[0,0,0],of=w.off||[0,0,0];
+    if(gr){hold.position.set(gr[0],gr[1],gr[2]);hold.quaternion.set(gr[3],gr[4],gr[5],gr[6])}
+    m.scale.setScalar(sc);m.rotation.set(r[0]*RAD,r[1]*RAD,r[2]*RAD);m.position.set(of[0]*sc,of[1]*sc,of[2]*sc);m.frustumCulled=false;
+    var q=new THREE.Mesh(geo,outMat(team||0,true));q.frustumCulled=false;q.userData.ol=1;q.visible=GFX.tier>=2;m.add(q);
+    hold.add(m);bone.add(hold);
+    if(w.aim){(ud.war=ud.war||[]).push([m,r,w.aim])} // an extra turn that comes in with the attack clip (a bow is held upright only while aiming)
+    if(D.mz&&!ud.mz){var z=new THREE.Object3D();z.position.set(D.mz[0],D.mz[1],D.mz[2]);m.add(z);ud.mz=z}
+  }catch(e){}}
+}
+function wpAim(ud){
+  var i,k=0,W=ud.war;for(i=0;i<ud.atk.length;i++)k+=ud.atk[i].w;k=k>1?1:k;k=k*k*(3-2*k);
+  for(i=0;i<W.length;i++)W[i][0].rotation.set((W[i][1][0]+W[i][2][0]*k)*RAD,(W[i][1][1]+W[i][2][1]*k)*RAD,(W[i][1][2]+W[i][2][2]*k)*RAD);
+}
+// where a shot leaves a unit: the bow, the staff head or the casting hand of a Meshy hero; otherwise (and in any doubt) the middle of the unit
+var MZV=null;
+function shotFrom(u,fy){
+  var o=[u.x,fy,u.z];
+  try{
+    var z=u.model&&u.model.userData&&u.model.userData.mz;
+    if(z&&z.getWorldPosition&&u.model.userData.own===true){
+      MZV=MZV||new THREE.Vector3();z.getWorldPosition(MZV);var x=+MZV.x,y=+MZV.y,zz=+MZV.z;
+      if(x===x&&y===y&&zz===zz&&Math.abs(x-u.x)<2.5&&Math.abs(zz-u.z)<2.5&&y>0.1&&y<6){o[0]=x;o[1]=y;o[2]=zz}
+    }
+  }catch(e){}
+  return o;
+}
+
+/* ---- loading ---- */
+var HL={st:0,man:null,ch:{},raw:{},w:{},q:[],busy:false,use:{},tick:0,bad:{},pk:{},pp:null,sheet:0,ld:null,eager:false,big:false,bot:null,gate:null,stage:null,
+  hd:Object.create(null),lz:Object.create(null),rdy:Object.create(null),n:{fetch:0,dec:0,drop:0,fail:0},RETRY:20000,GATE:9000,cap:function(){return GFX.tier>=2?30:22}};
+function b64buf(s){var bin=atob(s),n=bin.length,u=new Uint8Array(n),i;for(i=0;i<n;i++)u[i]=bin.charCodeAt(i);return u.buffer}
+function heroLazy(k){return !!(HL.man&&HL.man.heroes[k])}
+function heroCost(k){var M=MH[k],im=M&&M.tex&&M.tex.image;return im&&im.width>512?4:1} // 1 = a 512 atlas with mipmaps, about 1.4 MB on the GPU
+function chunkGet(id,cb){
+  var c=HL.ch[id]||(HL.ch[id]={st:0,cbs:[],t:0,n:0}),C=HL.man&&HL.man.chunks&&HL.man.chunks[id];
+  if(c.st===2){cb(true);return}
+  if(!C||!C.f||(c.st===-1&&Date.now()-c.t<HL.RETRY)){cb(false);return}
+  c.cbs.push(cb);if(c.st===1)return;
+  c.st=1;
+  function end(ok){var l=c.cbs;c.cbs=[];c.st=ok?2:-1;c.t=Date.now();if(!ok)HL.n.fail++;sndNow();l.forEach(function(f){try{f(ok)}catch(e){}})}
+  function go(){
+    HL.n.fetch++;
+    getPack(String(C.f)).then(function(r){if(!r.ok)throw new Error('http '+r.status);return r.json()}).then(function(p){
+      var hs=p&&p.heroes,k,n=0;if(!hs||typeof hs!=='object')throw new Error('bad chunk');
+      for(k in hs){var h=hs[k];if(T[k]&&h&&typeof h.glb==='string'&&typeof h.tex==='string'&&h.meta&&h.meta.height>0){HL.raw[k]=h;n++}}
+      if(!n)throw new Error('empty chunk');c.n=0;end(true);
+    }).catch(function(){if(++c.n<2)setTimeout(go,900);else{c.n=0;end(false)}});
+  }
+  go();
+}
+function heroDone(k,ok){
+  var w=HL.w[k]||[];delete HL.w[k];
+  if(ok){delete HL.bad[k];HL.n.dec++;if(T[k])T[k].ph=MH[k].L.h*HS;if(!HL.sheet&&!HL.eager&&mode==='home'){clearTimeout(HL.pt);HL.pt=setTimeout(function(){if(mode==='home'){buildPortraits();renderHome()}},500)}}
+  else HL.bad[k]=Date.now();
+  w.forEach(function(f){try{f(ok)}catch(e){}});
+}
+function heroDecode(k,cb){
+  var h=HL.raw[k],fin=false,tm=setTimeout(function(){end(false)},12000);
+  function end(ok,tx){if(fin){if(tx)try{tx.dispose()}catch(e){}return}fin=true;clearTimeout(tm);cb(ok)}
+  try{
+    meshyTex(h.tex,function(tx){
+      if(!tx||fin){end(false,tx);return}
+      try{HL.ld.parse(b64buf(h.glb),'',function(g){
+        if(fin){tx.dispose();return}
+        try{MH[k]=meshyLib(k,g,h.meta,tx);try{f3Lod(MH[k],h.lod)}catch(e){}try{if(renderer.initTexture)renderer.initTexture(tx)}catch(e){}end(true)}catch(e){try{tx.dispose()}catch(e2){}end(false)}
+      },function(){try{tx.dispose()}catch(e){}end(false)})}catch(e){try{tx.dispose()}catch(e2){}end(false)}
+    });
+  }catch(e){end(false)}
+}
+function heroPump(){
+  if(HL.busy||!HL.q.length)return;
+  HL.busy=true;var k=HL.q.shift();
+  if(MH[k]||!HL.raw[k]){HL.busy=false;heroDone(k,!!MH[k]);setTimeout(heroPump,0);return}
+  heroDecode(k,function(ok){HL.busy=false;heroDone(k,ok);setTimeout(heroPump,0)});
+}
+function heroWant(k,done){
+  if(HL.w[k]){HL.w[k].push(done);return}
+  HL.w[k]=[done];
+  if(HL.raw[k]){HL.q.push(k);setTimeout(heroPump,0);return}
+  chunkGet(HL.man.heroes[k].c,function(ok){if(!ok||!HL.raw[k]){heroDone(k,false);return}HL.q.push(k);setTimeout(heroPump,0)});
+}
+// make sure these heroes are in memory. cb(done,total,last) after each one (and once at once when nothing is missing); never throws, never blocks
+function heroNeed(keys,cb){
+  var need=[],i,k,left;
+  for(i=0;i<keys.length;i++){k=keys[i];HL.use[k]=++HL.tick;if(heroLazy(k)&&!MH[k]&&need.indexOf(k)<0&&HL.ld)need.push(k)}
+  left=need.length;
+  if(!left){if(cb)cb(0,0,true);return 0}
+  need.forEach(function(k){heroWant(k,function(){left--;if(cb)cb(need.length-left,need.length,left===0)})});
+  return need.length;
+}
+function heroMissing(keys){var n=0,i,seen={};for(i=0;i<keys.length;i++)if(heroLazy(keys[i])&&!MH[keys[i]]&&!seen[keys[i]]){seen[keys[i]]=1;n++}return n}
+function heroDrop(k){
+  var M=MH[k];if(!M)return;delete MH[k];HL.n.drop++;
+  try{M.scene.traverse(function(n){if(n.geometry)n.geometry.dispose();if(n.material&&n.material.dispose)n.material.dispose()});if(M.lod&&M.lod.lite)M.lod.lite.dispose();if(M.tex)M.tex.dispose()}catch(e){}
+}
+// free the least recently used heroes above the budget. Only on the menu; never the deck, the hero on the hero sheet, or one still being loaded
+function heroTrim(cap){
+  if(mode!=='home'||!HL.man)return 0;
+  var keep={},ks=[],k,cost=0,n=0,i;cap=cap===undefined?HL.cap():cap;
+  (state.deck||[]).forEach(function(q){keep[q]=1});if(HL.stage)keep[HL.stage]=1;
+  try{if(typeof HS3==='object'&&HS3&&HS3.key)keep[HS3.key]=1}catch(e){}
+  for(k in MH)if(heroLazy(k)){cost+=heroCost(k);ks.push(k)}
+  ks.sort(function(a,b){return (HL.use[a]||0)-(HL.use[b]||0)});
+  for(i=0;i<ks.length&&cost>cap;i++){k=ks[i];if(keep[k]||HL.w[k])continue;cost-=heroCost(k);heroDrop(k);n++}
+  return n;
+}
+function sheetCut(S,cb){ // the portrait sheet -> one PNG data: URL per hero (what pic() and the other screens expect), a few per tick
+  var im=new Image(),done=false;
+  function end(o){if(done)return;done=true;cb(o)}
+  im.onload=function(){
+    try{
+      var c=document.createElement('canvas'),x,i=0,out={},cell=S.cell|0,cols=S.cols|0,keys=S.keys;c.width=c.height=cell;x=c.getContext('2d');
+      (function step(){
+        try{for(var n=0;i<keys.length&&n<7;i++,n++){x.clearRect(0,0,cell,cell);x.drawImage(im,(i%cols)*cell,Math.floor(i/cols)*cell,cell,cell,0,0,cell,cell);var u=c.toDataURL('image/png');if(typeof u==='string'&&u.length>100&&T[keys[i]])out[keys[i]]=u}}catch(e){end(null);return}
+        if(i<keys.length)setTimeout(step,0);else end(out);
+      })();
+    }catch(e){end(null)}
+  };
+  im.onerror=function(){end(null)};setTimeout(function(){end(null)},15000);im.src=S.img;
+}
+// called once from loadModels: reads models2.json. ready() is called when the list (and the portraits, if any) can be put to use
+function heroBoot(ld,ready){
+  HL.ld=ld;
+  getPack('models2.json').then(function(r){if(!r.ok)throw new Error('http '+r.status);return r.json()}).then(function(p){
+    var hs=p&&p.heroes,k,any=false,man={chunks:{},heroes:{}};
+    if(!hs||typeof hs!=='object')throw new Error('bad list');
+    if(p.chunks&&typeof p.chunks==='object'){ // build 9: a list
+      for(k in p.chunks)if(p.chunks[k]&&typeof p.chunks[k].f==='string'&&/^[\w.-]+\.json$/.test(p.chunks[k].f))man.chunks[k]={f:p.chunks[k].f};
+      for(k in hs)if(T[k]&&hs[k]&&man.chunks[hs[k].c]&&hs[k].h>0){man.heroes[k]={c:String(hs[k].c),h:+hs[k].h};any=true}
+    }else{ // the older single pack with every hero inside: kept working (all heroes are decoded at once, portraits are drawn here)
+      man.chunks._={f:'models2.json'};HL.ch._={st:2,cbs:[],t:0,n:0};HL.eager=true;
+      for(k in hs){var h=hs[k];if(T[k]&&h&&typeof h.glb==='string'&&typeof h.tex==='string'&&h.meta&&h.meta.height>0){HL.raw[k]=h;man.heroes[k]={c:'_',h:+h.meta.h||1.6};any=true}}
+    }
+    if(!any)throw new Error('empty list');
+    HL.man=man;HL.st=1;
+    var S=p.sheet;
+    if(HL.eager){heroNeed(Object.keys(man.heroes),function(d,n,last){if(last)ready()});return}
+    if(S&&typeof S.img==='string'&&S.cell>0&&S.cols>0&&Array.isArray(S.keys)&&typeof document!=='undefined'&&document.createElement){
+      sheetCut(S,function(out){if(out){HL.pp=out;HL.sheet=1}else HL.sheet=-1;ready()});
+    }else{HL.sheet=-1;ready()}
+  }).catch(function(){HL.st=-1;sndNow()});
+}
+function sndNow(){if(HL.got)return;HL.got=1;setTimeout(function(){try{snd.load()}catch(e){}},250)} // the sound pack may start: the first hero file is in (or failed, or nothing had to be fetched)
+function heroPut(){ // on the menu: heights for bars and rings, portraits from the sheet
+  var k,H=HL.man.heroes;
+  for(k in H)if(T[k])T[k].ph=(MH[k]?MH[k].L.h:H[k].h)*HS;
+  if(HL.pp){for(k in HL.pp){PORTRAIT[k]=HL.pp[k];HL.pk[k]=1}HL.pp=null}
+  setTimeout(function(){if(HL.eager){sndNow();return}if(mode==='home'&&HL.man){if(!heroNeed((state.deck||[]).slice()))sndNow()}},700); // own deck, quietly, so the first match starts at once
+}
+function benchKeys(){var o=[],k;for(k in MH)if(o.length<6&&T[k]&&T[k].rar!=='l')o.push(k);return o.length>=3?o:['aluda','kherkh','kaji','devi','komble','dali']}
+function duelGo(c,code){startDuel('host',c,code,themeOf(level()));sendTo(c,{t:'start',theme:THEME,deck:(state.deck||[]).slice(0,8)})}
+/*END-HEROTECH-CORE*/
 function loadModels(){
   if(!THREE.GLTFLoader||!THREE.SkeletonUtils||!window.fetch){art.m=-1;artStep();return}
   var ld=new THREE.GLTFLoader(),L2={},H2=null,M2={},st1=0,got1=false,got2=false,in1=false,in2=false; // st1: models.json 0 loading, 1 ready, -1 failed
@@ -2477,9 +3124,12 @@ function loadModels(){
       var k,L,ch=false;
       if(got1&&!in1){in1=ch=true;for(k in L2)LIB[k]=L2[k];if(H2)HCLIPS=H2;
         for(k in LOOK){L=LOOK[k];if(LIB[L.m]&&T[k]&&(!L.rider||LIB[L.rider])&&(L.animal&&!L.rider||HCLIPS))T[k].ph=L.h*HS*(L.rider?1.3:1)}}
-      if(got2&&!in2){in2=ch=true;for(k in M2)MH[k]=M2[k]}
+      var pm=false;
+      if(got2&&!in2){in2=pm=true;heroPut();if(HL.sheet===1||HL.eager)art.p=1}
       for(k in MH)if(T[k])T[k].ph=MH[k].L.h*HS;
-      if(ch){buildPortraits();gfxBench();art.m=1;art.shown=null}
+      if(ch||(pm&&HL.sheet!==1))buildPortraits();
+      if(ch){gfxBench();art.m=1}
+      if(ch||pm)art.shown=null;
     };
     artFlush();
   }
@@ -2505,27 +3155,16 @@ function loadModels(){
         done();
       },done)}catch(e){done()}
     });
-  }).catch(function(){st1=-1;if(got2)put();else if(art.m===0){art.m=-1;artStep()}});
-  // the Meshy heroes: geometry and clips as a GLB, the atlas as a data: image (decoded by the browser itself, no blob: fetch needed)
-  getPack('models2.json').then(function(r){if(!r.ok)throw new Error('http '+r.status);return r.json()}).then(function(pack){
-    var hs=pack&&pack.heroes||{},keys=Object.keys(hs),left=keys.length,any=false;
-    if(!left)return;
-    function done(){if(--left>0||!any)return;got2=true;if(st1!==0)put()}
-    keys.forEach(function(k){
-      var h=hs[k];
-      try{if(!T[k]||!h||!h.glb||!h.tex||!h.meta){done();return}
-        meshyTex(h.tex,function(tx){
-          if(!tx){done();return}
-          try{ld.parse(bytes(h.glb),'',function(g){try{M2[k]=meshyLib(k,g,h.meta,tx);any=true}catch(e){tx.dispose()}done()},function(){tx.dispose();done()})}catch(e){tx.dispose();done()}
-        })}catch(e){done()}
-    });
-  }).catch(function(){});
+  }).catch(function(){st1=-1;if(art.m===0){art.m=-1;artStep()}});
+  // the Meshy heroes: models2.json lists them; each one is fetched and decoded when it is first needed (see the hero-tech block above)
+  heroBoot(ld,function(){got2=true;put()});
 }
 
 
 // card portraits, drawn from the same 3D models
 var PORTRAIT={};
 function buildPortraits(){
+  if(!ALL.some(function(k){return !T[k].spell&&!HL.pk[k]}))return; // every picture came with the sprite sheet
   var U=SHU,keep=[U.uKeyDir.value.clone(),U.uKeyCol.value.clone(),U.uSky.value.clone(),U.uGnd.value.clone(),U.uRim.value.clone(),U.uExp.value,U.uVP.value.clone(),U.uOut.value];
   try{
     var pc=document.createElement('canvas');pc.width=pc.height=176;
@@ -2536,8 +3175,8 @@ function buildPortraits(){
     U.uKeyDir.value.set(-0.42,0.62,0.66).normalize();U.uKeyCol.value.set(0.82,0.76,0.64);U.uSky.value.set(0.36,0.39,0.47);U.uGnd.value.set(0.22,0.21,0.26);U.uRim.value.set(0.7,0.75,0.9);U.uExp.value=1.05;U.uVP.value.set(176,176);U.uOut.value=1.7;
     var cam=new THREE.PerspectiveCamera(30,1,0.1,50),tn=Math.tan(15*Math.PI/180);
     ALL.forEach(function(k){
-      if(T[k].spell)return;
-      var m=makeModel(k,0),L=LOOK[k],h=T[k].ph||1.5,cy,span,M=m.userData.own?MH[k]:null,psz=M?264:176;ps.add(m);
+      if(T[k].spell||HL.pk[k])return;
+      var m=makeModel(k,0),L=LOOK[k],h=T[k].ph||1.5,cy,span,M=m.userData.own?MH[k]:null,psz=M||HL.big?264:176;ps.add(m);
       if(pc.width!==psz){pr.setSize(psz,psz,false);U.uVP.value.set(psz,psz);U.uOut.value=1.7*psz/176}
       if(M&&m.userData.idle){m.userData.idle.a.time=M.meta.pt||0;m.userData.mixer.update(0)}
       m.traverse(function(n){if(n.userData.ol)n.visible=true;else if(n.material&&n.material.userData&&n.material.userData.hero)n.material.uniforms.uUnit.value.set(0,1/h,n.material.uniforms.uUnit.value.z,0)});
@@ -2558,7 +3197,7 @@ function pic(k){return PORTRAIT[k]?'<img alt="" src="'+PORTRAIT[k]+'">':(T[k].sp
 
 /* ================= battle state ================= */
 var mode='home', units=[], fx=[], later=[], zones=[], clock=MATCH, now=0, uid=0;
-var net={role:null,conn:null,peer:null,ready:false,failed:false,conns:{},trying:{},ev:[],acc:0,foe:'',gl:{},gdeck:[],pending:null,waiting:null,accepted:null,gu:{}};
+var net={role:null,conn:null,peer:null,ready:false,failed:false,conns:{},trying:{},ev:[],acc:0,foe:'',gl:{},gdeck:[],pending:null,waiting:null,accepted:null,gu:Object.create(null)};
 var ALLX=ALL.concat(['wolf']);
 var energy=[5,5], hand=[[],[]], queue=[[],[]], selected=-1, botWant=4, botNx=3;
 /* ---- fix pass: tower numbers, overtime, sleeping king cue, bot level, duel play acks ---- */
@@ -2576,8 +3215,8 @@ function hideBanner(){bannerLeft=0;$('banner').hidden=true}
 // after the big announcement a small "დამატებითი დრო · ×3" tag stays under the score for the rest of overtime
 function stepBanner(dt){if(bannerLeft>0){bannerLeft-=dt;if(bannerLeft<=0){if(ot&&mode==='play'){$('banner').className='mini';$('bannerS').textContent='დამატებითი დრო · ×'+OT_MUL}else $('banner').hidden=true}}}
 function otShow(){banner('დამატებითი დრო','პირველი დანგრეული კოშკი იგებს · ენერგია ×'+OT_MUL,3.2);$('hint').innerHTML='<b>დამატებითი დრო:</b> ვინც პირველი დაანგრევს კოშკს, იგებს.'}
-function matchInit(solo){ot=false;hideBanner();botMul=solo?botLevelMul():1;twMul=botMul;tuneTowers();net.seq=0;net.ack=0;net.pl={};
-  net.gp={};net.gn=0;net.gh=0;net.resync=false;pk=[false,false];pkT=[0,0];played=[];quitArm=0;stallReset();liveSet(solo)}
+function matchInit(solo){ot=false;hideBanner();botMul=solo?botLevelMul():1;twMul=botMul;tuneTowers();net.seq=0;net.ack=0;net.pl=Object.create(null);
+  net.gp=Object.create(null);net.gn=0;net.gh=0;net.resync=false;pk=[false,false];pkT=[0,0];played=[];quitArm=0;stallReset();liveSet(solo)}
 /* ---- fix pass 2: a match in progress is written into the save; duel stalls; small notices ---- */
 var played=[],quitArm=0,toastLeft=0;
 function toast(txt,sec){var e=$('toast');e.textContent=txt;e.hidden=false;toastLeft=sec||3}
@@ -2671,7 +3310,7 @@ function timeUp(){
 function whyLine(win,draw,a,b,hm,hf,wasOt){
   if(a===3||b===3)return '';
   if(a===b){
-    if(draw)return 'კოშკებიც თანაბრად დაინგრა და მათი სიცოცხლეც თანაბარია.';
+    if(draw)return 'კოშკების რაოდენობაც და სიცოცხლეც თანაბარია.';
     return '<b>'+(win?'კოშკების სიცოცხლით მოიგე':'კოშკების სიცოცხლით წააგე')+'.</b> დანგრეული კოშკები თანაბარია, ამიტომ გადაწყვიტა დარჩენილმა სიცოცხლემ: შენ '+Math.round(hm)+', მოწინააღმდეგე '+Math.round(hf)+'.';
   }
   if(wasOt)return win?'<b>დამატებით დროში მოიგე:</b> კოშკი პირველმა შენ დაანგრიე.':'<b>დამატებით დროში წააგე:</b> კოშკი პირველმა მოწინააღმდეგემ დაანგრია.';
@@ -2845,7 +3484,7 @@ var snd=(function(){
       pack=p.s;if(!rt)make();pump();
     }).catch(function(){});
   }
-  if(window.fetch&&AC)setTimeout(fetchPack,1200);
+  if(window.fetch&&AC)setTimeout(fetchPack,typeof HL!=='undefined'&&HL&&!HL.got?12000:1200); // the hero loader starts it earlier (snd.load) as soon as the first hero file is in
 
   /* ---- one-shot sounds ---- */
   function play(id,x,z,vm,rm,delay){if((id==='promo'||id==='demote')&&!delay&&jEnd>sT&&ctx===rt)delay=clamp(jEnd-sT-1.2,0,2);var r=play0(id,x,z,vm,rm,delay);if(log)log(id,r,x,z,vm,rm,delay);return r}
@@ -3090,6 +3729,7 @@ var snd=(function(){
   var api={opt:opt,auto:auto,stat:stat,play:play,shot:shot,hit:hit,spawn:spawn,die:die,spell:spell,twHit:twHit,twFall:twFall,frame:frame,set:set,
     end:function(k){endKind=k},
     // test bench only (never called by the game): see /agents/sound/chk
+    load:function(){fetchPack()},
     _t:{D:D,GC:GC,buf:buf,ctx:function(){return ctx},V:function(){return V},log:function(f){log=f},queue:function(){return [qi,queue.length,busy]},kick:kick,song:function(){return song},master:function(){return master},
       offline:function(c,fn){var keep=[ctx,{master:master,busS:busS,busM:busM,echoIn:echoIn,V:V},lastT,song,sG,mT,mStep,mHot,mPass,drone];
         use(c,mkGraph(c));lastT={};song=null;sG=null;drone=null;
@@ -3432,7 +4072,8 @@ function attack(u,tu,tt){
   if(u.rage>0)rate*=0.7;
   u.cd=rate;u.run=0;
   var fy=d.fly?1.9:1.0;
-  if(isRanged(u.type))shotFx(u.x,fy,u.z,tx,0.8,tz,d.poison?0x9be36b:(d.heal?0x7fe0b0:(d.splash?0x8fd8ff:(wide?0xffd76a:0xf6efdc))),wide?0.15:0.09,0.16,d.poison?4:(d.heal?5:(d.splash?6:1)));
+  var so=isRanged(u.type)?shotFrom(u,fy):null;
+  if(so)shotFx(so[0],so[1],so[2],tx,0.8,tz,d.poison?0x9be36b:(d.heal?0x7fe0b0:(d.splash?0x8fd8ff:(wide?0xffd76a:0xf6efdc))),wide?0.15:0.09,0.16,d.poison?4:(d.heal?5:(d.splash?6:1)));
   if(d.splash){
     var fr=u.shots%d.freeze===0;ringFx(tx,tz,d.splash,fr?0x9fe4ff:0xd9b8ff);if(fr){nev(['i',tx,tz,d.splash]);iceL(tx,tz,d.splash)}
     units.forEach(function(e){if(e.team===foe&&e.hp>0&&dist(e.x,e.z,tx,tz)<=d.splash){hurtUnit(e,dmg,u);if(fr)e.frozen=1.5}});
@@ -3575,6 +4216,7 @@ function stepBot(){
     if(a.length===1)side=a[0].x<0?0:1;else if(a.length===2&&a[0].hp!==a[1].hp)side=(a[0].hp<a[1].hp?a[0]:a[1]).x<0?0:1;
     // a lane is open (a player side tower is down) and nothing threatens the bot: now and then the push starts in the pocket, straight at the king
     var pkS=-1;if(!threat&&a.length<2&&Math.random()<BOT_POCKET)pkS=a.length===1?(a[0].x<0?1:0):side;
+    if(d.towersOnly&&threat&&hand[1].some(function(q,j){return j!==slot&&!T[q].towersOnly&&!T[q].spell&&!T[q].heal&&T[q].cost<=energy[1]}))continue; // under attack: a fighter first, if the hand has one it can pay for
     if(d.towersOnly){play(1,slot,BR[pkS>=0?pkS:side]+(Math.random()-0.5),pkS>=0?1.4+Math.random()*0.8:-1.6);break}
     if(pkS>=0){play(1,slot,clamp(BR[pkS]+(Math.random()-0.5)*1.6,-4.8,4.8),1.3+Math.random());break}
     if(threat){
@@ -3599,7 +4241,7 @@ var HINT='აირჩიე ბარათი და შეეხე არე
 function hintStd(){return pk[0]||pk[1]?'აირჩიე ბარათი და შეეხე არენას <b>შენს ნახევარზე ან გახსნილ ზონაში</b> (ორივე მონიშნულია).':HINT}
 // a pocket has just opened on side i (0: left, 1: right)
 function pocketPop(i){
-  pk[i]=true;pkT[i]=2.4;numFx(i?1.2:-1.2,1.4,-1.6,'ახალი ზონა გაიხსნა','p');snd.play('place');
+  pk[i]=true;pkT[i]=reduce?2.4:3.3;setTimeout(function(){if(mode==='play'&&pk[i])numFx(i?1.2:-1.2,1.4,-1.6,'ახალი ზონა გაიხსნა','p')},reduce?0:950);snd.play('place');
   if(selected<0)$('hint').innerHTML='<b>ახალი ზონა გაიხსნა:</b> '+(i?'მარჯვენა':'მარცხენა')+' მხარეს გმირებს ახლა მოწინააღმდეგის ნახევარზეც დასვამ, დანგრეულ კოშკამდე.';
 }
 // long hero names shrink until they fit (hand, tiles, case summary)
@@ -3750,7 +4392,7 @@ function creditsSheet(){
     SND_CRED+'<p><b>ბიბლიოთეკები:</b> three.js (MIT), PeerJS (MIT). შრიფტები: Noto Sans Georgian, Noto Serif Georgian (SIL OFL).</p>'+
     '<p style="font-size:11.5px;opacity:.7">ვერსია '+BUILD+'</p><button type="button" class="big" data-act="close">დახურვა</button>');
 }
-$('credits').addEventListener('click',creditsSheet);
+$('credits').addEventListener('click',function(){creditsSheet()});
 function infoSheet(title,lines,btn){
   sheetKey=null;
   openSheet('<h3>'+title+'</h3>'+lines.map(function(l){return '<p>'+l+'</p>'}).join('')+'<button type="button" class="big" data-act="close">'+(btn||'კარგი')+'</button>');
@@ -3777,9 +4419,10 @@ $('sheet').addEventListener('click',function(ev){
 });
 $('shade').addEventListener('click',function(ev){if(ev.target===$('shade'))closeSheet()});
 $('tWin').addEventListener('click',function(){var l=giveWin();renderHome();infoSheet('სატესტო მოგება',l)});
-$('tWin10').addEventListener('click',function(){var l=[];for(var q=0;q<10;q++)l=l.concat(giveWin().slice(2));if(themeOf(level())!==THEME){buildArena(themeOf(level()));clearField()}renderHome();infoSheet('10 სატესტო მოგება',['+300 გამოცდილება და 10 ქეისი'].concat(l))});
+$('tArena').addEventListener('click',function(){SV.prev=SV.prev>=ARENAS.length-1?-1:SV.prev+1;var t=arenaNow();if(t!==THEME){buildArena(t);clearField()}this.textContent='არენის ნახვა: '+(SV.prev<0?'ლეველის მიხედვით':ARENA_NAMES[SV.prev]);infoSheet('არენის ნახვა',[SV.prev<0?'არენა ისევ ლეველის მიხედვით ირჩევა.':'ახლა ჩანს: <b>'+ARENA_NAMES[SV.prev]+'</b>. დაიწყე ბრძოლა ბოტთან და ნახე. ღილაკზე კიდევ ერთხელ დაჭერით შემდეგი არენა ჩაირთვება; გვერდის გადატვირთვა ყველაფერს აბრუნებს.'])});
+$('tWin10').addEventListener('click',function(){var l=[];for(var q=0;q<10;q++)l=l.concat(giveWin().slice(2));if(arenaNow()!==THEME){buildArena(arenaNow());clearField()}renderHome();infoSheet('10 სატესტო მოგება',['+300 გამოცდილება და 10 ქეისი'].concat(l))});
 $('tGold').addEventListener('click',function(){state.gold+=500;save();renderHome()});
-$('tReset').addEventListener('click',function(){var kp=state;state=fresh();state.code=kp.code;state.nick=kp.nick;state.friends=kp.friends;state.rev=kp.rev;save();if(themeOf(level())!==THEME){buildArena(themeOf(level()));clearField()}renderHome();infoSheet('პროგრესი განულდა',['დაბრუნდი 1 ლეველზე, საწყისი რვა გმირით.'])});
+$('tReset').addEventListener('click',function(){var kp=state;state=fresh();state.code=kp.code;state.nick=kp.nick;state.friends=kp.friends;state.rev=kp.rev;save();if(arenaNow()!==THEME){buildArena(arenaNow());clearField()}renderHome();infoSheet('პროგრესი განულდა',['დაბრუნდი 1 ლეველზე, საწყისი რვა გმირით.'])});
 
 /* ================= flow ================= */
 function clearField(){
@@ -3792,7 +4435,7 @@ function clearField(){
 }
 function startMatch(){
   net.role=null;net.conn=null;$('foeName').textContent='ბოტი';
-  if(themeOf(level())!==THEME)buildArena(themeOf(level()));
+  if(arenaNow()!==THEME)buildArena(arenaNow());
   clearField();matchInit(true);
   energy=[5,5];clock=MATCH;now=0;botWant=5;botNx=3+Math.random()*2;selected=-1;
   queue[0]=shuffle(state.deck.slice());hand[0]=queue[0].splice(0,4);
@@ -3801,7 +4444,7 @@ function startMatch(){
   $('home').hidden=true;$('hudTop').hidden=false;$('hudBottom').hidden=false;closeSheet();
   mode='play';
 }
-function goHome(){setTimeout(renderFriends,0);showTab('battle');mode='home';net.role=null;net.conn=null;net.code='';net.accepted=null;net.gu={};stallHide();quitOff();if(state.live&&state.live.id===TAB){delete state.live;save()}artFlush();if(themeOf(level())!==THEME){buildArena(themeOf(level()));}clearField();ot=false;hideBanner();$('hudTop').hidden=true;$('hudBottom').hidden=true;$('home').hidden=false;renderHome()}
+function goHome(){setTimeout(renderFriends,0);showTab('battle');mode='home';net.role=null;net.conn=null;net.code='';net.accepted=null;net.gu=Object.create(null);stallHide();quitOff();if(state.live&&state.live.id===TAB){delete state.live;save()}artFlush();if(arenaNow()!==THEME){buildArena(arenaNow());}clearField();ot=false;hideBanner();$('hudTop').hidden=true;$('hudBottom').hidden=true;$('home').hidden=false;renderHome()}
 function finish(forfeit){
   if(mode!=='play')return;mode='over';stallHide();
   var a=crowns(0),b=crowns(1),ha=0,hb=0;units.forEach(function(u){u.moving=false});$('myScore').textContent=a;$('foeScore').textContent=b;
@@ -3928,7 +4571,7 @@ function renderMeta(){
     h+='<div class="step lgrow'+(cur?' next':(done?' done':''))+'">'+lgBadge(j,38)+'<span><b>'+LG[j][0]+'</b><br><span class="lgat">'+CUP+' '+LG[j][1]+'</span></span><span class="st">'+(cur?'ახლა აქ ხარ':(done?'გავლილია':'დარჩა '+(LG[j][1]-tr)+' თასი'))+'</span></div>';
   }
   $('lgRoad').innerHTML=h;
-  $('trNote').innerHTML='შენი თასები: <b>'+tr+'</b> · რეკორდი: <b>'+state.trBest+'</b>. მოგება +'+TR_WIN+' თასი, წაგება −20 (200 თასამდე ნაკლები: −5, შემდეგ −10). არენა ლეველზეა მიბმული, ლიგა თასებზე.';
+  $('trNote').innerHTML='შენი თასები: <b>'+tr+'</b> · რეკორდი: <b>'+state.trBest+'</b>. მოგება: +'+TR_WIN+' თასი. წაგება: 100 თასამდე −5, 200-მდე −10, შემდეგ −20. არენა ლეველზეა მიბმული, ლიგა კი თასებზე.';
   if(state.deck.length===8)$('fightNote').textContent='მოგება: +'+TR_WIN+' თასი, 30 გამოცდილება და ქეისი. წაგება: '+(tr>0?'−'+Math.min(tr,trLoss(tr))+' თასი':'თასი არ გაკლდება')+', +10 გამოცდილება.';
   fightBtn();
   renderDaily();
@@ -3984,7 +4627,7 @@ function rmCan(code){var i=net.info[code];return !!(i&&i.b)} // only a friend wh
 function rmDraw(){
   var box=$('rmBox'),r=net.rm,h='';if(!box||!r)return;
   var s=sess[r.code],f=friend(r.code),nick=esc(f?f.nick:'მეგობარი');
-  if(s)h+='<div class="rmscore"><span>დღევანდელი ანგარიში</span><b>'+s.w+' : '+s.l+' დღეს</b><span>შენ : '+nick+'</span></div>';
+  if(s)h+='<div class="rmscore"><span>დღევანდელი ანგარიში</span><b>'+s.w+' : '+s.l+'</b><span>შენ : '+nick+'</span></div>';
   if(r.go)h+='<p class="rmnote">რევანში იწყება…</p>';
   else if(r.end)h+='<p class="rmnote">'+({dec:'მოწინააღმდეგემ რევანშზე უარი თქვა.',mine:'რევანშზე უარი თქვი.',time:'რევანშის დრო ამოიწურა.',left:'მოწინააღმდეგე უკვე წავიდა.',gone:'მოწინააღმდეგესთან კავშირი გაწყდა.'}[r.end]||'რევანში ვერ შედგა.')+'</p>';
   else if(!rmCan(r.code))h+='<p class="rmnote">მეგობარს თამაშის ძველი ვერსია აქვს. რევანში მისი განახლების შემდეგ იმუშავებს.</p>';
@@ -3999,7 +4642,7 @@ function rmGo(){ // both want it: roles stay as they were, the host starts exact
   var r=net.rm;
   if(r.role==='host'){
     if(mode!=='home'||net.gdeck.length!==8||state.deck.length!==8){sendTo(r.conn,{t:'rmno',why:'left'});rmEnd('left');return}
-    net.rm=null;startDuel('host',r.conn,r.code,themeOf(level()));sendTo(r.conn,{t:'start',theme:THEME});
+    net.rm=null;duelGo(r.conn,r.code);
   }else{r.go=true;net.accepted=r.code;rmDraw()}
 }
 function rmPress(){
@@ -4343,28 +4986,27 @@ var SKILL={
   komble:function(d){return [['კომბლის დარტყმა','ყოველი '+wOrd(d.knock)+' დარტყმა მტერს უკან აგდებს. გოლიათს ადგილიდან ვერ ძრავს.']]},
   aluda:function(d,m,R){return [['ფარი','გამოსვლიდან პირველი '+d.shield+' წამი '+R.shield+'%-ით ნაკლებ ზიანს იღებს.']]},
   ali:function(d,m){return [['ჩასაფრება','პირველი დარტყმა '+wMul(d.ambush)+' ზიანია: '+nR(d.dmg*m*d.ambush)+'.']]},
-  qursha:function(){return [['ნახტომი','მდინარეს ხიდის გარეშე ახტება და ჯერ მსროლელებს ესხმის.']]},
+  qursha:function(){return [['ნახტომი','მდინარეზე ხიდის გარეშე გადახტება და ჯერ მსროლელებს ესხმის თავს.']]},
   mze:function(d,m){return [['მზის სხივი','ახლოს მდგომ ყველაზე დაჭრილ მოკავშირეს '+wPer(d.rate)+' '+nR(d.heal*m)+'-ით კურნავს.']]},
-  aragveli:function(d){return [['ბოლომდე',wNum(d.count)+' შუბოსანი ერთად. ბოლო დარჩენილი '+wPct(d.last)+'-ით ძლიერად ურტყამს.']]},
+  aragveli:function(d){return [['ბოლომდე',wNum(d.count)+' შუბოსანი ერთად. ბოლო დარჩენილი '+wPct(d.last)+'-ით უფრო ძლიერად ურტყამს.']]},
   tsiqara:function(d,m,R){return [['გაქანება','გარბენის შემდეგ პირველი დარტყმა '+wMul(R.charge)+'ა ('+nR(d.dmg*m*R.charge)+') და მტერს უკან აგდებს.']]},
   ochokochi:function(d){return [['მკერდის ცული','ვინც ახლოდან ურტყამს, ყოველ დარტყმაზე თვითონ '+d.thorns+' ზიანს იღებს.']]},
   natsar:function(d,m,R){return [['ტყუილი','ერთხელ, ახლომდებარე ყველაზე ძლიერ მტერს '+R.charm+' წამით თავის მხარეზე გადაიბირებს.']]},
   rashi:function(){return [['გადაფრენა','მდინარეს და გმირებს ზემოდან უვლის და პირდაპირ კოშკზე მიდის.']]},
-  kaji:function(d,m,R){var t='შორიდან ისვრის შელოცვას: '+nR(d.dmg*m)+' ზიანი'+(d.splash?' ყველა მტერს, ვინც ერთად დგას':'')+'.';
-    if(d.freeze)t+=' ყოველი '+wOrd(d.freeze)+' შელოცვა მათ '+R.frz+' წამით ყინავს.';return [[d.freeze?'ქაჯეთის ყინვა':'ქაჯური შელოცვა',t]]},
+  kaji:function(d,m){return [['ქაჯური შელოცვა','შორიდან ისვრის შელოცვას: '+(d.splash?'ერთად მდგომ ყველა მტერს ':'მტერს ')+nR(d.dmg*m)+' ზიანს აყენებს.']]},
   dali:function(d,m,R){return [['ოქროს ისარი','ყოველი '+wOrd(d.crit)+' ისარი '+wMul(R.crit)+' ზიანია ('+nR(d.dmg*m*R.crit)+') და გვერდით მდგომებსაც ხვდება.']]},
   ochopintre:function(d,m){return [['ტყის ძახილი','ყოველ '+d.summon+' წამში მგელს იძახებს: სიცოცხლე '+nR(T.wolf.hp*m)+', ზიანი '+nR(T.wolf.dmg*m)+'.']]},
   paskunji:function(d,m){return [['ბუმბული','დაფრინავს და გარშემო ყველა მოკავშირეს '+wPer(d.rate)+' '+nR(d.heal*m)+'-ით კურნავს. თვითონ არ იბრძვის.']]},
-  mindia:function(d,m){return [['ბუნების ენა','ერთ მოკავშირეს '+wPer(d.rate)+' '+nR(d.heal*m)+'-ით კურნავს და გაყინვას და შხამს უხსნის.']]},
+  mindia:function(d,m){return [['ბუნების ენა','ერთ მოკავშირეს '+wPer(d.rate)+' '+nR(d.heal*m)+'-ით კურნავს და შხამს უხსნის.']]},
   avtandil:function(){return [['სვლაში სროლა','ცხენიდან ისვრის გაუჩერებლად, სიარულის დროსაც.']]},
   pridon:function(d,m,R){return [['წყლის შვილი','მდინარეს ნებისმიერ ადგილას კვეთს. წყალთან ახლოს '+R.water+'%-ით მეტ ზიანს აყენებს.']]},
   gvel:function(d,m,R){return [['ცეცხლის ქროლვა','შელოცვა: წრეში მოხვედრილ გმირებს '+nR(R.spU*m)+', კოშკებს '+nR(R.spT*m)+' ზიანი. მიწა კიდევ '+R.burn+' წამი იწვის და წამში '+nR(R.burnDps*m)+'-ს აკლებს.']]},
   devi:function(d,m,R){return [['მეორე თავი','მხოლოდ კოშკებზე მიდის. როცა სიცოცხლის ნახევარი რჩება, დარტყმებს შორის დრო '+R.enrage+'%-ით უმოკლდება.']]},
   kherkh:function(d,m,R){return [['ძმობა',wNum(d.count)+' ძმა ერთად. ყოველი დაცემული ძმა დანარჩენებს '+R.bros+'%-ით მეტ ზიანს აძლევს.']]},
   medea:function(d,m,R){return [['კოლხური შხამი','მოწამლული მტერი '+R.poison+' წამი კარგავს სიცოცხლეს, წამში '+R.poisonDps+'-ს.'],['მონუსხვა','შხამით მოკლული მტერი '+R.turnHp+'% სიცოცხლით დგება და '+R.turn+' წამით მის მხარეზე იბრძვის.']]},
-  amirani:function(d,m,R){return [['ჯაჭვის რისხვა','რაც ნაკლები სიცოცხლე აქვს, მით ძლიერად ურტყამს: ბოლოს თითქმის ორჯერ.'],['მიჯაჭვული არ კვდება','პირველი დაცემის შემდეგ '+R.revive+'% სიცოცხლით ისევ დგება.']]},
+  amirani:function(d,m,R){return [['ჯაჭვის რისხვა','რაც ნაკლები სიცოცხლე აქვს, მით უფრო ძლიერად ურტყამს: ბოლოს თითქმის ორჯერ უფრო ძლიერად.'],['მიჯაჭვული არ კვდება','პირველი დაცემის შემდეგ '+R.revive+'% სიცოცხლით ისევ დგება.']]},
   kopala:function(d,m,R){return [['ლახტის ელვა','ყოველ '+d.bolt+' წამში ელვა '+nR(R.bolt*m)+' ზიანით, გადადის '+R.jumps+' მტერზე.'],['დევთა მმუსვრელი','გოლიათებს '+(R.slayer===2?'ორმაგად':'×'+R.slayer)+' აზიანებს.']]},
-  saakadze:function(d,m,R){return [['დიდი მოურავი','ახლომდებარე მოკავშირეებს '+R.auraD+'%-ით მეტი ზიანი აქვთ.'],['შეტევის ნიშანი','ისინი '+R.auraS+'%-ით სწრაფად მოძრაობენ.']]},
+  saakadze:function(d,m,R){return [['დიდი მოურავი','ახლომდებარე მოკავშირეებს '+R.auraD+'%-ით მეტი ზიანი აქვთ.'],['შეტევის ნიშანი','ისინი '+R.auraS+'%-ით უფრო სწრაფად მოძრაობენ.']]},
   gorgasali:function(d){return [['მგლის თავი','გამოსვლისას ახლომდებარე მტრები '+d.fear+' წამით უკან იხევენ.'],['ციხეთა ამღები','კოშკებს '+wPct(d.siege)+'-ით მეტ ზიანს აყენებს.']]},
   tariel:function(d,m,R){return [['ვეფხის რისხვა','მტრის მოკვლის შემდეგ '+R.rage+' წამი უფრო ხშირად ურტყამს: დარტყმებს შორის დრო '+R.rageK+'%-ით მოკლდება.'],['ძმადნაფიცი','ავთანდილთან ან ფრიდონთან ერთად სამივეს '+R.bro+'%-ით მეტი ზიანი აქვს.']]}
 };
@@ -4402,7 +5044,8 @@ function chipsOf(k,m){
   if(d.spell)return h+chip('rg',d.radius,'რადიუსი')+chip('tg','გმირები და კოშკები');
   h+=chip('hp',nR(d.hp*m)+(d.count?' × '+d.count:''),'სიცოცხლე');
   if(d.dmg>0){h+=chip('dm',nR(d.dmg*m),'ზიანი');h+=chip('rt',d.rate+' წმ','დარტყმა')}
-  h+=chip('rg',isRanged(k)?d.range:'ახლო',isRanged(k)?'მანძილი':'ბრძოლა');
+  if(d.dmg>0||!d.heal)h+=chip('rg',isRanged(k)?d.range:'ახლო',isRanged(k)?'მანძილი':'ბრძოლა');
+  else h+=chip('rg',d.aoe||d.range,d.aoe?'კურნების რადიუსი':'კურნების მანძილი');
   h+=chip('sp',speedW(d.speed),'სვლა');
   if(d.dmg>0)h+=chip('tg',d.towersOnly?'მხოლოდ კოშკები':(isRanged(k)?'მიწა და ჰაერი':'მიწაზე'),d.towersOnly?'':'სამიზნე');
   if(d.fly)h+=chip('fl','დაფრინავს');
@@ -4427,7 +5070,7 @@ function hsInit(){
     HS3.cv=cv;HS3.r=r;HS3.sc=new THREE.Scene();HS3.cam=new THREE.PerspectiveCamera(30,1.6,0.1,60);HS3.tt=new THREE.Group();HS3.sc.add(HS3.tt);
     HS3.sh=new THREE.Mesh(new THREE.CircleGeometry(1,28),new THREE.MeshBasicMaterial({color:0x0a0840,transparent:true,opacity:0.34,depthWrite:false}));
     HS3.sh.rotation.x=-Math.PI/2;HS3.sh.position.y=0.01;HS3.sc.add(HS3.sh);
-    cv.addEventListener('webglcontextlost',function(ev){try{ev.preventDefault()}catch(e){}if(cv._gone)return;HS3.dead=true;hsKill(true)}); // (_gone: we released it ourselves, see hsKill)
+    cv.addEventListener('webglcontextlost',function(ev){try{ev.preventDefault()}catch(e){}if(cv._gone)return;HS3.lost=(HS3.lost|0)+1;if(HS3.lost>=3)HS3.dead=true;hsKill(true)}); // (_gone: we released it ourselves, see hsKill)
     cv.addEventListener('pointerdown',function(ev){HS3.drag=true;HS3.px=ev.clientX;HS3.py=ev.clientY;HS3.mv=0;HS3.dt0=Date.now();HS3.vy=0;HS3.idle=0;try{cv.setPointerCapture(ev.pointerId)}catch(e){}});
     cv.addEventListener('pointermove',function(ev){
       if(!HS3.drag)return;var dx=ev.clientX-HS3.px;HS3.mv+=Math.abs(dx)+Math.abs(ev.clientY-HS3.py);HS3.px=ev.clientX;HS3.py=ev.clientY;
@@ -4580,19 +5223,21 @@ cardSheet=function(k){
       '<button type="button" class="ghost up" data-act="up"'+(ok&&rich?'':' disabled')+'>გაძლიერება <i class="dco"></i>'+c.gold+'</button>'+
       '<p'+(need.length?' class="need"':'')+'>'+(need.length?need.join(', ')+'. ':'')+'ბარათები ქეისებიდან მოდის. გაქვს '+state.gold+' ოქრო.</p></div>';
   }else h+='<div class="upb max"><b>მაქსიმალური დონე</b><p>ამ გმირს მეტად ვეღარ გააძლიერებ: ის უკვე სრული ძალითაა.</p></div>';
+  if(o&&!inDeck&&state.deck.length>=8)h+='<p class="dfull">დასტა სავსეა. ჯერ ამოიღე ერთი ბარათი.</p>';
   h+='<div class="hbt">';
   if(o)h+='<button type="button" class="big" data-act="deck"'+(!inDeck&&state.deck.length>=8?' disabled':'')+'>'+(inDeck?'დასტიდან ამოღება':'დასტაში ჩასმა')+'</button>';
   h+='<button type="button" class="ghost" data-act="close">დახურვა</button></div>';
-  if(o&&!inDeck&&state.deck.length>=8)h+='<p>დასტა სავსეა. ჯერ ამოიღე ერთი ბარათი.</p>';
-  AL.hs=true;openSheet(h);AL.hs=false;
+  var sd0=$('shade'),top=!!up||AL.hsK!==k||!sd0||sd0.hidden;
+  AL.hs=true;openSheet(h);AL.hs=false;AL.hsK=k;
+  if(top){try{$('sheet').scrollTop=0}catch(e){}}
   if(!d.spell)hsShow(k,$('hsBox'));
   if(up){
     hsAct('cheer');alBuzz([18,40,28]);
     try{var bs=$('upNow').querySelectorAll('b[data-a]'),n=bs.length|0;for(i=0;i<n;i++)countTo(bs[i],+bs[i].getAttribute('data-a'),+bs[i].getAttribute('data-b'),'')}catch(e){}
   }
 };
-var openSheetA=openSheet;openSheet=function(h){if(!AL.hs)hsHide();openSheetA(h);if(!AL.hs){try{$('sheet').scrollTop=0}catch(e){}}};
-var closeSheetA=closeSheet;closeSheet=function(){hsHide();closeSheetA()};
+var openSheetA=openSheet;openSheet=function(h){if(!AL.hs){hsHide();AL.hsK=null}openSheetA(h);if(!AL.hs){try{$('sheet').scrollTop=0}catch(e){}}};
+var closeSheetA=closeSheet;closeSheet=function(){hsHide();AL.hsK=null;closeSheetA()};
 var upgradeA=upgrade;upgrade=function(k){var m0=mulOf(k),ok=upgradeA(k);if(ok)AL.up={k:k,m:m0};return ok};
 
 /* ----- case opening: same steps as before (drop, tap, shake, open, one reward per tap, summary); new chest, burst, beams ----- */
@@ -4756,15 +5401,15 @@ var ROLES={
   kill:['მკვლელი','#ff5d7a','სწრაფია და მწარედ ურტყამს, სიცოცხლე კი ცოტა აქვს.','მიუგზავნე მარტო დარჩენილ მსროლელს ან მკურნალს. ტანკთან პირისპირ ნუ გაუშვებ.'],
   swarm:['ჯგუფი','#ffd53f','რამდენიმე მეომარი ერთად: ერთ მტერს გარს ერტყმის.','კარგია ერთი ძლიერი მტრის წინააღმდეგ. ცეცხლს და ჯგუფურ დარტყმას მოარიდე.'],
   siege:['მნგრეველი','#e0a265','გმირებს ყურადღებას არ აქცევს: პირდაპირ კოშკებზე მიდის.','გაუშვი მაშინ, როცა მტერმა ენერგია დახარჯა, ან იმ მხარეს, სადაც მცველი არ დგას.'],
-  spell:['ჯადო','#ff7ad9','გმირი არ არის: ერთჯერადი შელოცვაა, რომელსაც მოედანზე ნებისმიერ ადგილას ისვრი.','ესროლე იქ, სადაც მტრები ერთად დგანან, ან კოშკს, რომელსაც ცოტა სიცოცხლე დარჩა.']
+  spell:['შელოცვა','#ff7ad9','გმირი არ არის: ერთჯერადი შელოცვაა, რომელსაც მოედანზე ნებისმიერ ადგილას ისვრი.','ესროლე იქ, სადაც მტრები ერთად დგანან, ან კოშკს, რომელსაც ცოტა სიცოცხლე დარჩა.']
 };
 var ROLE_ORDER=['tank','fight','shoot','mage','sup','kill','swarm','siege','spell'];
 // card: [role, tag text, second role for the filter, own "how to use" line]
 var ROLE_OF={
   devi:['tank','კოშკების მნგრეველი','siege','მტრის გმირებს არ ურტყამს, ამიტომ მცველები მიაყოლე. ყველა დარტყმას თავის თავზე იღებს, სანამ კოშკამდე მივა.'],
   tariel:['tank'],gorgasali:['tank'],
-  saakadze:['tank','მეთაური','','გაუშვი სხვა გმირებთან ერთად: მის გვერდით ყველა უფრო ძლიერად ურტყამს და სწრაფად დადის.'],
-  ochopintre:['tank','მომხმობი','','რაც დიდხანს ცოცხლობს, მით მეტ მგელს იძახებს. დასვი შორს უკან, რომ ხროვა შეაგროვოს.'],
+  saakadze:['tank','მეთაური','','გაუშვი სხვა გმირებთან ერთად: მის გვერდით ყველა უფრო ძლიერად ურტყამს და უფრო სწრაფად დადის.'],
+  ochopintre:['tank','მომხმობი','','რაც უფრო დიდხანს ცოცხლობს, მით მეტ მგელს იძახებს. დასვი შორს უკან, რომ ხროვა შეაგროვოს.'],
   tsiqara:['tank'],ochokochi:['tank'],pridon:['tank'],
   komble:['fight'],aluda:['fight'],amirani:['fight'],kopala:['fight'],qursha:['fight'],
   khut:['kill'],ali:['kill'],
@@ -4810,7 +5455,7 @@ function metersOf(k,m){
   var d=T[k],c=castMax(),a=[],heal=healOf(k,m),dps=dpsOf(k,m);if(d.spell)return a;
   a.push(['სიმტკიცე',mPct(toughOf(k,m),c.hp,true),String(nR(toughOf(k,m))),'hp']);
   if(heal>0&&d.role==='sup')a.push(['მკურნალობა',mPct(heal,c.heal,true),nR(heal)+' წამში'+(d.aoe?', ყველას':''),'he']);
-  else a.push(['ზიანი',dps>0?mPct(dps,c.dps,true):4,dps>0?nR(dps)+' წამში':'არ ურტყამს','dm']);
+  else a.push(['ზიანი',dps>0?mPct(dps*(d.splash?2:1),c.dps,true):4,dps>0?nR(dps)+' წამში'+(d.splash?', თითოს':''):'არ ურტყამს','dm']); // a blast is counted as two enemies hit
   a.push(['მანძილი',isRanged(k)?mPct(d.range,c.range):mPct(Math.min(d.range,1.3)*0.6,c.range),isRanged(k)?String(d.range):(d.heal&&d.aoe?'გარშემო '+d.aoe:'ახლო'),'rg']);
   a.push(['სისწრაფე',mPct(d.speed,c.speed),speedW(d.speed),'sp']);
   return a;
@@ -5084,7 +5729,7 @@ function stAct(a,el){
   if(a==='exp'){ST.code=expCode();ST.msg='';setPage('save');return}
   if(a==='copy'){
     try{var bx=$('expBox');if(bx&&bx.select)bx.select()}catch(e){}
-    try{navigator.clipboard.writeText(ST.code).then(function(){ST.msg='copied';if(ST.page==='save')setPage('save')},function(){})}catch(e){try{document.execCommand('copy');ST.msg='copied';setPage('save')}catch(e2){}}
+    copyText(ST.code,function(){ST.msg='copied';if(ST.page==='save')setPage('save')},function(){try{var x=$('expBox');x.focus();x.select();x.setSelectionRange(0,ST.code.length)}catch(e){}ST.msg='';var nt=$('expNote');if(nt)nt.textContent='ავტომატურად ვერ დაკოპირდა. კოდი მონიშნულია: დააკოპირე ხელით.'});
     return;
   }
   if(a==='imp'){v='';try{v=$('impBox').value}catch(e){}ST.msg='';ST.imp=impParse(v);setPage('save');return}
@@ -5181,7 +5826,7 @@ function avHtml(id,px,lg,code){
   var e,k,in1,c1,c2;
   if(!avValid(id))id='e'+avHash(code);
   if(id.charAt(0)==='h'){k=id.slice(2);
-    if(PORTRAIT[k]){c1=T[k].rar==='l'?'#ffe76b':(T[k].rar==='e'?'#dc8fff':'#62bcff');c2=T[k].rar==='l'?'#ff8f1f':(T[k].rar==='e'?'#7a35d8':'#2c62d8');in1='<img alt="" src="'+PORTRAIT[k]+'">'}
+    if(PORTRAIT[k]){c1=T[k].rar==='l'?'#ffe76b':(T[k].rar==='e'?'#dc8fff':'#62bcff');c2=T[k].rar==='l'?'#ff8f1f':(T[k].rar==='e'?'#7a35d8':'#2c62d8');in1='<img alt=""'+(!MH[k]&&LOOK[k]&&LOOK[k].animal?' class="an"':'')+' src="'+PORTRAIT[k]+'">'}
     else id='e'+avHash(k)}
   if(id.charAt(0)==='e'){e=AVE[+id.slice(1)]||AVE[0];c1=e[1];c2=e[2];in1='<svg viewBox="0 0 48 48" aria-hidden="true" fill="#fff6dc">'+e[3]+'</svg>'}
   return '<span class="av'+(lg>=0?' fr':'')+'" style="--s:'+px+'px;--a:'+c1+';--b:'+c2+(lg>=0?';--f:'+LGC[lg]:'')+'">'+in1+'</span>';
@@ -5294,7 +5939,7 @@ function profileMain(){
   h+='<div class="pflv"><span class="badge">'+lv+'</span><div><b>ლეველი '+lv+'</b><span class="pg"><i style="width:'+(hi?(state.xp-lo)/(hi-lo)*100:100)+'%"></i></span>'+
     '<small>'+(hi?'ლეველამდე დარჩა <b>'+(hi-state.xp)+'</b> გამოცდილება':'მაქსიმალური ლეველი')+'</small></div></div>';
   h+='<div class="pflv lg">'+lgBadge(li,46)+'<div><b>'+LG[li][0]+'</b><span class="pfcup">'+CUP+'<b>'+state.tr+'</b><small>რეკორდი '+state.trBest+'</small></span><small>'+lgLeft(state.tr)+'</small></div></div>';
-  h+='<h4>ბრძოლები</h4><div class="pfg">'+pfTile(state.wins|0,'მოგება სულ','gold')+pfTile(all,'ბრძოლა')+pfTile(a.sk,'ზედიზედ ახლა')+pfTile(a.skB,'რეკორდი ზედიზედ')+'</div>';
+  h+='<h4>ბრძოლები</h4><div class="pfg">'+pfTile(state.wins|0,'მოგება სულ','gold')+pfTile(a.w0>0?(all+a.w0)+'+':all,'ბრძოლა')+pfTile(a.sk,'ზედიზედ ახლა')+pfTile(a.skB,'რეკორდი ზედიზედ')+'</div>';
   h+='<table class="pfv"><tr><th></th><th>მოგება</th><th>წაგება</th><th>ფრე</th><th>მოგების %</th></tr>'+
     '<tr><td>ბოტთან</td><td>'+a.b.w+'</td><td>'+a.b.l+'</td><td>'+a.b.d+'</td><td>'+rate(a.b)+'</td></tr>'+
     '<tr><td>მოთამაშეებთან</td><td>'+a.p.w+'</td><td>'+a.p.l+'</td><td>'+a.p.d+'</td><td>'+rate(a.p)+'</td></tr></table>';
@@ -5331,7 +5976,7 @@ if($('sheet').addEventListener){
     var a=t.getAttribute('data-pf');
     if(a==='pick'){profileSheet('pick');return}
     if(a.indexOf('av:')===0){var id=a.slice(3);if(avValid(id)){state.av=id;save();pfTop();hiAll();renderFriends();mfx('tap')}profileSheet('main');return}
-    if(a==='copy'){try{navigator.clipboard.writeText(state.code).then(function(){var b=$('pfCopy');if(b)b.textContent='დაკოპირდა'},function(){})}catch(e){}return}
+    if(a==='copy'){copyText(state.code,function(){var b=$('pfCopy');if(b)b.textContent='დაკოპირდა'},function(){copyManual(state.code,'შენი კოდი')});return}
     if(a.indexOf('inv:')===0){var c=a.slice(4);closeSheet();invite(c);return}
     if(a.indexOf('del:')===0){var dc=a.slice(4);
       if(PF.del!==dc){PF.del=dc;friendSheet(dc);return}
@@ -5431,9 +6076,19 @@ if(window.__duelTest&&window.__aliveTest)window.__aliveTest({HS3:HS3,RULEN:RULEN
 /* ================= brand (build 7): the game is "DidGori: Legends of Georgia". Only what the player reads changed:
    the save key, the friend-code prefix, file names and message types keep their old technical names, so saves and friend codes still work. ================= */
 var GAME_NAME='DidGori: Legends of Georgia',GAME_SHORT='DidGori',GAME_COPY='© 2026 Koshki Games · k.chkharto',GAME_AUTHOR='Koshki Games'; // the one place for the copyright line: apply.py reads it from here for the loading screen and the meta tags
-var creditsSheetB=creditsSheet;creditsSheet=function(){
-  creditsSheetB();
-  try{var h=$('sheet').querySelector('h3'),x=$('sheet').querySelector('[data-act="close"]');if(h&&h.insertAdjacentHTML)h.insertAdjacentHTML('afterend','<p class="crn"><b>'+GAME_NAME+'</b></p>');if(x&&x.insertAdjacentHTML)x.insertAdjacentHTML('beforebegin','<p class="abc">'+GAME_COPY+'</p>')}catch(e){}
+var CRED_KEEP={'Ember-Cracked Hound':1,'Ox':1,'Wild horse':1,'Owl':1,'Wolf':1}; // the Polyfork models still in models.json: the five animals
+creditsSheet=function(){
+  sheetKey=null;
+  var pf='https://polyfork.dev/asset/',by=' by Polyfork, CC BY 4.0';
+  function a(u,t){return '<a href="'+u+'" target="_blank" rel="noopener">'+t+'</a>'}
+  openSheet('<h3>ავტორები და ლიცენზიები</h3><p class="crn"><b>'+GAME_NAME+'</b></p>'+
+    '<p><b>გმირები და სვანეთის არენა:</b> გმირების 3D მოდელები და სვანეთის არენის ნაგებობები Koshki Games-მა შექმნა Meshy-ით ('+a('https://www.meshy.ai','meshy.ai')+', ფასიანი გეგმა). ამ გეგმით შექმნილი მოდელები Koshki Games-ის საკუთრებაა. გმირების იარაღი კოდითაა აწყობილი.</p>'+
+    '<p><b>ცხოველები და დანარჩენი სამი არენა:</b> 3D მოდელები Polyfork-ისაა (Lucas Martinic) — '+a('https://polyfork.dev','polyfork.dev')+'. ლიცენზია: '+a('https://creativecommons.org/licenses/by/4.0/','Creative Commons Attribution 4.0 (CC BY 4.0)')+'.</p>'+
+    '<p><b>რა შევცვალეთ Polyfork-ის მოდელებში:</b> თამაშისთვის გადავფუთეთ: ნაწილები გავაერთიანეთ, სამკუთხედები შევამცირეთ, ფერები წვეროებში ჩავწერეთ. ყურშას და რაშს ფრთები კოდით დავამატეთ. კოშკების სახურავები და დროშები გუნდის ფერზეა შეღებილი.</p>'+
+    '<h4>ცხოველები</h4><ul class="cred">'+CRED_H.filter(function(c){return CRED_KEEP[c[1]]===1}).map(function(c){return '<li>'+a(pf+c[2],c[1])+by+' <span>— '+c[0]+'</span></li>'}).join('')+'</ul>'+
+    '<h4>არენები: სოფელი, ციხის ეზო, ზამთარი</h4><ul class="cred">'+CRED_E.map(function(c){return '<li>'+a(pf+c[1],c[0])+by+'</li>'}).join('')+'</ul>'+
+    SND_CRED+'<p><b>ბიბლიოთეკები:</b> three.js (MIT), PeerJS (MIT). შრიფტები: Noto Sans Georgian, Noto Serif Georgian (SIL OFL).</p>'+
+    '<p style="font-size:11.5px;opacity:.7">ვერსია '+BUILD+'</p><p class="abc">'+GAME_COPY+'</p><button type="button" class="big" data-act="close">დახურვა</button>');
   try{var bc=$('bootCopy');if(bc)bc.textContent=GAME_COPY}catch(e){}
 };
 try{var bc0=$('bootCopy');if(bc0)bc0.textContent=GAME_COPY}catch(e){}
@@ -5644,7 +6299,7 @@ function emSend(id){ // true when it was shown (and sent, when there is someone 
   if(!emTake(EM.tx,EM_RATE,EM_BURST)){emCool();return false}
   if(res)EM.res.sent=id;
   EM.stat.sent++;
-  var c=emConn();if(c)sendTo(c,{t:'em',e:id});
+  var c=emConn();if(c)sendTo(c,res?{t:'em',e:id,r:1}:{t:'em',e:id});
   emShow(0,id);
   if(!res&&!net.role)emBotHeard(id);
   return true;
@@ -5655,6 +6310,10 @@ function emRecv(c,m){
   var id=m.e;
   if(typeof id!=='string'||id.length>12||!EM_BY.hasOwnProperty(id)){EM.stat.bad++;return}
   var res=mode==='home'&&EM.res&&!EM.res.bot&&c._code===EM.res.code,live=(mode==='play'||mode==='over')&&net.role&&duelConn(c);
+  if(!res&&m.r&&(live||(mode==='home'&&c._code&&EM.last&&EM.last.code===c._code))){ // the sender is already on its result sheet, this side is not there yet: kept (one, for 20 s) for this side's sheet
+    if(!EM.hold||EM.hold.code!==c._code)EM.hold={code:c._code,id:id,at:Date.now()};else EM.stat.dropRx++;
+    return;
+  }
   if(!res&&!live)return;
   if(res&&EM.res.got){EM.stat.dropRx++;return}
   if(!emTake(EM.rx,EM_RATE*0.75,EM_BURST+1)){EM.stat.dropRx++;return}
@@ -5678,7 +6337,7 @@ function emTrayDraw(){
   var t=$('emTray');if(!t)return;
   var h='<div class="emg">';
   state.emf.forEach(function(id){h+='<button type="button" class="emt" data-em="send:'+id+'" aria-label="'+EM_BY[id].n+'">'+emSvg(id)+'</button>'});
-  h+='</div><button type="button" class="emm'+(EM.mute?' on':'')+'" data-em="mute" role="switch" aria-checked="'+(EM.mute?'true':'false')+'">'+EM_MUTE+'<b>დადუმება</b><span class="sw'+(EM.mute?' on':'')+'"><i></i></span></button><small id="emNote"></small>';
+  h+='</div><button type="button" class="emm'+(EM.mute?' on':'')+'" data-em="mute" role="switch" aria-label="მოწინააღმდეგის დადუმება" aria-checked="'+(EM.mute?'true':'false')+'">'+EM_MUTE+'<b>დადუმება</b><span class="sw'+(EM.mute?' on':'')+'"><i></i></span></button><small id="emNote"></small>';
   t.innerHTML=h;emNoteDraw();
 }
 function emTray(on){
@@ -5710,7 +6369,7 @@ function emModes(){EM.on=state.emo!==0;alBody('emoff',!EM.on);if(!EM.on){emTray(
 emLayer(); // made at start: it also holds the shared gradients every drawn emote uses
 emModes();
 var pickSlotE=pickSlot;pickSlot=function(i){if(EM.open)emTray(false);pickSlotE(i)};
-function emMatch(){EM.mute=false;EM.res=null;EM.tx={n:EM_BURST,t:0};EM.rx={n:EM_BURST+1,t:0};emTray(false);emClear()}
+function emMatch(){EM.mute=false;EM.res=null;EM.hold=null;EM.tx={n:EM_BURST,t:0};EM.rx={n:EM_BURST+1,t:0};emTray(false);emClear()}
 /* ----- the bot: polite, rare, in character. At most 4 a match, 10 s apart, one cheeky one at most; nothing when emotes are off ----- */
 var EM_BOT_MAX=4,EM_BOT_GAP=10;
 function emBotSay(id){var b=EM.bot;if(!b||b.n>=EM_BOT_MAX||now-b.last<EM_BOT_GAP)return false;if(EM_BY[id].taunt){if(b.taunt)return false;b.taunt=1}b.n++;b.last=now;EM.stat.botN++;b.said.push(id);if(EM.on&&!EM.mute)emShow(1,id);return true}
@@ -5757,6 +6416,8 @@ var resultSheetE=resultSheet;resultSheet=function(title,lines,R){
     if(!EM.b[0])emLayer();
     emResDraw();
     var b=EM.bot,r=EM.res;EM.bot=null;
+    var hd=EM.hold;EM.hold=null;
+    if(duel&&hd&&hd.code===code&&Date.now()-hd.at<20000&&emOk(hd.id)){r.got=hd.id;EM.stat.got++;if(!EM.mute)setTimeout(function(){if(EM.res===r&&EM.on)emShow(1,hd.id)},reduce?150:650)}
     if(!duel&&b&&!EM.mute&&title!=='ბრძოლა დატოვე'&&emRnd()<0.6)setTimeout(function(){if(EM.res===r&&EM.on){r.got='t_gg';EM.stat.botN++;b.said.push('end');emShow(1,emPick(['t_gg','gg']))}},reduce?300:1100);
   }catch(e){}
 };
@@ -5766,7 +6427,7 @@ SICO.pen='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" 
 var stMainE=stMain;stMain=function(){
   var h=stMainE(),i=h.lastIndexOf('<div class="stg">');
   var g='<div class="stg"><h4>ემოციები</h4>'+stRow('emo','ემოციები ბრძოლაში','გამორთვისას არც შენ აგზავნი და არც სხვისას ხედავ','<button type="button" class="sw'+(EM.on?' on':'')+'" role="switch" aria-checked="'+(EM.on?'true':'false')+'" aria-label="ემოციები" data-em="glob"><i></i></button>')+
-    '<button type="button" class="str nav" data-em="pick"><span class="sri">'+SICO.pen+'</span><span class="srt"><b>ჩემი 8 ემოცია</b><small>რომლები გამოჩნდეს ბრძოლაში</small></span><svg class="chv" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>';
+    '<button type="button" class="str nav" data-em="pick"><span class="sri">'+SICO.pen+'</span><span class="srt"><b>ჩემი 8 ემოცია</b><small>რომელი ემოციები გამოჩნდეს ბრძოლაში</small></span><svg class="chv" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>';
   return i<0?h+g:h.slice(0,i)+g+h.slice(i);
 };
 function emPickHtml(){
@@ -5809,6 +6470,295 @@ var emAfterSwapE=typeof afterSwap==='function'?afterSwap:null;if(emAfterSwapE)af
 if(window.__duelTest)window.__emT={EM:EM,LIST:EM_LIST,BY:EM_BY,DEF:EM_DEF,send:emSend,show:emShow,act:emAct,mute:emMute,tray:emTray,norm:emNorm,modes:emModes,svg:emSvg,bubble:emBubble,DEFS:EM_DEFS,snd:emSnd,
   startMatch:function(){startMatch()},resultSheet:function(a,b,c){resultSheet(a,b,c)},stMain:function(){return stMain()},pickHtml:emPickHtml,get mode(){return mode}};
 /*END-ALIVE-JS*/
+/*HEROTECH-UI*/
+/* ===== hero tech (build 9), menu side: the loading moment before a match, the hero sheet's placeholder, duel hand-shake, memory =====
+   Before a match both decks (and what they summon) are loaded behind a short card with the heroes' pictures lighting up one by one.
+   It never blocks: after HL.GATE ms, or when the player presses "start now", the match begins and whatever is missing is drawn with the
+   older model or plain shapes until it arrives. Duels: the inviter sends its deck with the invitation and with 'start'; the invited side
+   says 'rdy' when its copy of both decks is in memory, and the host waits for that (bounded). Older builds ignore the new fields. */
+function hkClean(a){var o=[];(Array.isArray(a)?a:[]).slice(0,8).forEach(function(k){k=String(k);if(ALL.indexOf(k)>=0&&o.indexOf(k)<0)o.push(k)});return o}
+function matchKeys(a,b){
+  var o=[];(a||[]).concat(b||[]).forEach(function(k){if(!T[k]||T[k].spell||o.indexOf(k)>=0)return;o.push(k);if(T[k].summon&&o.indexOf('wolf')<0)o.push('wolf')});
+  return o;
+}
+function gateEl(){
+  var el=$('hgate');
+  if(!el&&document.createElement&&document.body){el=document.createElement('div');el.id='hgate';el.hidden=true;el.setAttribute('role','status');document.body.appendChild(el)}
+  return el;
+}
+function gateRow(keys,cls){
+  var h='<div class="hgr '+cls+'">';
+  (keys||[]).forEach(function(k){if(!T[k])return;h+='<span class="hgp'+(T[k].spell||!heroLazy(k)||MH[k]?' ok':'')+'" data-k="'+k+'">'+pic(k)+'</span>'});
+  return h+'</div>';
+}
+function gateDraw(mine,foe,title,canSkip){
+  var el=gateEl();if(!el)return;
+  el.innerHTML='<div class="hgc"><b class="hgt">'+title+'</b>'+gateRow(mine,'me')+(foe&&foe.length?'<i class="hgv">VS</i>'+gateRow(foe,'fo'):'')+
+    '<div class="hgb"><span id="hgBar"></span></div><small id="hgTxt">გმირები იტვირთება…</small>'+(canSkip?'<button type="button" class="ghost" id="hgGo" hidden>დაწყება ახლავე</button>':'')+'</div>';
+  el.hidden=false;
+}
+function gateTick(keys){
+  var el=$('hgate');if(!el||el.hidden||!el.querySelectorAll)return;
+  var ps=el.querySelectorAll('.hgp'),i,k,n=0,tot=0,seen={};
+  for(i=0;i<ps.length;i++){k=ps[i].getAttribute('data-k');if(!heroLazy(k)||MH[k]){if(ps[i].className.indexOf(' ok')<0)ps[i].className+=' ok'}}
+  (keys||[]).forEach(function(q){if(!heroLazy(q)||seen[q])return;seen[q]=1;tot++;if(MH[q])n++});
+  var b=$('hgBar'),t=$('hgTxt');if(b)b.style.width=(tot?Math.round(100*n/tot):100)+'%';if(t)t.textContent='გმირები იტვირთება '+n+'/'+tot;
+}
+function gateHide(){var el=$('hgate');if(el){el.hidden=true;el.innerHTML=''}if(HL.pas){clearTimeout(HL.pas);HL.pas=null}}
+// load, then go(). go is called exactly once, at once when nothing is missing (or when there is no hero list at all)
+function heroGate(mine,foe,go,opt){
+  opt=opt||{};
+  var keys=matchKeys(mine,foe),wait=opt.wait||null;
+  if(!HL.man||HL.eager||typeof document==='undefined'||!document.body||(!heroMissing(keys)&&!(wait&&!wait()))){if(HL.man)heroNeed(keys);go();return}
+  if(HL.gate)return;
+  var G=HL.gate={done:false},t0=Date.now();
+  function fin(late){
+    if(G.done)return;G.done=true;HL.gate=null;clearTimeout(G.tm);clearInterval(G.iv);gateHide();
+    if(late&&heroMissing(keys))toast('ზოგი გმირი ჯერ იტვირთება: მანამდე მარტივი ფიგურით გამოჩნდება.',4);
+    try{gfxBench()}catch(e){}
+    go();
+  }
+  G.fin=fin;
+  gateDraw(mine,foe,opt.title||'ბრძოლა იწყება',true);gateTick(keys);
+  var sk=$('hgGo');if(sk&&sk.addEventListener)sk.addEventListener('click',function(){fin(true)});
+  G.tm=setTimeout(function(){fin(true)},opt.max||HL.GATE);
+  G.iv=setInterval(function(){
+    gateTick(keys);var b=$('hgGo');if(b&&b.hidden&&Date.now()-t0>3500)b.hidden=false;
+    if(wait&&!wait())return;
+    if(!heroMissing(keys))fin(false);
+    else if(!keys.some(function(k){return !!HL.w[k]}))fin(true); // nothing is on its way any more (a file is missing or broken): do not wait for the clock
+  },120);
+  heroNeed(keys,function(){gateTick(keys)});
+}
+// vs the bot: its deck is drawn before the loading moment, and handed to startMatch afterwards
+var botDeckH=botDeck;botDeck=function(){var d=HL.bot;HL.bot=null;return d?d:botDeckH()};
+var startMatchH=startMatch;startMatch=function(){
+  if(HL.gate)return;
+  if(!HL.man||HL.eager){startMatchH();return}
+  var bd=botDeckH();
+  heroGate(state.deck,bd,function(){if(mode!=='home'||state.deck.length!==8)return;HL.bot=bd;startMatchH();HL.bot=null});
+};
+// duel, host: both decks, and the other side's 'rdy' when it promised one
+var duelGoH=duelGo;duelGo=function(c,code){
+  heroGate(state.deck,net.gdeck,function(){
+    if(mode!=='home'||state.deck.length!==8||net.gdeck.length!==8||!c||c.open===false){toast('დუელი ვერ დაიწყო: კავშირი გაწყდა.',3);return}
+    duelGoH(c,code);
+  },{title:'დუელი იწყება',wait:function(){return !HL.lz[code]||!!HL.rdy[code]}});
+};
+var startDuelH=startDuel;startDuel=function(role,c,code,theme){
+  if(HL.gate&&!HL.gate.done){var G=HL.gate;G.done=true;HL.gate=null;clearTimeout(G.tm);clearInterval(G.iv)} // (a guest whose own loading card is still up)
+  gateHide();startDuelH(role,c,code,theme);
+  if(HL.man)heroNeed(matchKeys(state.deck,role==='host'?net.gdeck:(HL.hd[code]||[])));
+};
+// duel, invited side: load both decks while the host does the same, then say so
+function guestPrep(conn,code){
+  if(!HL.man||HL.eager)return;
+  var foe=HL.hd[code]||[],keys=matchKeys(state.deck,foe),sent=false;
+  function rdy(){if(sent)return;sent=true;sendTo(conn,{t:'rdy'})}
+  if(!heroMissing(keys)){heroNeed(keys);rdy();return}
+  gateDraw(state.deck,foe,'დუელი იწყება',false);gateTick(keys);
+  clearTimeout(HL.pas);HL.pas=setTimeout(function(){HL.pas=null;gateHide()},HL.GATE+5000);
+  setTimeout(rdy,HL.GATE-2500);
+  heroNeed(keys,function(d,n,last){gateTick(keys);if(last)rdy()});
+}
+var acceptInviteH=acceptInvite;acceptInvite=function(){var p=net.pending;acceptInviteH();if(p&&p.conn)guestPrep(p.conn,p.code)};
+var onMsgH=onMsg;onMsg=function(c,m){
+  try{
+    if(m&&typeof m==='object'&&c&&c._code){
+      var code=c._code;
+      if(m.t==='rdy'){HL.rdy[code]=1;return}
+      if(m.t==='invite'){if(HL.gate){sendTo(c,{t:'busy'});return}HL.hd[code]=hkClean(m.deck)}
+      else if(m.t==='start'){if(Array.isArray(m.deck))HL.hd[code]=hkClean(m.deck)}
+      else if(m.t==='accept'){HL.lz[code]=m.lz?1:0;HL.rdy[code]=0}
+      else if(m.t==='rm'){HL.lz[code]=0;if(net.rm&&net.rm.role==='guest'&&Array.isArray(m.deck))HL.hd[code]=hkClean(m.deck.map(function(e){return e&&e[0]}))}
+    }
+  }catch(e){}
+  onMsgH(c,m);
+};
+// a unit of a hero that is not in memory (a guest of an older host, a summon nobody announced): fetch it for the next ones
+var spawnOneH=spawnOne;spawnOne=function(team,type,x,z,mul,squad){
+  if(HL.man){if(MH[type])HL.use[type]=++HL.tick;else if(HL.man.heroes[type]&&!HL.w[type]&&!(HL.bad[type]&&Date.now()-HL.bad[type]<HL.RETRY))heroNeed([type])}
+  return spawnOneH(team,type,x,z,mul,squad);
+};
+var goHomeH=goHome;goHome=function(){goHomeH();if(HL.man&&!HL.eager)setTimeout(function(){heroTrim();if(mode==='home')heroNeed((state.deck||[]).slice())},300)};
+// the hero sheet: the picture and a spinner until the hero is in memory, then the live stage
+var hsHideH=hsHide;hsHide=function(){HL.stage=null;hsHideH()};
+var hsShowH=hsShow;hsShow=function(k,box){
+  if(!HL.man||HL.eager||!heroLazy(k)||MH[k]||!box||!hsCan(k)){if(MH[k])HL.use[k]=++HL.tick;hsShowH(k,box);return}
+  hsHide();HL.stage=k;
+  try{box.classList.add('hld')}catch(e){}
+  heroNeed([k],function(d,n,last){
+    if(!last)return;
+    try{box.classList.remove('hld')}catch(e){}
+    if(HL.stage!==k||mode!=='home'||$('hsBox')!==box)return;
+    if(MH[k]){hsShowH(k,box);HL.stage=k;heroTrim()}
+  });
+};
+if(window.__duelTest&&window.__heroTest)window.__heroTest({HL:HL,wpAim:wpAim,artReady:function(){return artReady()},get art(){return art},get GFX(){return GFX},hsShow:function(k,b){hsShow(k,b)},get HS3(){return HS3},gfxBench:gfxBench,get MH(){return MH},heroNeed:heroNeed,heroTrim:heroTrim,heroDrop:heroDrop,heroGate:heroGate,heroMissing:heroMissing,matchKeys:matchKeys,heroCost:heroCost,chunkGet:chunkGet,
+  get PORTRAIT(){return PORTRAIT},WPN:WPN,WPD:WPD,wpGeo:wpGeo,shotFrom:shotFrom,botDeck:function(){return botDeck()},get units(){return units},get mode(){return mode},renderer:renderer,makeModel:makeModel,buildPortraits:function(){buildPortraits()}});
+/*END-HEROTECH-UI*/
+/*FIX3-JS*/
+/* ===== fix pass 3 (after the third test). Display and robustness only, except where a line says otherwise; nothing here feeds the battle rules.
+   - maps that are indexed with data from the other phone have no prototype behind them (nmap);
+   - copy buttons: clipboard API -> execCommand -> the text shown selected, with a line that says so (copyText / copyManual);
+   - role chips on the card tiles are fitted to the tile (f3Chips);
+   - team cue without the outline pass: a rim in the team's colour inside the hero shader (uCue) and a coloured frame behind the HP bar;
+   - draw economy (f3Eco): the lighter triangle list of a hero (LOD, made by pack.py) on the low tier, for squads and for crowds;
+     squads lose their outline in a crowd; on the high tier at most F3.SH units cast a real shadow, the rest get the blob under the ring. ===== */
+function nmap(){try{return Object.create(null)}catch(e){return {}}}
+try{['conns','trying','gl','gu','info','pl','gp'].forEach(function(k){var o=net[k],e=true,q;if(o&&typeof o==='object'){for(q in o)e=false}if(e)net[k]=nmap()});sess=nmap()}catch(e){}
+
+/* ----- copy ----- */
+function copyManual(text,label){ // nothing could copy by itself: the text is shown, selected, to be copied by hand
+  try{
+    var o=$('cpBox');
+    if(!o){
+      o=document.createElement('div');o.id='cpBox';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');document.body.appendChild(o);
+      o.addEventListener('click',function(ev){var t=ev.target;if(t===o||(t&&t.getAttribute&&t.getAttribute('data-cp')==='x'))o.hidden=true});
+    }
+    o.innerHTML='<div class="cpc"><b>'+(label||'კოდი')+'</b><p>ავტომატურად ვერ დაკოპირდა. ტექსტი მონიშნულია: დიდხანს დააჭირე და აირჩიე „კოპირება“.</p><textarea readonly rows="2" id="cpTxt" aria-label="'+(label||'კოდი')+'"></textarea><button type="button" class="big" data-cp="x">კარგი</button></div>';
+    var t=$('cpTxt');t.value=String(text);o.hidden=false;
+    try{t.focus();t.select();t.setSelectionRange(0,String(text).length)}catch(e){}
+  }catch(e){}
+}
+function copyText(text,ok,fail){
+  var done=false;text=String(text);
+  function yes(){if(done)return;done=true;try{if(ok)ok()}catch(e){}}
+  function old(){ // the older way: a hidden field, select all, the browser's own copy command
+    if(done)return;
+    var t=null,r=false;
+    try{
+      t=document.createElement('textarea');t.value=text;t.setAttribute('readonly','');t.setAttribute('aria-hidden','true');
+      t.style.cssText='position:fixed;left:0;top:0;width:2px;height:2px;padding:0;border:0;opacity:0;font-size:16px';
+      document.body.appendChild(t);t.focus();t.select();try{t.setSelectionRange(0,text.length)}catch(e){}
+      r=!!document.execCommand('copy');
+    }catch(e){r=false}
+    try{if(t&&t.parentNode)t.parentNode.removeChild(t)}catch(e){}
+    if(r)yes();else{done=true;try{if(fail)fail()}catch(e){}}
+  }
+  try{
+    var c=typeof navigator!=='undefined'&&navigator?navigator.clipboard:null;
+    if(c&&typeof c.writeText==='function'){var p=c.writeText(text);if(p&&typeof p.then==='function'){p.then(yes,old);return}yes();return}
+  }catch(e){}
+  old();
+}
+
+/* ----- role chips on tiles: the word must be readable whole at 320-430 px. Smaller letters first, then without the little icon. ----- */
+function f3Chips(){
+  try{
+    var root=$('tab-cards');if(!root||root.hidden||!root.querySelectorAll)return;
+    var els=root.querySelectorAll('.tile .rl'),n=els.length|0,i,e,b,f;
+    for(i=0;i<n;i++){
+      e=els[i];b=e.querySelector('b');if(!b||!e.classList)continue;
+      e.classList.remove('noi');b.style.fontSize='';f=9.5;
+      while(f>8.5&&b.scrollWidth>b.clientWidth+0.5){f-=0.5;b.style.fontSize=f+'px'}
+      if(b.scrollWidth>b.clientWidth+0.5){e.classList.add('noi');b.style.fontSize='';f=9.5;while(f>7.5&&b.scrollWidth>b.clientWidth+0.5){f-=0.5;b.style.fontSize=f+'px'}}
+    }
+    els=root.querySelectorAll('.tile .nm');n=els.length|0; // the hero's name too ("მზეთუნახავი", "ხერხეულიძეები")
+    for(i=0;i<n;i++){e=els[i];e.style.fontSize='';if(e.scrollWidth<=e.clientWidth+0.5)continue;f=parseFloat(getComputedStyle(e).fontSize)||12;while(f>8.5&&e.scrollWidth>e.clientWidth+0.5){f-=0.5;e.style.fontSize=f+'px'}}
+  }catch(x){}
+}
+// the first hand of a match is drawn while the battle HUD is still hidden, where nothing can be measured: its names are fitted once it shows
+var renderHand3=renderHand;renderHand=function(){renderHand3();try{var hb=$('hudBottom');if(hb&&hb.hidden)setTimeout(function(){try{fitNames($('hand'),'.nm',11)}catch(e){}},40)}catch(e){}};
+var showTab3=showTab;showTab=function(t){showTab3(t);if(t==='cards')f3Chips()};
+var renderHome3=renderHome;renderHome=function(){renderHome3();f3Chips()};
+try{
+  window.addEventListener('resize',function(){clearTimeout(f3Chips.t);f3Chips.t=setTimeout(f3Chips,120)});
+  // names are fitted when they are drawn; a web font that arrives later is wider than the stand-in, so everything fitted is fitted again
+  var refit=function(){clearTimeout(f3Chips.t);f3Chips.t=setTimeout(function(){f3Chips();try{if(mode==='play')fitNames($('hand'),'.nm',11)}catch(e){}},60)};
+  if(document.fonts){if(document.fonts.ready&&document.fonts.ready.then)document.fonts.ready.then(refit);if(document.fonts.addEventListener)document.fonts.addEventListener('loadingdone',refit)}
+}catch(e){}
+
+/* ----- team cue inside the hero shader: a rim in the team's colour, switched on per unit (uCue) where no outline is drawn ----- */
+var F3={SH:14,n:-1,tier:-1,t:0,cue:false,fc:[0xffb21f,0xff3d33],stat:{lod:0,noOl:0,noSh:0}};
+(function(){
+  try{
+    var a=' #ifdef VLIT\n #ifdef PAINT\n vD=litP(wn,h);vA=litA(wn,v,vMet)*0.45;\n #else\n vD=litD(wn,h);vA=litA(wn,v,vMet);\n #endif\n #else\n vN=wn;vV=v;vH=h;\n #endif\n';
+    var b=' #ifdef PAINT\n gl_FragColor=vec4(toneP(c)+uFlash,opacity);\n #else\n gl_FragColor=vec4(tone(c)+uFlash,opacity);\n #endif\n';
+    if(typeof SH_HV!=='string'||typeof SH_HF!=='string'||SH_HV.indexOf(a)<0||SH_HF.indexOf(b)<0||SH_HV.indexOf('void main(){')<0||SH_HF.indexOf('void main(){')<0)return;
+    var cue='{float fq=1.0-max(dot(NN,VV),0.0);fq=fq*fq*(0.35+0.65*fq);CC+=uTeam*(fq*uCue);}\n';
+    SH_HV=SH_HV.replace('void main(){','uniform float uCue;\nvoid main(){').replace(a,a+' #ifdef VLIT\n '+cue.replace('NN','wn').replace('VV','v').replace('CC','vA')+' #endif\n');
+    SH_HF=SH_HF.replace('void main(){','uniform float uCue;\nvoid main(){').replace(b,' #ifndef VLIT\n '+cue.replace('NN','n').replace('VV','normalize(vV)').replace('CC','c')+' #endif\n'+b);
+    F3.cue=true;
+  }catch(e){}
+})();
+var heroMat3=heroMat;heroMat=function(hm,team,o){var m=heroMat3(hm,team,o);try{if(m&&m.uniforms&&!m.uniforms.uCue)m.uniforms.uCue={value:0}}catch(e){}return m};
+
+/* ----- LOD: pack.py may add a second, lighter index list over the same vertices (entry.lod, uint16, base64) ----- */
+function f3Lod(M,b64){
+  if(!M||typeof b64!=='string'||b64.length<16||!M.scene||!M.scene.traverse)return;
+  var mesh=null;M.scene.traverse(function(n){if(n.isSkinnedMesh&&!mesh)mesh=n});
+  if(!mesh||!mesh.geometry||!mesh.geometry.attributes||!mesh.geometry.attributes.position)return;
+  var g=mesh.geometry,buf=b64buf(b64);if(buf.byteLength%6)return;
+  var ix=new Uint16Array(buf),max=g.attributes.position.count,i,k;
+  if(!ix.length||!(max>0))return;
+  for(i=0;i<ix.length;i++)if(ix[i]>=max)return; // a list that points outside the mesh is not used
+  var l=new THREE.BufferGeometry();
+  for(k in g.attributes)l.setAttribute(k,g.attributes[k]); // the very same vertex data: only the triangle list differs
+  l.setIndex(new THREE.BufferAttribute(ix,1));l.boundingSphere=g.boundingSphere;l.boundingBox=g.boundingBox;
+  M.lod={full:g,lite:l,tris:ix.length/3};
+}
+/* what one unit gives up for the frame rate. bits: 1 lighter mesh, 2 no outline. n = units on the field.
+   high: nothing changes until the field is really crowded; medium: squads first; low: the lighter mesh for everyone. */
+function f3Want(e,n,tier){
+  var sq=!!e.squad,w=0,big=sq&&T[e.type]&&T[e.type].count>=9;
+  if(F3.force!==undefined)return F3.force; // (test knob)
+  if(tier<=1)return 1;
+  if(tier===2){
+    if(sq?(big||n>10||e.z<-1):n>18)w|=1;
+    if(sq&&n>14)w|=2;
+  }else{
+    if(sq?n>20:n>30)w|=1;
+    if(sq&&n>26)w|=2;
+  }
+  return w;
+}
+function f3Look(e){
+  if(!e||!e.live||!e.model)return;
+  var tier=GFX.tier,w=f3Want(e,F3.n<0?units.length:F3.n,tier),i,M=MH[e.type],lod=M&&M.lod&&e.lm&&e.lm.length?M.lod:null,noOl=tier<2||!!(w&2);
+  if(lod){var g=(w&1)?lod.lite:lod.full;for(i=0;i<e.lm.length;i++)if(e.lm[i].geometry!==g)e.lm[i].geometry=g;e.f3l=(w&1)?1:0}
+  if((w&2)&&e.ol)for(i=0;i<e.ol.length;i++)e.ol[i].visible=false;
+  if(e.fm&&F3.cue){var cv=!e.ol||!e.ol.length?0:(tier<2?0.85:(noOl?0.6:0));for(i=0;i<e.fm.length;i++)if(e.fm[i].uniforms&&e.fm[i].uniforms.uCue)e.fm[i].uniforms.uCue.value=cv}
+  if(e.f3f)e.f3f.visible=tier<2;
+  if(e.sm){var sh=tier<3||e.f3s!==0;for(i=0;i<e.sm.length;i++)e.sm[i].castShadow=sh;if(tier>=3&&!sh&&e.ring&&G.tring)e.ring.geometry=T[e.type].fly?G.tringF:G.tring}
+  e.f3w=w;
+}
+function f3Unit(u){ // once per unit, right after it is made
+  if(!u||!u.live||!u.model||!u.model.traverse)return;
+  var M=MH[u.type],full=M&&M.lod?M.lod.full:null,lm=[],sm=[];
+  u.model.traverse(function(n){if(n.isSkinnedMesh&&full&&n.geometry===full)lm.push(n);if(n.isMesh&&n.castShadow===true)sm.push(n)});
+  u.lm=lm;u.sm=sm;u.f3s=1;
+  if(u.bar&&u.bar.userData&&u.bar.userData.w>0&&!u.f3f){ // a frame in the team's full colour behind the bar's dark plate (shown on the low tier)
+    u.f3f=P('plane',flat(F3.fc[u.team?1:0]),u.bar.userData.w+0.17,0.25,1,0,0,-0.006,u.bar);u.f3t=u.team;u.f3f.visible=false;
+  }
+  f3Look(u);
+}
+function f3Eco(){
+  var n=units.length,tier=GFX.tier,i,e,st=F3.stat;F3.n=n;F3.tier=tier;st.lod=st.noOl=st.noSh=0;
+  if(tier>=3){ // real shadows for the F3.SH units that matter most: single heroes before squads, big before small
+    var live=[];for(i=0;i<n;i++)if(units[i].live&&units[i].sm&&units[i].sm.length)live.push(units[i]);
+    if(live.length>F3.SH){
+      live.sort(function(a,b){var qa=a.squad?1:0,qb=b.squad?1:0;return qa!==qb?qa-qb:((T[b.type].ph||1.5)-(T[a.type].ph||1.5))||(a.id-b.id)});
+      for(i=0;i<live.length;i++){var on=i<F3.SH?1:0;if(live[i].f3s!==on){live[i].f3s=on;unitLook(live[i])}}
+    }else for(i=0;i<live.length;i++)if(live[i].f3s===0){live[i].f3s=1;unitLook(live[i])}
+  }
+  for(i=0;i<n;i++){e=units[i];if(!e.live)continue;
+    if(f3Want(e,n,tier)!==e.f3w)unitLook(e);
+    if(e.f3l)st.lod++;if(e.f3w&2)st.noOl++;if(tier>=3&&e.f3s===0)st.noSh++}
+}
+var unitLook3=unitLook;unitLook=function(e){unitLook3(e);try{f3Look(e)}catch(x){}};
+var spawnOne3=spawnOne;spawnOne=function(team,type,x,z,mul,squad){var u=spawnOne3(team,type,x,z,mul,squad);try{f3Unit(u)}catch(x){}return u};
+var gfxWatch3=gfxWatch;gfxWatch=function(ms){
+  gfxWatch3(ms);
+  try{
+    var n=units.length,i,e;
+    for(i=0;i<n;i++){e=units[i];if(e.f3f&&e.f3t!==e.team){e.f3t=e.team;e.f3f.material.color.setHex(F3.fc[e.team?1:0])}} // a hero that changed sides
+    F3.t-=ms>0?ms:0;
+    if(n!==F3.n||GFX.tier!==F3.tier||F3.t<=0){F3.t=400;f3Eco()}
+  }catch(x){}
+};
+if(window.__fix3Test)window.__fix3Test({F3:F3,f3Want:f3Want,f3Eco:f3Eco,f3Chips:f3Chips,copyText:copyText,copyManual:copyManual,nmap:nmap,get EM(){return EM}});
+/*END-FIX3-JS*/
 if(document.addEventListener){ // (the headless test documents have no events and no timers worth keeping alive)
   document.addEventListener('click',function(ev){
     var t=ev.target&&ev.target.closest?ev.target:null;if(!t||!t.closest('#home,#shade,#cx'))return;
@@ -5823,7 +6773,7 @@ if(window.__duelTest&&window.__metaTest)window.__metaTest({norm:norm,LG:LG,lgOf:
   get:function(){return {state:state,net:net,mode:mode,botNx:botNx,botWant:botWant,now:now,botMul:botMul,newBuild:newBuild,BUILD:BUILD}}});
 $('fight').addEventListener('click',function(){tabSync();if(liveCheck())return;if(state.deck.length===8&&artReady()&&mode==='home')startMatch()});
 // leaving costs a loss now, and the button sits beside the mute button: it asks once before it acts
-function quitOff(){quitArm=0;var q=$('quit');q.textContent='გასვლა';q.className=''}
+function quitOff(){quitArm=0;var q=$('quit');q.textContent='გასვლა';q.className='';try{var hq=$('hint');if(mode==='play'&&hq&&String(hq.innerHTML).indexOf('გასვლა წაგებად')>=0)hq.innerHTML=ot?'<b>დამატებითი დრო:</b> ვინც პირველი დაანგრევს კოშკს, იგებს.':hintStd()}catch(e){}}
 $('quit').addEventListener('click',function(){
   if(mode!=='play')return;
   if(quitArm&&Date.now()-quitArm<=3000){quitOff();finish(true);return}
@@ -5877,13 +6827,13 @@ function invite(code){
   var f=friend(code);if(!f||!online(code)||mode!=='home')return;
   if(!artReady()){infoSheet('ჯერ იტვირთება',['გმირები და არენა ჯერ იტვირთება. სცადე რამდენიმე წამში.']);return}
   if(state.deck.length!==8){infoSheet('დასტა არასრულია',['დუელისთვის დასტაში 8 ბარათი უნდა იყოს.']);return}
-  net.waiting=code;sendTo(net.conns[code],{t:'invite'});
+  net.waiting=code;sendTo(net.conns[code],{t:'invite',deck:(state.deck||[]).slice(0,8)});
   infoSheet('მოწვევა გაიგზავნა',['ველოდებით პასუხს: <b>'+esc(f.nick)+'</b>'],'კარგი');
 }
 function acceptInvite(){
   var p=net.pending;net.pending=null;if(!p){closeSheet();return}
   net.accepted=p.code;
-  sendTo(p.conn,{t:'accept',deck:state.deck.map(function(k){return [k,state.owned[k]?state.owned[k].lvl:1]})});
+  sendTo(p.conn,{t:'accept',lz:HL.man&&!HL.eager?1:0,deck:state.deck.map(function(k){return [k,state.owned[k]?state.owned[k].lvl:1]})});
   infoSheet('მიღებულია',['ბრძოლა ახლავე დაიწყება…'],'კარგი');
 }
 function declineInvite(){var p=net.pending;net.pending=null;if(p)sendTo(p.conn,{t:'decline'});closeSheet()}
@@ -5906,10 +6856,10 @@ function onMsg(c,m){
     if(net.waiting===from){net.waiting=null;infoSheet(m.t==='busy'?'დაკავებულია':'უარი',['<b>'+esc(ff.nick)+'</b> '+(m.t==='busy'?'ახლა ვერ თამაშობს.':'ამჯერად უარს ამბობს.')])}
   }else if(m.t==='accept'){
     if(net.waiting!==from||mode!=='home')return;
-    net.waiting=null;net.gdeck=[];net.gl={};
+    net.waiting=null;net.gdeck=[];net.gl=Object.create(null);
     (Array.isArray(m.deck)?m.deck:[]).slice(0,8).forEach(function(e){var k=String(e&&e[0]);if(ALL.indexOf(k)>=0){net.gdeck.push(k);net.gl[k]=clamp((e[1]|0)||1,1,5)}});
     if(net.gdeck.length!==8)return;
-    startDuel('host',c,from,themeOf(level()));sendTo(c,{t:'start',theme:THEME});
+    duelGo(c,from);
   }else if(m.t==='start'){
     if(net.accepted!==from||mode!=='home')return;
     startDuel('guest',c,from,clamp(m.theme|0,0,2));
@@ -5926,7 +6876,7 @@ function onMsg(c,m){
 }
 function startDuel(role,c,code,theme){
   var f=friend(code);
-  net.role=role;net.conn=c;net.code=code;net.foe=f?f.nick:'მეგობარი';net.ev=[];net.acc=0;net.gu={};net.accepted=null;net.waiting=null;
+  net.role=role;net.conn=c;net.code=code;net.foe=f?f.nick:'მეგობარი';net.ev=[];net.acc=0;net.gu=Object.create(null);net.accepted=null;net.waiting=null;
   if(theme!==THEME)buildArena(theme);
   clearField();matchInit(false);
   energy=[5,5];clock=MATCH;now=0;selected=-1;
@@ -5968,7 +6918,7 @@ function guestPlay(slot,x,z){
 function swapc(c){return c===TEAMC[0]?TEAMC[1]:(c===TEAMC[1]?TEAMC[0]:c)}
 var TWMAP=[4,3,5,1,0,2];
 function applySnap(m){
-  var i,a,u,seen={};
+  var i,a,u,seen=Object.create(null);
   if(net.resync){ // first snapshot on a new connection: plays the host never received come back to the hand
     net.resync=false;var ak0=m.a|0;
     Object.keys(net.pl).map(Number).filter(function(q){return q>ak0}).sort(function(x,y){return y-x}).forEach(function(q){guestNo({q:q,w:2})});
@@ -5984,7 +6934,7 @@ function applySnap(m){
   for(i=0;i<list.length&&i<120;i++){
     a=list[i];if(!Array.isArray(a))continue;
     var id=a[0],type=ALLX[a[1]|0],team=a[2]?0:1,x=clamp(-(+a[3]||0),-5,5),z=clamp(-(+a[4]||0),-9.2,9.2);
-    if(!type)continue;
+    if(!type||typeof id!=='number'||!isFinite(id))continue; // (ids are the host's counter: anything else, e.g. "__proto__", is not a unit)
     u=net.gu[id];
     var fresh1=!u;
     if(!u){u=spawnOne(team,type,x,z,1,null);u.nid=id;net.gu[id]=u;ringFx(x,z,0.8,TEAMC[team])}
@@ -6031,7 +6981,7 @@ function foeLeft(gone){ // the other side quit, closed the page, or (gone) staye
 $('nickInput').value=state.nick;
 $('nickInput').addEventListener('input',function(){state.nick=cleanNick($('nickInput').value);save()});
 $('nickInput').addEventListener('change',function(){for(var k in net.conns)sendTo(net.conns[k],{t:'hi',nick:state.nick,code:state.code})});
-$('copyCode').addEventListener('click',function(){try{navigator.clipboard.writeText(state.code).then(function(){$('copyCode').textContent='დაკოპირდა'},function(){})}catch(e){}});
+$('copyCode').addEventListener('click',function(){copyText(state.code,function(){$('copyCode').textContent='დაკოპირდა'},function(){copyManual(state.code,'შენი კოდი')})});
 $('addFriend').addEventListener('click',function(){
   var code=cleanCode($('friendCode').value),note=$('addNote');
   if(code.length!==6){note.textContent='კოდი 6 სიმბოლოა: ასოები და ციფრები.';return}
@@ -6167,10 +7117,10 @@ function frame(t){
     if(tw.valive&&!tw.alive){tw.valive=false;towerFall(tw)}
     var sy=tw.alive?1+(reduce?0:tw.flash*0.25):0.16;
     if(tw.fall>0){tw.fall-=dt;var fk=reduce?1:1-Math.max(0,tw.fall/0.7);sy=1-0.84*fk*fk;if(!reduce)tw.shake=0.2}
-    tw.g.scale.set(1,sy,1);
+    tw.g.scale.set(1,sy,1);svTw(tw,sy);
     tw.shake=Math.max(0,tw.shake-dt);
     tw.g.position.x=tw.x+(tw.shake&&!reduce?Math.sin(t/16)*tw.shake*0.4:0);
-    tw.bar.visible=tw.alive;
+    tw.bar.visible=tw.alive&&mode!=='home';
     if(tw.alive){setBar(tw.bar,tw.hp/tw.max);tw.bar.quaternion.copy(q);tw.bar.userData.fg.material.color.setHex(tw.flash>0.08?0xffffff:(tw.frozen>0?0x9fe4ff:TEAMC[tw.team]))}
   });
   stepFx(dt);stepDead(dt);stepParts(dt);stepNums(dt);stepBanner(rdt);snd.frame(rdt);
