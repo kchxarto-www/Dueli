@@ -1586,7 +1586,7 @@ body.tut-on #hint{min-height:0}
 <script>
 try{(function(){
 'use strict';
-var BUILD='14'; // bump on every release: packs are fetched with ?v=BUILD and open pages offer a reload when the server has a higher number
+var BUILD='15'; // bump on every release: packs are fetched with ?v=BUILD and open pages offer a reload when the server has a higher number
 var $=function(id){return document.getElementById(id)};
 /* first visit: heroes (models.json) and arena (arena.json) load behind a loading screen. m / a: 0 loading, 1 ready, -1 failed for good (plain shapes are used).
    A pack is put to use in one step and only on the menu, so a match never shows half-loaded art. Sounds load later on their own. */
@@ -8854,6 +8854,293 @@ var cfxStep5=cfxStep;cfxStep=function(dt){
 };
 var cfxClear5=cfxClear;cfxClear=function(){CFX.forEach(function(f){if(f.kind==='ar5'&&f.q){f.q.forEach(function(o){fxGive('box',o)});f.q=[]}});cfxClear5()};
 /*END-FIX5-JS*/
+/*GFX1-JS*/
+/* ===== gfx1 (graphics pass for build 15). Nothing in this block feeds back into the battle rules or the duel snapshots. =====
+   1. Draw-call batching. The arena itself was already merged (Svaneti scenery = 2 meshes), so the calls that are left are the small flat things:
+      HP-bar planes, team rings, effect rings / discs / orbs, lightning ribbons. They keep their own Mesh objects (all the game code that moves,
+      tints and fades them is untouched); just before the scene is drawn, the visible ones are written into four shared buffers (world-space
+      vertices, colour x opacity per vertex, same back-to-front order three.js would use) and hidden for that one draw:
+        bars  (opaque)                        1 call instead of 2-3 per unit and tower
+        ground (rings, discs; renderOrder 0)  1 call instead of 1 per unit + 1 per effect
+        air   (orbs, arrows, crystals)        1 call
+        late  (lightning ribbons, order 6-8)  1 call
+      No extension is needed (plain dynamic buffers, 16-bit indices), so there is no WebGL1 fallback to choose; whatever does not fit a buffer, or
+      has an unusual material, is simply drawn the old way. Any exception switches the whole thing off for good (GX.on=false) and the old path draws. */
+var GX={on:true,busy:false,err:null,B:{},reg:[],hid:[],nh:0,list:[],pool:[],stat:{bars:0,ground:0,air:0,late:0,left:0},pm:new THREE.Matrix4(),v:new THREE.Vector3(),hooks:[],post:[]};
+function gxFail(e){GX.on=false;GX.err=String(e&&e.message||e);try{gxRestore()}catch(x){}}
+function gxBatch(name,maxV,maxI,opaque,ro){
+  var g=new THREE.BufferGeometry(),b={name:name,maxV:maxV,maxI:maxI,nv:0,ni:0,pos:new Float32Array(maxV*3),col:new Float32Array(maxV*4),idx:new Uint16Array(maxI)};
+  b.ap=new THREE.BufferAttribute(b.pos,3);b.ac=new THREE.BufferAttribute(b.col,4);b.ai=new THREE.BufferAttribute(b.idx,1);
+  b.ap.setUsage(THREE.DynamicDrawUsage);b.ac.setUsage(THREE.DynamicDrawUsage);b.ai.setUsage(THREE.DynamicDrawUsage);
+  g.setAttribute('position',b.ap);g.setAttribute('gc',b.ac);g.setIndex(b.ai);g.setDrawRange(0,0);
+  b.mat=new THREE.ShaderMaterial({transparent:!opaque,depthWrite:!!opaque,side:opaque?THREE.FrontSide:THREE.DoubleSide,
+    vertexShader:'attribute vec4 gc;varying vec4 vC;void main(){vC=gc;gl_Position=projectionMatrix*viewMatrix*vec4(position,1.0);}',
+    fragmentShader:'varying vec4 vC;void main(){gl_FragColor=vC;}'});
+  b.mesh=new THREE.Mesh(g,b.mat);b.mesh.frustumCulled=false;b.mesh.visible=false;b.mesh.renderOrder=ro;b.mesh.name='gx-'+name;b.mesh.matrixAutoUpdate=false;scene.add(b.mesh);
+  GX.B[name]=b;return b;
+}
+// one-time, per geometry: plain arrays to copy from; equal vertices of an un-indexed geometry are welded (same picture, a third of the work)
+function gxGeo(g){
+  var c=g.userData.gx;if(c)return c;
+  var pa=g.attributes.position,ca=g.attributes.color,n=pa.count,ix=g.index?g.index.array:null,i,k;
+  c={pos:pa.array,col:ca?ca.array:null,cn:ca?ca.itemSize:0,n:n,idx:ix,ni:ix?ix.length:n,live:!!(g.userData&&g.userData.gxLive)};
+  if(pa.isInterleavedBufferAttribute||(ca&&ca.isInterleavedBufferAttribute)){c.bad=true;g.userData.gx=c;return c}
+  if(!ix&&n>12&&!c.live){
+    var map={},np=[],nc=[],ni=[],m=0,key;
+    for(i=0;i<n;i++){key=pa.array[i*3]+','+pa.array[i*3+1]+','+pa.array[i*3+2];if(ca)for(k=0;k<c.cn;k++)key+=','+ca.array[i*c.cn+k];
+      if(map[key]===undefined){map[key]=m++;np.push(pa.array[i*3],pa.array[i*3+1],pa.array[i*3+2]);if(ca)for(k=0;k<c.cn;k++)nc.push(ca.array[i*c.cn+k])}
+      ni.push(map[key])}
+    c.pos=new Float32Array(np);c.col=ca?new Float32Array(nc):null;c.n=m;c.idx=new Uint16Array(ni);c.ni=ni.length;
+  }
+  g.userData.gx=c;return c;
+}
+function gxVis(o){while(o){if(!o.visible)return false;o=o.parent}return true}
+function gxHide(o){GX.hid[GX.nh++]=o;o.visible=false}
+function gxRestore(){var h=GX.hid,i;for(i=0;i<GX.nh;i++){h[i].visible=true;h[i]=null}GX.nh=0;for(var k in GX.B)GX.B[k].mesh.visible=false}
+// append one mesh to a batch; false = it does not fit / cannot be batched (it stays an ordinary draw)
+function gxPut(b,o){
+  var m=o.material,g=gxGeo(o.geometry);
+  if(g.bad||b.nv+g.n>b.maxV||b.ni+g.ni>b.maxI)return false;
+  var e=o.matrixWorld.elements,P=g.pos,C=g.col,cn=g.cn,n=g.n,bp=b.pos,bc=b.col,v=b.nv,a=v*3,c=v*4,i,x,y,z,mc=m.color,r=mc.r,gg=mc.g,bl=mc.b,al=m.transparent?m.opacity:1,
+      e0=e[0],e1=e[1],e2=e[2],e4=e[4],e5=e[5],e6=e[6],e8=e[8],e9=e[9],e10=e[10],e12=e[12],e13=e[13],e14=e[14],j=0,q=0;
+  for(i=0;i<n;i++){
+    x=P[j];y=P[j+1];z=P[j+2];j+=3;
+    bp[a]=e0*x+e4*y+e8*z+e12;bp[a+1]=e1*x+e5*y+e9*z+e13;bp[a+2]=e2*x+e6*y+e10*z+e14;a+=3;
+    if(C&&m.vertexColors){bc[c]=r*C[q];bc[c+1]=gg*C[q+1];bc[c+2]=bl*C[q+2];bc[c+3]=cn>3?al*C[q+3]:al;q+=cn}
+    else{bc[c]=r;bc[c+1]=gg;bc[c+2]=bl;bc[c+3]=al}
+    c+=4;
+  }
+  var I=g.idx,ni=g.ni,bi=b.idx,k=b.ni;
+  if(I)for(i=0;i<ni;i++)bi[k+i]=v+I[i];else for(i=0;i<ni;i++)bi[k+i]=v+i;
+  b.nv+=n;b.ni+=ni;return true;
+}
+function gxCmp(a,b){return a.ro!==b.ro?a.ro-b.ro:(a.z!==b.z?b.z-a.z:a.id-b.id)}
+// a candidate for the sorted (transparent) batches
+function gxAdd(o,b){
+  var L=GX.list,n=L.length,s=GX.pool[n]||(GX.pool[n]={o:null,b:null,z:0,ro:0,id:0}),e=o.matrixWorld.elements,p=GX.pm.elements,w;
+  w=p[3]*e[12]+p[7]*e[13]+p[11]*e[14]+p[15];
+  s.o=o;s.b=b;s.ro=o.renderOrder;s.id=o.id;s.z=(p[2]*e[12]+p[6]*e[13]+p[10]*e[14]+p[14])/w;L[n]=s;
+}
+function gxFlat(o){var m=o.material;return m&&m.isMeshBasicMaterial&&!m.map&&m.blending===THREE.NormalBlending&&o.layers.mask===1&&!o.isSkinnedMesh&&!o.isInstancedMesh}
+function gxKind(o){ // which batch an effect mesh belongs to (null: leave it alone)
+  var g=o.geometry,ro=o.renderOrder,m=o.material;
+  if(!m.transparent||m.depthWrite)return null;
+  if(g.userData.gxLive)return ro>=6?GX.B.late:null;
+  if(ro!==0)return null;
+  if(g===G.ring||g===G.disc||g===G.thin)return GX.B.ground;
+  if(g===G.sph||g===G.box||g===G.oct)return GX.B.air;
+  return null;
+}
+function gxBars(bar){
+  var ch=bar.children,i,o,m,b=GX.B.bars;
+  for(i=0;i<ch.length;i++){o=ch[i];m=o.material;
+    if(!o.visible||!o.isMesh||o.geometry!==G.plane||!gxFlat(o)||m.transparent||o.renderOrder!==0||o.children.length)continue;
+    if(gxPut(b,o))gxHide(o);else GX.stat.left++}
+}
+function gxCollect(cam){
+  var i,n,e,o,b,L=GX.list,B=GX.B,k,m;
+  for(k in B){B[k].nv=0;B[k].ni=0}
+  L.length=0;GX.stat.left=0;
+  GX.pm.multiplyMatrices(cam.projectionMatrix,cam.matrixWorldInverse);
+  for(i=0,n=units.length;i<n;i++){e=units[i];if(!e.g||!e.g.visible||e.g.parent!==scene)continue;
+    o=e.ring;if(o&&o.visible&&o.renderOrder===0&&gxFlat(o)&&o.material.transparent){if(o.material.opacity<=0)gxHide(o);else gxAdd(o,B.ground)}
+    o=e.dk;if(o&&o.visible&&o.renderOrder===0&&gxFlat(o)&&o.material.transparent)gxAdd(o,B.ground);
+    o=e.bar;if(o&&o.visible&&o.parent===e.g)gxBars(o)}
+  for(i=0,n=towers.length;i<n;i++){o=towers[i].bar;if(o&&o.visible&&o.parent===scene)gxBars(o)}
+  for(i=0,n=GX.reg.length;i<n;i++){o=GX.reg[i];if(!o.visible||o.parent!==scene||!gxFlat(o))continue;
+    if(o.material.opacity<=0){gxHide(o);continue}
+    b=gxKind(o);if(b)gxAdd(o,b)}
+  if(zone&&zone.visible&&zone.material.transparent&&zone.material.opacity<=0)gxHide(zone);
+  L.sort(gxCmp);
+  for(i=0,n=L.length;i<n;i++){o=L[i].o;if(gxPut(L[i].b,o))gxHide(o);else GX.stat.left++;L[i].o=null}
+  for(k in B){b=B[k];m=b.mesh;GX.stat[k]=b.nv;
+    if(b.nv){b.ap.updateRange.offset=0;b.ap.updateRange.count=b.nv*3;b.ac.updateRange.offset=0;b.ac.updateRange.count=b.nv*4;b.ai.updateRange.offset=0;b.ai.updateRange.count=b.ni;
+      b.ap.needsUpdate=true;b.ac.needsUpdate=true;b.ai.needsUpdate=true;m.geometry.setDrawRange(0,b.ni);m.visible=true}
+    else m.visible=false}
+}
+(function(){
+  try{
+    gxBatch('bars',1600,2400,true,0);gxBatch('ground',9000,30000,false,-0.5);gxBatch('air',6000,24000,false,0.25);gxBatch('late',2400,7200,false,7);
+    // every pooled effect mesh is known to the batcher (the pools are filled lazily, so wrapping the factory is enough; the aim rings exist already)
+    var fxMesh0=fxMesh;fxMesh=function(geo,toon){var m=fxMesh0(geo,toon);try{if(!toon){GX.reg.push(m);if(geo&&geo.attributes&&geo.attributes.position&&geo!==G.ring&&geo!==G.disc&&geo!==G.thin&&geo!==G.sph&&geo!==G.box&&geo!==G.oct)geo.userData.gxLive=1}}catch(e){}return m};
+    for(var k in fxP){var fr=fxP[k].free,i;for(i=0;i<fr.length;i++)if(fr[i].material&&fr[i].material.isMeshBasicMaterial){GX.reg.push(fr[i]);if(k==='bolt')fr[i].geometry.userData.gxLive=1}}
+    [aimSpot,aimFill,aimRange].forEach(function(m){GX.reg.push(m)});
+    // the deploy-zone tints wrote depth even at opacity 0, which cut the shadows (shadow map and blobs) out of the player's own half: they are plain
+    // overlays now, drawn before everything else that is see-through, and not drawn at all while invisible
+    [zone,zoneP[0],zoneP[1]].forEach(function(m){m.material.depthWrite=false;m.renderOrder=-1});
+    var render0=renderer.render;GX.render0=render0;
+    renderer.render=function(sc,cam){
+      if(sc!==scene||GX.busy||!GX.on||!cam||cam.userData.gxRaw)return render0.apply(renderer,arguments);
+      var ok=false,i;GX.busy=true;
+      try{
+        scene.updateMatrixWorld();if(cam.parent===null)cam.updateMatrixWorld();
+        for(i=0;i<GX.hooks.length;i++)GX.hooks[i](cam);
+        gxCollect(cam);ok=true;
+      }catch(e){gxFail(e)}
+      try{if(ok)scene.autoUpdate=false;render0.call(renderer,sc,cam)}
+      finally{scene.autoUpdate=true;try{gxRestore()}catch(e){}GX.busy=false}
+      for(i=0;i<GX.post.length;i++)try{GX.post[i](cam)}catch(e){}
+    };
+  }catch(e){gxFail(e)}
+})();
+/* 2. Depth haze for Svaneti (an imitation, nothing volumetric).
+      a) fog in the scenery shader (the one material of props, land, peaks and towers): how far a vertex lies OUTSIDE the playing field (behind the far
+         wall, or out to the sides) and how low it sits decide how much it takes the haze colour. Computed per vertex, one mix per pixel, same on every
+         tier. It is tied to the world, not to the camera, so camera punches and shakes do not make it flicker. The field itself, its towers and every
+         unit get exactly zero (units use the hero shader, which is not touched: they never leave the fog-free box, so a fog term there would cost a
+         varying on every hero pixel and change nothing).
+      b) mist: three large soft sheets standing in the valleys behind the village (one mesh, one draw call, medium and high tier). They drift with the
+         water clock, which stands still under reduced motion. None is over the field: the nearest one is 9 units behind the far wall. */
+var GXF={on:true,col:0xaebdf0,par:[0.0,13.0,0.32,0.8],mist:null};
+try{
+  SV_V='attribute vec4 lc;attribute float wv;uniform float uT;uniform vec4 uFog;varying vec2 vUv;varying vec4 vL;varying float vF;\n'+
+    'void main(){vUv=uv;vL=lc;vec3 p=position;float w=wv*wv;\n p.x+=sin(uT*1.9+p.z*1.1+p.y*1.4)*w*0.3;p.z+=cos(uT*1.4+p.x*0.9+p.y*0.7)*w*0.16;\n'+
+    ' vec4 wp=modelMatrix*vec4(p,1.0);vec2 q=vec2(max(abs(wp.x)-10.0,0.0)*0.7,max(-wp.z-11.4,0.0));\n'+
+    ' vF=smoothstep(uFog.x,uFog.y,length(q))*mix(1.0,uFog.z,smoothstep(3.0,20.0,wp.y))*uFog.w;\n gl_Position=projectionMatrix*viewMatrix*wp;}';
+  SV_F='uniform sampler2D tMap;uniform vec3 uHaze;uniform vec3 uFogC;uniform float opacity;varying vec2 vUv;varying vec4 vL;varying float vF;\n'+SH_TONE+SH_PT+
+    'void main(){vec3 a=pow(texture2D(tMap,vUv).rgb,vec3(2.2))*vL.rgb*2.0;a=toneP(a);a=mix(a,uHaze,vL.a);a=mix(a,uFogC,vF);gl_FragColor=vec4(a,opacity);}';
+  var svMats1=svMats;svMats=function(){
+    var had=SV.mat;svMats1();
+    if(!had&&SV.mat){var f={value:new THREE.Vector4(GXF.par[0],GXF.par[1],GXF.par[2],GXF.on?GXF.par[3]:0)},c={value:new THREE.Color(GXF.col)};GXF.uFog=f;GXF.uFogC=c;
+      SV.mat.uniforms.uFog=f;SV.mat.uniforms.uFogC=c;SV.mat0.uniforms.uFog=f;SV.mat0.uniforms.uFogC=c}
+  };
+  var GXM_V='attribute float ma;varying float vA;varying vec2 vUv;varying vec3 vW;void main(){vUv=uv;vA=ma;vec4 wp=modelMatrix*vec4(position,1.0);vW=wp.xyz;gl_Position=projectionMatrix*viewMatrix*wp;}';
+  var GXM_F='varying float vA;varying vec2 vUv;varying vec3 vW;uniform float uT;uniform vec3 uC;uniform float uA;\n'+SH_N+
+    'void main(){float e=smoothstep(0.0,0.22,vUv.x)*smoothstep(1.0,0.78,vUv.x)*smoothstep(0.0,0.3,vUv.y)*smoothstep(1.0,0.45,vUv.y);\n'+
+    ' float dr=sin(uT*0.010472)*2.0;float n=vn(vec2(vW.x*0.11+dr+vW.z*0.7,vW.y*0.42+vW.z))*0.65+vn(vec2(vW.x*0.27-dr*1.7,vW.y*0.9+vW.z*0.3))*0.35;\n'+
+    ' float a=e*smoothstep(0.22,0.78,n)*uA*vA;gl_FragColor=vec4(uC,a);}';
+  // sheets: [x, lower edge above the ground there, z, width, height, strength]. The first is a thin wisp between the two rows of village houses (the
+  // only one a phone held upright can see); the others lie in the valleys behind (landscape, tablets, the wide views)
+  var GXM_S=[[0.5,0.25,-14.3,30,2.3,0.55],[-2,0.3,-20.6,40,4.6,1],[5,0.6,-27.4,62,7.5,1],[-21,0.4,-8,22,5.5,0.8],[21.5,0.4,-10,22,5.5,0.8]];
+  var svBuild1=svBuild;svBuild=function(A,g,B0){
+    svBuild1(A,g,B0);
+    try{
+      GXF.mist=null;
+      if(GXF.uFog)GXF.uFog.value.w=GXF.on?GXF.par[3]:0;
+      if(!GXF.on||GFX.tier<2)return;
+      var n=GFX.tier>=3?GXM_S.length:3,p=[],u=[],ix=[],ma=[],i,s,x0,x1,b,y0;
+      for(i=0;i<n;i++){s=GXM_S[i];x0=s[0]-s[3]/2;x1=s[0]+s[3]/2;b=i*4;y0=svH(s[0],s[2])+s[1];ma.push(s[5],s[5],s[5],s[5]);
+        // a little tilted back, so the sheet faces the high camera
+        p.push(x0,y0,s[2],x1,y0,s[2],x1,y0+s[4],s[2]-s[4]*0.35,x0,y0+s[4],s[2]-s[4]*0.35);u.push(0,0,1,0,1,1,0,1);ix.push(b,b+1,b+2,b,b+2,b+3)}
+      var geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(p,3));geo.setAttribute('uv',new THREE.Float32BufferAttribute(u,2));geo.setAttribute('ma',new THREE.Float32BufferAttribute(ma,1));geo.setIndex(ix);
+      if(!GXF.mm)GXF.mm=new THREE.ShaderMaterial({uniforms:{uT:GR.wmat.uniforms.uT,uC:{value:new THREE.Color(0xe9eeff)},uA:{value:0.62}},vertexShader:GXM_V,fragmentShader:GXM_F,transparent:true,depthWrite:false,side:THREE.DoubleSide});
+      var m=new THREE.Mesh(geo,GXF.mm);m.frustumCulled=false;m.userData.own=1;m.renderOrder=-2;m.name='gx-mist';g.add(m);GXF.mist=m;
+    }catch(e){GXF.err=String(e&&e.message||e)}
+  };
+}catch(e){GXF.on=false}
+/* 3. Reflection in the river (an imitation of a planar reflection, made for a camera that looks steeply down).
+      A true mirror image seen from this camera would show almost nothing (the reflected rays leave at ~55 degrees and miss every tower), so the
+      mirror is STRETCHED: the scene is drawn upside down with y scaled by -GXR.k, which is what a much lower eye would see; tower tops, trees, the
+      far peaks and units near the bank land in the river. It is drawn with the NOMINAL camera (no sway, punch or shake), cropped to the river strip,
+      into small targets, and the water shader looks it up by projecting its own world position with that same matrix: the picture is glued to the
+      water, so nothing swims when the camera shakes. The mirror also flips x in the projection, which keeps the triangle winding (no culling change).
+        static target (medium + high): scenery and towers, drawn once per arena build / tower fall / resize        -> costs nothing per frame
+        moving target (high only):     units within reach of the river, every 2nd frame, skipped when nobody is there
+      Low tier, the frozen river, a missing depth-capable target or any exception: no reflection (the uniform strength is 0 and the old water is drawn).
+      The watchdog switches it off by stepping the tier down. Both targets are freed when a match is left. Layers: 1 = static set, 2 = moving set. */
+var GXR={on:true,k:2.2,str:0.72,tint:0.38,rtS:null,rtD:null,dirty:true,f:0,mask:-1,asp:0,fov:0,dynOn:false,dynDrawn:false,err:null,n:{s:0,d:0},
+  c0:null,cam:null,M:new THREE.Matrix4(),tmp:new THREE.Matrix4(),col:new THREE.Color()};
+function gxrFail(e){GXR.on=false;GXR.err=String(e&&e.message||e);try{gxrFree()}catch(x){}}
+function gxrFree(){
+  if(GXR.rtS){GXR.rtS.dispose();GXR.rtS=null}if(GXR.rtD){GXR.rtD.dispose();GXR.rtD=null}
+  GXR.dirty=true;GXR.dynOn=false;GXR.dynDrawn=false;
+  if(GXR.u){GXR.u.uRf.value.set(0,0,GXR.u.uRf.value.z,GXR.u.uRf.value.w);GXR.u.tRS.value=null;GXR.u.tRD.value=null}
+}
+function gxrCams(){
+  var c0=GXR.c0||(GXR.c0=new THREE.PerspectiveCamera(50,1,0.1,120)),rc=GXR.cam,k=GXR.k,v=GX.v,y0,y1,cy,hy,K=GXR.tmp,e;
+  if(!rc){rc=GXR.cam=new THREE.PerspectiveCamera(50,1,0.1,120);rc.matrixAutoUpdate=false;rc.userData.gxRaw=1}
+  c0.fov=camera.fov;c0.aspect=camera.aspect;c0.position.set(0,24,17);c0.lookAt(0,0,2.6);c0.updateProjectionMatrix();c0.updateMatrixWorld(true);
+  GXR.asp=camera.aspect;GXR.fov=camera.fov;
+  y0=v.set(0,0,0.8).project(c0).y;y1=v.set(0,0,-0.8).project(c0).y;cy=(y0+y1)/2;hy=Math.abs(y1-y0)/2;
+  // crop to the river strip and mirror x: clip' = K * clip
+  K.set(-1/1.04,0,0,0, 0,1/hy,0,-cy/hy, 0,0,1,0, 0,0,0,1);
+  rc.projectionMatrix.multiplyMatrices(K,c0.projectionMatrix);rc.projectionMatrixInverse.copy(rc.projectionMatrix).invert();
+  // view = V0 * S with S = diag(1,-k,1)  ->  camera world matrix = S^-1 * C0
+  K.makeScale(1,-1/k,1);rc.matrix.multiplyMatrices(K,c0.matrixWorld);rc.matrixWorldNeedsUpdate=true;rc.updateMatrixWorld(true);
+  GXR.M.multiplyMatrices(rc.projectionMatrix,c0.matrixWorldInverse);
+}
+function gxrPass(rt,layer){
+  var R=renderer,bg=scene.background,old=R.getRenderTarget(),oa=R.getClearAlpha(),sa=R.shadowMap.autoUpdate,sn=R.shadowMap.needsUpdate,au=scene.autoUpdate;
+  GXR.col.copy(R.getClearColor(GXR.col));
+  try{
+    scene.background=null;scene.autoUpdate=false;R.shadowMap.autoUpdate=false;R.shadowMap.needsUpdate=false;
+    GXR.cam.layers.set(layer);R.setRenderTarget(rt);R.setClearColor(0x000000,0);R.clear();
+    GX.render0.call(R,scene,GXR.cam);
+    try{R.info.render.frame--}catch(e){} // the skeletons posed in this pass are not posed again by the main pass of the same frame
+  }finally{
+    scene.background=bg;scene.autoUpdate=au;R.shadowMap.autoUpdate=sa;R.shadowMap.needsUpdate=sn;R.setRenderTarget(old);R.setClearColor(GXR.col,oa);
+  }
+}
+function gxrLayer(o,l,on){o.traverse(function(n){if(n.isMesh&&!(n.userData&&(n.userData.ol||n.userData.blob))&&n.name!=='gx-mist'){if(on)n.layers.enable(l);else n.layers.disable(l)}})}
+function gxrMask(){var m=0,i;for(i=0;i<towers.length;i++)if(towers[i].alive)m|=1<<i;return m+towers.length*64}
+function gxrStatic(){
+  var i;
+  gxrCams();
+  if(env)gxrLayer(env,1,true);
+  for(i=0;i<towers.length;i++)if(towers[i].g)gxrLayer(towers[i].g,1,true);
+  gxrPass(GXR.rtS,1);GXR.dirty=false;GXR.mask=gxrMask();GXR.n.s++;
+}
+function gxrDynamic(){
+  var i,n=units.length,e,near,any=false,m,j;
+  for(i=0;i<n;i++){e=units[i];near=e.hp>0&&e.z<0.5&&!!e.model&&-e.z<0.9+((T[e.type].ph||1.5)+(T[e.type].fly?1.1:0))*GXR.k*0.71; // only who stands close enough beyond the river to show in it
+    if(near)any=true;
+    if(e.gxL!==near){e.gxL=near;m=e.gxM;if(!m){m=e.gxM=[];var sk=false;e.model.traverse(function(q){if(q.isSkinnedMesh)sk=true});
+        // a hero's body only (weapons are too thin to show at this size); a building has no skinned part and is taken whole
+        e.model.traverse(function(q){if(q.isMesh&&!(q.userData&&q.userData.ol)&&(q.isSkinnedMesh||!sk))m.push(q)})}
+      for(j=0;j<m.length;j++){if(near)m[j].layers.enable(2);else m[j].layers.disable(2)}}}
+  if(any){gxrPass(GXR.rtD,2);GXR.dynDrawn=true;GXR.n.d++}
+  else if(GXR.dynDrawn){var R=renderer,old=R.getRenderTarget(),oa=R.getClearAlpha();GXR.col.copy(R.getClearColor(GXR.col));R.setRenderTarget(GXR.rtD);R.setClearColor(0x000000,0);R.clear();R.setRenderTarget(old);R.setClearColor(GXR.col,oa);GXR.dynDrawn=false}
+}
+function gxrRT(w,h){var t=new THREE.WebGLRenderTarget(w,h,{minFilter:THREE.LinearFilter,magFilter:THREE.LinearFilter,format:THREE.RGBAFormat,type:THREE.UnsignedByteType,depthBuffer:true,stencilBuffer:false,generateMipmaps:false});
+  t.texture.wrapS=t.texture.wrapT=THREE.ClampToEdgeWrapping;return t}
+// called once per drawn frame, before the scene is drawn (matrices are fresh)
+function gxrFrame(){
+  if(!GXR.on||!GXR.u)return;
+  var u=GXR.u,wS=GFX.tier>=2&&mode==='play'&&GR.wmat.uniforms.uIce.value<0.5&&!!GR.water&&GR.water.visible,wD=wS&&GFX.tier>=3;
+  if(!wS){if(GXR.rtS||GXR.rtD)gxrFree();return}
+  try{
+    if(!GXR.rtS){GXR.rtS=gxrRT(512,128);GXR.dirty=true}
+    if(GXR.dirty||GXR.asp!==camera.aspect||GXR.fov!==camera.fov||GXR.mask!==gxrMask()){gxrStatic();u.tRS.value=GXR.rtS.texture;u.uRM.value.copy(GXR.M)}
+    if(wD){
+      if(!GXR.rtD){GXR.rtD=gxrRT(512,128);u.tRD.value=GXR.rtD.texture;GXR.dynDrawn=true;GXR.f=0}
+      if(!((GXR.f++)&1))gxrDynamic();
+    }else if(GXR.rtD){GXR.rtD.dispose();GXR.rtD=null;u.tRD.value=null;GXR.dynDrawn=false}
+    GXR.dynOn=wD;u.uRf.value.x=GXR.str;u.uRf.value.y=wD?1:0;
+  }catch(e){gxrFail(e)}
+}
+(function(){
+  try{
+    grInit();
+    var W=GR.wmat,a='  float f=smoothstep(0.8+0.1*n2,1.0,e+0.07*sin(vP.x*3.1+uT*1.7));';
+    if(SH_WF.split(a).length!==2||SH_WV.indexOf('vP=wp.xz;')<0)throw new Error('water shader changed');
+    var u=W.uniforms;u.tRS={value:null};u.tRD={value:null};u.uRM={value:new THREE.Matrix4()};u.uRf={value:new THREE.Vector4(0,0,0.03,GXR.tint)};GXR.u=u;
+    GXR.wv0=W.vertexShader;GXR.wf0=W.fragmentShader;
+    W.vertexShader='uniform mat4 uRM;varying vec4 vR;'+SH_WV.replace('vP=wp.xz;','vP=wp.xz;vR=uRM*wp;');
+    W.fragmentShader='uniform sampler2D tRS;uniform sampler2D tRD;uniform vec4 uRf;varying vec4 vR;'+SH_WF.replace(a,
+      '  if(uRf.x>0.0){vec2 ru=vR.xy/vR.w*0.5+0.5+vec2((n1-0.5)*0.25,rip-0.5)*uRf.z;vec4 r=texture2D(tRS,ru);\n'+
+      '   if(uRf.y>0.5){vec4 d=texture2D(tRD,ru);r=d+r*(1.0-d.a);}\n'+
+      '   float st=uRf.x*(1.0-smoothstep(0.5,0.92,e))*(0.8+0.4*rip);c=c*(1.0-r.a*st)+mix(r.rgb,cShal*r.a,uRf.w)*st;}\n'+a);
+    W.needsUpdate=true;
+    hemi.layers.enable(1);hemi.layers.enable(2);sun.layers.enable(1);sun.layers.enable(2);
+    GX.hooks.push(gxrFrame);
+    var buildArena1=buildArena;buildArena=function(i){buildArena1(i);GXR.dirty=true};
+    var buildTowers1=buildTowers;buildTowers=function(){var r=buildTowers1.apply(this,arguments);GXR.dirty=true;return r};
+    canvas.addEventListener('webglcontextlost',function(){try{GXR.rtS=null;GXR.rtD=null;gxrFree()}catch(e){}});
+  }catch(e){gxrFail(e)}
+})();
+/* the graphics line of the settings sheet names what each tier draws now */
+(function(){
+  try{
+    var gfxLine1=gfxLine;gfxLine=function(){
+      var w=GFX.want;
+      if(w==='high')return 'რბილი ჩრდილები, კონტურები და არეკვლა მდინარეში. ახალი ტელეფონისთვის.';
+      if(w==='mid')return 'კონტურები რჩება, ჩრდილები მარტივდება; მდინარეში მხოლოდ კოშკები და ხეები ირეკლება.';
+      return gfxLine1();
+    };
+  }catch(e){}
+})();
+if(window.__gfx1Test)window.__gfx1Test({GX:GX,GXF:GXF,GXR:GXR});
+/*END-GFX1-JS*/
 /* ================= loop ================= */
 function tick(dt){
   var i,j,u;
