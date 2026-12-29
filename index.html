@@ -1861,6 +1861,88 @@ body.u2:not(.rm) #vsx{display:none}
 body.u2intro #hudTop{opacity:0;translate:0 -22px}
 body.u2intro #hudBottom{opacity:0;translate:0 26px}
 </style>
+<style>/*MODES1-CSS*/
+#mdRow{display:flex;align-items:stretch;gap:10px}
+#mdRow #u2daily{flex:1;min-width:0;width:auto}
+#mdBtn{position:relative;flex:none;width:104px;min-height:46px;padding:0 6px;border:3px solid var(--n1,#15164f);border-radius:16px;background:var(--n4,#2f33bd);box-shadow:inset 0 4px 0 #6a70f0,inset 0 -5px 0 #23269a,0 4px 0 var(--dp,#0a0b2e);font-family:inherit;font-size:12px;font-weight:900;color:var(--cr,#fdf3d8);display:flex;align-items:center;justify-content:center;gap:4px;white-space:nowrap;-webkit-tap-highlight-color:transparent;transition:translate .09s ease-out}
+#mdBtn:active{translate:0 3px;box-shadow:inset 0 4px 0 #6a70f0,inset 0 -5px 0 #23269a,0 1px 0 var(--dp,#0a0b2e)}
+#mdBtn svg{flex:none;width:20px;height:20px}
+#mdBtn>i{display:none;position:absolute;right:-5px;top:-6px;width:14px;height:14px;border-radius:50%;background:#ff4d5e;border:3px solid var(--n1,#15164f)}
+#mdBtn.new>i{display:block;animation:mdpulse 2.2s ease-in-out infinite}
+#mdBtn.plain{width:100%;margin-top:10px}
+@keyframes mdpulse{0%,100%{scale:1}50%{scale:1.25}}
+body.rm #mdBtn.new>i,body.lo #mdBtn.new>i{animation:none}
+.mdc{display:flex;align-items:center;gap:11px;width:100%;box-sizing:border-box;padding:11px 12px;border-radius:18px;background:var(--n0,#0e0f3c);border:2px solid var(--n5,#5a60e8);color:var(--cr,#fdf3d8);font-family:inherit;text-align:left;-webkit-tap-highlight-color:transparent}
+button.mdc:active{translate:0 2px}
+.mdc.done{border-color:var(--tl,#3ad6c0)}
+.mdc.off{opacity:.62;border-style:dashed}
+.mdi{flex:none;width:50px;height:50px;border-radius:14px;display:grid;place-items:center;background:var(--g1,#ffb42e);color:#3a1c05;box-shadow:inset 0 -4px 0 var(--g3,#e07a12)}
+.mdi svg{width:30px;height:30px}
+.mdi.big{width:64px;height:64px;border-radius:18px}.mdi.big svg{width:40px;height:40px}
+.mdc.off .mdi{background:#6f74b8;box-shadow:inset 0 -4px 0 #4b5090;color:#15164f}
+.mdm{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.mdm b{font-size:16px;font-weight:900}
+.mdm span{font-size:12.5px;font-weight:700;color:#fff;line-height:1.3}
+.mdm small{font-size:11.5px;font-weight:700;color:var(--lav,#c9cdfa);line-height:1.3}
+.mdm small em{font-style:normal;color:#ffd978}
+.mds{flex:none;font-style:normal;font-size:12px;font-weight:900;padding:6px 10px;border-radius:12px;background:var(--g1,#ffb42e);color:#3a1c05;box-shadow:inset 0 -3px 0 var(--g3,#e07a12);white-space:nowrap;display:inline-flex;align-items:center;gap:2px}
+.mds.ok{background:var(--tl,#3ad6c0);color:#06332d;box-shadow:inset 0 -3px 0 #1e9c8a}
+.mds.lk{background:#454a9a;color:#dfe2ff;box-shadow:none}
+.mdhd{display:flex;align-items:center;gap:12px}
+.mdhd b{font-size:20px;font-weight:900;color:#fff}
+#sheet .mdhd p{font-size:13.5px;margin-top:2px;color:var(--cr,#fdf3d8)}
+.mdbox{display:flex;flex-direction:column;gap:7px;padding:9px 11px;border-radius:16px;background:var(--n0,#0e0f3c);border:2px solid rgba(90,96,232,.6)}
+.mdbox>small{font-size:12px;font-weight:800;color:var(--lav,#c9cdfa)}
+.mdrw{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center}
+.mdr{display:inline-flex;align-items:center;gap:5px;padding:4px 10px 4px 6px;border-radius:12px;background:#23269a;font-size:13px;font-weight:900;color:#fff;white-space:nowrap}
+.mdr svg{width:20px;height:20px;flex:none}
+.mdr.c svg{width:26px;height:24px}
+.mdr.x i{font-style:normal;font-size:10px;font-weight:900;background:#3ad6c0;color:#06332d;border-radius:7px;padding:2px 5px}
+.mdwk{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.mdwk i{font-style:normal;height:30px;border-radius:10px;background:#23269a;color:#9aa0ee;font-size:12px;font-weight:900;display:grid;place-items:center;border:2px solid transparent;box-sizing:border-box}
+.mdwk i svg{width:24px;height:22px}
+.mdwk i.on{background:var(--g1,#ffb42e);color:#3a1c05;border-color:#fff3c4}
+.mdwk i.s:not(.on),.mdwk i.g:not(.on){border-color:rgba(255,217,120,.55)}
+.mddk{display:grid;grid-template-columns:repeat(8,1fr);gap:4px}
+.mdt{position:relative;display:block;aspect-ratio:1;border-radius:9px;background:#2f33bd;border:2px solid #7d83f5;overflow:hidden;box-sizing:border-box}
+.mdt.e{border-color:#c08bff}.mdt.l{border-color:#ffd24a}
+.mdt.lent{border-style:dashed;border-color:#fff}
+.mdt img,.mdt svg{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover}
+.mdt i{position:absolute;left:0;top:0;min-width:13px;padding:0 2px;border-radius:0 0 7px 0;background:#e04bd0;color:#fff;font-style:normal;font-size:10px;font-weight:900;line-height:14px;text-align:center}
+#sheet p.mdnote{font-size:12.5px;line-height:1.4;color:var(--lav,#c9cdfa)}
+#sheet p.mdtag{display:flex;align-items:center;justify-content:center;gap:8px;font-size:14px;color:#fff}
+#sheet p.mdtag .mdi{width:28px;height:28px;border-radius:9px;box-shadow:none}#sheet p.mdtag .mdi svg{width:18px;height:18px}
+#sheet button.big[disabled]{filter:grayscale(.8);opacity:.6}
+#mdBadge{position:fixed;z-index:3;left:50%;top:calc(58px + env(safe-area-inset-top));transform:translateX(-50%);display:flex;align-items:center;gap:6px;max-width:70vw;padding:3px 10px 3px 4px;border-radius:12px;background:rgba(8,12,34,.78);border:1px solid rgba(255,217,120,.6);color:#ffe9a8;font-size:11.5px;font-weight:800;white-space:nowrap;pointer-events:none;transition:opacity .26s ease-out}
+#mdBadge[hidden]{display:none}
+#mdBadge .mdi{width:20px;height:20px;border-radius:7px;box-shadow:none}#mdBadge .mdi svg{width:14px;height:14px}
+#mdBadge b{overflow:hidden;text-overflow:ellipsis}
+body.u2intro #mdBadge{opacity:0}
+body.mdnight::after{content:"";position:fixed;left:0;top:0;right:0;bottom:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at 50% 55%,rgba(10,14,60,.12),rgba(6,8,44,.5))}
+body.mdnight.lo::after{background:rgba(8,10,50,.3)}
+@media (max-width:350px){#mdRow{gap:7px}#mdBtn{width:88px;font-size:11px;gap:3px}#mdBtn svg{width:16px;height:16px}#mdRow #u2daily>svg{display:none}.mdc{gap:8px;padding:9px}.mdi{width:42px;height:42px}.mdi svg{width:26px;height:26px}.mdm b{font-size:15px}.mdm span{font-size:12px}.mds{padding:5px 7px;font-size:11px}.mdhd b{font-size:18px}.mdi.big{width:54px;height:54px}.mdwk i{height:26px}.mdr{font-size:12px;padding:3px 8px 3px 5px}}
+@media (max-height:600px){#mdBtn{min-height:44px}.mdbox{padding:7px 9px;gap:5px}.mdbox.pre,#sheet p.mdnote.pre{display:none}#sheet p.mdnote{font-size:12px;line-height:1.3}.mdi.big{width:48px;height:48px}.mdi.big svg{width:30px;height:30px}#sheet .mdhd p{font-size:12.5px;line-height:1.3}.mdhd b{font-size:17px}}
+#sheet>button.big[data-md]{position:sticky;bottom:calc(72px + env(safe-area-inset-bottom));z-index:3;min-height:54px;flex:none;box-shadow:0 5px 0 #c06a00,inset 0 2px 0 rgba(255,255,255,.8),0 0 0 7px var(--n2,#1b1c66),0 -12px 14px 4px rgba(27,28,102,.85)}
+#sheet>button.big[data-md]+button.ghost[data-act="close"]:last-child{margin-top:4px;box-shadow:0 0 0 8px var(--n2,#1b1c66)}
+@media (max-height:700px){.mdbox.pre .mdwk{display:none}}
+#sheet h3 small{font-size:14px;font-weight:800;color:var(--lav,#c9cdfa);margin-left:6px}
+.mdpk{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:6px 4px 4px}
+.mdp{position:relative;display:flex;flex-direction:column;align-items:center;gap:5px;min-width:0;padding:10px 6px 9px;border-radius:18px;border:3px solid #7d83f5;background:#2f33bd;box-shadow:inset 0 5px 0 rgba(255,255,255,.18),inset 0 -6px 0 rgba(10,11,46,.25),0 5px 0 var(--dp,#0a0b2e);color:#fff;font-family:inherit;-webkit-tap-highlight-color:transparent}
+.mdp:active{translate:0 3px}
+.mdp.e{border-color:#c08bff;background:#5a35b8}.mdp.l{border-color:#ffd24a;background:#8a5a12}
+.mdp>img,.mdp>svg{width:min(88%,116px);aspect-ratio:1;height:auto;border-radius:14px;object-fit:cover;background:radial-gradient(circle at 50% 40%,rgba(255,255,255,.35),rgba(255,255,255,.06) 70%)}
+.mdp .co{position:absolute;left:-7px;top:-8px;width:30px;height:30px;border-radius:50%;background:#e04bd0;border:3px solid #15164f;box-sizing:border-box;font-style:normal;font-weight:900;font-size:15px;display:grid;place-items:center;color:#fff}
+.mdp>b{font-size:14px;font-weight:900;text-align:center;line-height:1.15;max-width:100%;white-space:nowrap;overflow:hidden}
+.mdp>small{font-size:11px;font-weight:700;color:#e4e6ff;text-align:center;line-height:1.25}
+.mdp .rl{font-size:10.5px}
+.mdt.em{background:rgba(47,51,189,.35);border-style:dashed;border-color:rgba(125,131,245,.6)}
+.mdbox.foe .mdt{border-color:#e0685c;background:#7a2a36}.mdbox.foe .mdt.em{background:rgba(122,42,54,.3);border-color:rgba(224,104,92,.55)}
+.mdch{display:flex;flex-wrap:wrap;gap:4px}
+.mdch span{font-size:10.5px;font-weight:800;padding:2px 7px;border-radius:9px;background:#23269a;color:#dfe2ff;white-space:nowrap}
+.mdch span b{color:#ffd978}.mdch span.z{opacity:.45}
+@media (max-height:700px){.mdp>img,.mdp>svg{width:min(70%,84px)}.mdpk{padding-top:4px}}
+@media (max-height:600px){.mdp>img,.mdp>svg{width:min(56%,64px)}.mdp{padding:7px 5px 6px;gap:3px}.mdp>small{display:none}.mdbox.foe .mdch{display:none}}
+/*END-MODES1-CSS*/</style>
 <div id="boot" role="status" aria-live="polite"><div class="bootbox"><h1 class="dg" aria-label="DidGori: Legends of Georgia"><svg class="dgw" viewBox="0 0 264 70" aria-hidden="true"><defs><linearGradient id="dgG" gradientUnits="userSpaceOnUse" x1="0" y1="8" x2="0" y2="60"><stop offset="0" stop-color="#fff08a"/><stop offset=".5" stop-color="#ffd53f"/><stop offset="1" stop-color="#ff9a1f"/></linearGradient><linearGradient id="dgW" gradientUnits="userSpaceOnUse" x1="0" y1="8" x2="0" y2="60"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#dfe6ff"/></linearGradient></defs><g class="lt" style="--i:0" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M8 10V58M8 10h9a24 24 0 0 1 0 48H8" stroke="#0f0d4a" stroke-width="15" transform="translate(0 4.500)"/><path d="M8 10V58M8 10h9a24 24 0 0 1 0 48H8" stroke="#1c1a7a" stroke-width="15"/><path d="M8 10V58M8 10h9a24 24 0 0 1 0 48H8" stroke="url(#dgW)" stroke-width="9"/></g><g class="lt" style="--i:1" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M59 29V58" stroke="#0f0d4a" stroke-width="15" transform="translate(0 4.500)"/><path d="M59 29V58" stroke="#1c1a7a" stroke-width="15"/><path d="M59 29V58" stroke="url(#dgW)" stroke-width="9"/><path class="dgd" d="M59 6l2.600 5.400 5.400 2.600-5.400 2.600-2.600 5.400-2.600-5.400-5.400-2.600 5.400-2.600z" fill="#ffd53f" stroke="#1c1a7a" stroke-width="2.600" stroke-linejoin="round"/></g><g class="lt" style="--i:2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M72 45a13 13 0 1 0 26 0a13 13 0 1 0-26 0M98 10V58" stroke="#0f0d4a" stroke-width="15" transform="translate(0 4.500)"/><path d="M72 45a13 13 0 1 0 26 0a13 13 0 1 0-26 0M98 10V58" stroke="#1c1a7a" stroke-width="15"/><path d="M72 45a13 13 0 1 0 26 0a13 13 0 1 0-26 0M98 10V58" stroke="url(#dgW)" stroke-width="9"/></g><g class="lt" style="--i:3" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M157 17A24 24 0 1 0 164 34H149" stroke="#0f0d4a" stroke-width="15" transform="translate(0 4.500)"/><path d="M157 17A24 24 0 1 0 164 34H149" stroke="#1c1a7a" stroke-width="15"/><path d="M157 17A24 24 0 1 0 164 34H149" stroke="url(#dgG)" stroke-width="9"/></g><g class="lt" style="--i:4" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M181 45a13 13 0 1 0 26 0a13 13 0 1 0-26 0" stroke="#0f0d4a" stroke-width="15" transform="translate(0 4.500)"/><path d="M181 45a13 13 0 1 0 26 0a13 13 0 1 0-26 0" stroke="#1c1a7a" stroke-width="15"/><path d="M181 45a13 13 0 1 0 26 0a13 13 0 1 0-26 0" stroke="url(#dgG)" stroke-width="9"/></g><g class="lt" style="--i:5" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M225 33V58M225 45a13 13 0 0 1 13-13" stroke="#0f0d4a" stroke-width="15" transform="translate(0 4.500)"/><path d="M225 33V58M225 45a13 13 0 0 1 13-13" stroke="#1c1a7a" stroke-width="15"/><path d="M225 33V58M225 45a13 13 0 0 1 13-13" stroke="url(#dgG)" stroke-width="9"/></g><g class="lt" style="--i:6" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M256 29V58" stroke="#0f0d4a" stroke-width="15" transform="translate(0 4.500)"/><path d="M256 29V58" stroke="#1c1a7a" stroke-width="15"/><path d="M256 29V58" stroke="url(#dgG)" stroke-width="9"/><path class="dgd" d="M256 6l2.600 5.400 5.400 2.600-5.400 2.600-2.600 5.400-2.600-5.400-5.400-2.600 5.400-2.600z" fill="#fff6dc" stroke="#1c1a7a" stroke-width="2.600" stroke-linejoin="round"/></g></svg><span class="dgs">Legends of Georgia</span><span class="dgk">საქართველოს ლეგენდები</span></h1><p class="dgc" id="bootCopy">© 2026 Koshki Games · k.chkharto</p><p id="bootTxt">იტვირთება გმირები და არენა…</p><div class="track"><div id="bootBar" style="width:4%"><span id="bootRun" aria-hidden="true"></span></div></div><p id="bootPct">0%</p><button type="button" class="ghost" id="bootSkip" hidden>მენიუში შესვლა</button></div></div>
 <div id="glLost" role="alert" hidden><div class="bootbox"><p><b>გრაფიკა გაითიშა.</b> ასე ხდება, როცა გვერდი დიდხანს იყო დაფარული და ტელეფონმა მეხსიერება გაათავისუფლა.</p><button type="button" class="big" id="glReload">გვერდის გადატვირთვა</button></div></div>
 <script>setTimeout(function(){var t=document.getElementById('bootTxt');if(t&&!window.__bzdUp)t.textContent='თამაში ვერ ჩაიტვირთა. შეამოწმე ინტერნეტი და გადატვირთე გვერდი.'},20000);</script>
@@ -1920,7 +2002,7 @@ body.u2intro #hudBottom{opacity:0;translate:0 26px}
 <script>
 try{(function(){
 'use strict';
-var BUILD='20'; // bump on every release: packs are fetched with ?v=BUILD and open pages offer a reload when the server has a higher number
+var BUILD='21'; // bump on every release: packs are fetched with ?v=BUILD and open pages offer a reload when the server has a higher number
 var $=function(id){return document.getElementById(id)};
 /* first visit: heroes (models.json) and arena (arena.json) load behind a loading screen. m / a: 0 loading, 1 ready, -1 failed for good (plain shapes are used).
    A pack is put to use in one step and only on the menu, so a match never shows half-loaded art. Sounds load later on their own. */
@@ -10328,6 +10410,448 @@ var gfxApplyN=gfxApply;gfxApply=function(t){
   try{var c=CLN.cur,i;if(c)for(i=0;i<c.mats.length;i++){if(GFX.tier<2)c.mats[i].defines.VLIT='';else delete c.mats[i].defines.VLIT;c.mats[i].needsUpdate=true}}catch(e){}
 };
 /*END-CLEAN1-JS*/
+/*MODES1-JS*/
+/* ================= modes1: play modes that need no server =================
+   A. "დღის გამოწვევა": one special rule a day (chosen from the local date, the same for everyone), against the bot.
+   B. "დრაფტი": both decks are built by picks from the whole card pool at one level, then a standard match against the bot.
+   A mode match never touches trophies, the ranked statistics or state.wins. It is paid out in mdSettle (the outermost wrapper of settle).
+   Rule changes of a modifier are made by changing numbers of the card table T for the length of the match (mdMut) and are always
+   taken back in goHome / before any other match starts (mdRestore). Save field: state.md (mdNorm, called from san5). */
+var MD={cur:null,sv:[],plan:null,dr:null,LV:3,DRAFT_TR:90,NIGHT:45,x2:null,tm:0,
+  DAY:{g:100,xp:40,lg:30,lxp:10},DRAFT:{g:30,xp:20,lxp:10}};
+var MODS=[
+  {id:'en2',n:'ორმაგი ენერგია',d:'ენერგია მთელი ბრძოლა ორჯერ სწრაფად გროვდება.'},
+  {id:'low',n:'მსუბუქი ჯარი',d:'მხოლოდ 3 ან ნაკლები ფასის ბარათებით. კოშკებს 20%-ით ნაკლები სიცოცხლე აქვს.',tw:0.8,ok:function(k){return T[k].cost<=3},why:'შენს დასტაში 3-ზე ძვირი ბარათია'},
+  {id:'nosp',n:'უშელოცვოდ',d:'შელოცვები აკრძალულია: მხოლოდ გმირები და შენობები.',ok:function(k){return !T[k].spell},why:'შენს დასტაში შელოცვაა'},
+  {id:'sp1',n:'იაფი შელოცვები',d:'ყველა შელოცვა 1 ენერგიით იაფია.'},
+  {id:'rand',n:'ბედის დასტა',d:'დასტას ბედი გირიგებს შენი კოლექციიდან.',deal:1},
+  {id:'mir',n:'სარკე',d:'შენც და ბოტსაც ერთი და იგივე შემთხვევითი დასტა გაქვთ.',deal:2},
+  {id:'fast',n:'სწრაფი ბრძოლა',d:'კოშკებს ნახევარი სიცოცხლე აქვს, ბრძოლა 2 წუთი გრძელდება.',tw:0.5,len:120},
+  {id:'giant',n:'გოლიათები',d:'გმირებს 30%-ით მეტი სიცოცხლე აქვთ, მაგრამ 15%-ით ნელა დადიან.'},
+  {id:'night',n:'ღამე',d:'ენერგია ნელა გროვდება, ბოლო 45 წამში კი სამჯერ სწრაფად.'},
+  {id:'bld',n:'მტკიცე ნაგებობები',d:'შენობები ორჯერ დიდხანს დგას.',bld:1,why:'შენს დასტაში შენობა არ არის'}
+];
+function mdMod(id){for(var i=0;i<MODS.length;i++)if(MODS[i].id===id)return MODS[i];return null}
+
+/* ----- the day: a number from the local date; every block of MODS.length days holds every modifier once, never the same two days running ----- */
+function mdYmd(t){t=Math.floor(+t)||0;return [Math.floor(t/10000),Math.floor(t/100)%100,t%100]}
+function mdDayNo(t){var a=mdYmd(t);return Math.round(Date.UTC(a[0],a[1]-1,a[2])/864e5)}
+function mdShift(t,n){var a=mdYmd(t),d=new Date(Date.UTC(a[0],a[1]-1,a[2]+n));return d.getUTCFullYear()*10000+(d.getUTCMonth()+1)*100+d.getUTCDate()}
+function mdPerm(b){
+  var n=MODS.length,a=[],i,j,x,s=((b%2000)*7919+104729)%233280;
+  for(i=0;i<n;i++)a.push(i);
+  for(i=n-1;i>0;i--){s=(s*9301+49297)%233280;j=Math.floor(s/233280*(i+1));x=a[i];a[i]=a[j];a[j]=x}
+  return a;
+}
+function mdModIx(t){
+  var n=MODS.length,N=mdDayNo(t),b=Math.floor(N/n),a=mdPerm(b),p=mdPerm(b-1),x;
+  if(a[0]===p[n-1]){x=a[0];a[0]=a[1];a[1]=x}
+  return a[((N%n)+n)%n];
+}
+function mdToday(){return MODS[mdModIx(today())]}
+function mdLeft(){var d=new Date(),n=new Date(d.getFullYear(),d.getMonth(),d.getDate()+1);return Math.max(0,Math.floor((n-d)/1000))}
+function mdLeftTx(){var s=mdLeft(),h=Math.floor(s/3600),m=Math.floor(s%3600/60);return h>0?h+' სთ '+m+' წთ':(m>0?m+' წთ':'1 წთ')}
+
+/* ----- save: state.md. wd = date of the last paid win of the daily challenge, ld = date of the last consolation, dw = date of the last
+   "first draft win of the day" case, sk / skB = streak of days with a win and its record, n = played / won per mode.
+   A reward is paid only when today's date is LATER than the stored one, so one date never pays twice and a clock set back pays nothing. ----- */
+function mdDate(v){v=f5Num(v,99991231);return v>=20200101&&v%100>=1&&v%100<=31&&Math.floor(v/100)%100>=1&&Math.floor(v/100)%100<=12?v:0}
+function mdNorm(s){
+  var o=s.md&&typeof s.md==='object'&&!Array.isArray(s.md)?s.md:{},n=o.n&&typeof o.n==='object'&&!Array.isArray(o.n)?o.n:{},sk=f5Num(o.sk,9999);
+  s.md={wd:mdDate(o.wd),ld:mdDate(o.ld),dw:mdDate(o.dw),sk:sk,skB:Math.max(sk,f5Num(o.skB,9999)),
+    n:{dp:f5Num(n.dp,999999),dw:f5Num(n.dw,999999),rp:f5Num(n.rp,999999),rw:f5Num(n.rw,999999)}};
+  if(!s.md.wd)s.md.sk=0;
+  return s;
+}
+var san5M=san5;san5=function(s){s=san5M(s);mdNorm(s);return s};
+mdNorm(state);
+function mdDone(){return state.md.wd>=today()}
+function mdStreak(){var S=state.md,t=today();return S.wd>=mdShift(t,-1)?S.sk:0} // the streak is alive when the last win was today or yesterday
+function mdStreakCase(n){var p=((n-1)%7)+1;return p===7?'g':(p===3||p===6?'s':'')} // the day's place in a week of wins: 3rd and 6th silver, 7th gold
+function mdDraftOpen(){return (state.trBest|0)>=MD.DRAFT_TR}
+
+/* ----- decks ----- */
+function mdLv(k){var o=state.owned[k];return o?o.lvl:1}
+function mdWithPool(pool,s){var bp=botPool,d;botPool=function(){return pool};try{d=botDeckNew(s)}finally{botPool=bp}return d}
+// eight cards from a pool through the bot's role quotas (a win condition, a tank, shooters, a cheap card, something against flyers)
+function mdRoleDeck(pool,ok,s){
+  var d,n,i,rest;
+  for(n=0;n<40;n++){d=mdWithPool(pool,s);if(d.length===8&&d.every(function(k){return pool.indexOf(k)>=0&&(!ok||ok(k))})&&d.some(hitsAir))return d}
+  d=(d||[]).filter(function(k,j){return pool.indexOf(k)>=0&&(!ok||ok(k))&&d.indexOf(k)===j});
+  rest=shuffle(pool.filter(function(k){return d.indexOf(k)<0&&(!ok||ok(k))}));
+  if(!d.some(hitsAir))for(i=0;i<rest.length;i++)if(hitsAir(rest[i])){if(d.length>=8)d.pop();d.push(rest.splice(i,1)[0]);break}
+  while(d.length<8&&rest.length)d.push(rest.shift());
+  return d;
+}
+function mdNeed(mod,deck){
+  if(!mod)return '';
+  if(mod.ok&&!deck.every(mod.ok))return mod.why;
+  if(mod.bld&&!deck.some(function(k){return !!T[k].bld}))return mod.why;
+  return '';
+}
+// the player's own deck made legal for the rule: legal cards stay, the rest come from the collection (best level first), and when the
+// collection is too small the missing cards are lent at level 1
+function mdFixDeck(mod){
+  var ok=mod.ok||function(){return true},d=state.deck.filter(function(k){return isCard(k)&&ok(k)}),lent=[],i,k,b;
+  var own=ALL.filter(function(k){return state.owned[k]&&ok(k)&&d.indexOf(k)<0}).sort(function(a,b){return mdLv(b)-mdLv(a)});
+  var all=ALL.filter(function(k){return !state.owned[k]&&ok(k)&&T[k].rar!=='l'}).sort(function(a,b){return T[a].cost-T[b].cost});
+  function pull(list,f){for(var j=0;j<list.length;j++)if(d.indexOf(list[j])<0&&f(list[j]))return list[j];return ''}
+  function isB(k){return !!T[k].bld}
+  if(mod.bld&&!d.some(isB)){
+    k=pull(own,isB);if(!k){k=pull(all,isB);if(k)lent.push(k)}
+    if(k){
+      if(d.length>=8){b=-1;for(i=0;i<d.length;i++)if((!hitsAir(d[i])||d.filter(hitsAir).length>1)&&(b<0||T[d[i]].cost>=T[d[b]].cost))b=i;d.splice(b<0?7:b,1)}
+      d.push(k);
+    }
+  }
+  while(d.length<8){
+    k=(!d.some(hitsAir)&&pull(own,hitsAir))||pull(own,function(){return true});
+    if(!k){k=(!d.some(hitsAir)&&pull(all,hitsAir))||pull(all,function(q){return !T[q].spell&&!T[q].bld})||pull(all,function(){return true});if(k)lent.push(k)}
+    if(!k)break;d.push(k);
+  }
+  return {deck:d,lent:lent};
+}
+function mdBotDeck(mod,mine){
+  var s=f5Skill(state.tr|0),pool,d,i,b;
+  if(mod&&mod.deal===2)return mine.slice();
+  if(!mod||(!mod.ok&&!mod.bld))return botDeckH();
+  pool=botPool();if(mod.ok)pool=pool.filter(mod.ok);
+  if(pool.length<10||(mod.bld&&!pool.some(function(k){return !!T[k].bld})))pool=ALL.filter(function(k){return T[k].rar!=='l'&&(!mod.ok||mod.ok(k))});
+  d=mdRoleDeck(pool,mod.ok,Math.max(s,0.2));
+  if(mod.bld&&!d.some(function(k){return !!T[k].bld})){
+    b=pool.filter(function(k){return !!T[k].bld&&d.indexOf(k)<0});
+    if(b.length)for(i=7;i>=0;i--)if(!hitsAir(d[i])||d.filter(hitsAir).length>1){d[i]=pickOne(b);break}
+  }
+  return d;
+}
+// what the player will play today: {mod, deck, lv:{card:level}, lent:[], auto:bool, why:'', deal:0|1|2, ok:bool}
+function mdPlan(mod){
+  mod=mod||mdToday();
+  var P={mod:mod.id,deck:[],lv:{},lent:[],auto:false,why:'',deal:mod.deal|0,ok:false,fix:0},f,own;
+  if(mod.deal===2){P.deck=mdRoleDeck(ALL.slice(),null,1);P.fix=MD.LV}
+  else if(mod.deal===1){own=ALL.filter(function(k){return !!state.owned[k]});P.deck=mdRoleDeck(own,null,1)}
+  else{
+    P.deck=state.deck.filter(isCard);
+    if(P.deck.length!==8){P.why='ჯერ დასტა შეავსე: 8 ბარათი უნდა იყოს.';return P}
+    P.why=mdNeed(mod,P.deck);
+    if(P.why){f=mdFixDeck(mod);P.deck=f.deck;P.lent=f.lent;P.auto=true}
+  }
+  P.deck.forEach(function(k){P.lv[k]=P.fix||mdLv(k)});
+  P.ok=P.deck.length===8&&!mdNeed(mod,P.deck);
+  return P;
+}
+
+/* ----- the rule of the match ----- */
+function mdSet(k,f,v){MD.sv.push([k,f,T[k][f]]);T[k][f]=v}
+function mdRestore(){var a=MD.sv,i;for(i=a.length-1;i>=0;i--)T[a[i][0]][a[i][1]]=a[i][2];a.length=0}
+function mdMut(id){
+  var k,d;
+  for(k in T){if(!has(T,k))continue;d=T[k];
+    if(id==='sp1'&&d.spell)mdSet(k,'cost',Math.max(1,d.cost-1));
+    if(id==='giant'&&!d.spell&&!d.bld&&d.speed>0){mdSet(k,'hp',Math.round(d.hp*1.3));mdSet(k,'speed',d.speed*0.85)}
+    if(id==='bld'&&d.bld&&d.life>0)mdSet(k,'life',d.life*2);
+  }
+}
+var mulOfM=mulOf;mulOf=function(k){var M=MD.cur;if(M&&M.lv)return 1+0.1*((M.lv[k]||1)-1);return mulOfM(k)};
+var enRateM=enRate;enRate=function(){
+  var id=MD.cur&&MD.cur.mod;
+  if(id==='en2')return EN_RATE*(ot?OT_MUL:(clock<=60?3:2));
+  if(id==='night')return EN_RATE*(ot?OT_MUL:(clock<=MD.NIGHT?3:0.8));
+  return enRateM();
+};
+function mdEnTag(){
+  var id=MD.cur&&MD.cur.mod;
+  if(id==='en2')return ot?'':'ენერგია ×'+(clock<=60?3:2);
+  if(id==='night')return ot?'':(clock<=MD.NIGHT?'ენერგია ×3':'ენერგია ნელა');
+  return null;
+}
+var hudMd=hud;hud=function(){
+  hudMd();
+  if(!MD.cur)return;
+  var t=mdEnTag(),el;if(t===null)return;
+  el=$('x2');el.hidden=!t;if(t&&t!==MD.x2){MD.x2=t;el.textContent=t}
+};
+function mdOff(){
+  if(!MD.cur&&!MD.sv.length)return;
+  MD.cur=null;mdRestore();x2S=-1;
+  try{if(MD.x2!==null){$('x2').textContent='ენერგია ×2';$('x2').hidden=true}MD.x2=null;mdBadge(false)}catch(e){}
+}
+// M = {kind:'day'|'draft', mod:id|null, deck:[8], lv:{card:level}, bot:[8], fix:level|0}
+function mdStart(M){
+  if(mode!=='home'||HL.gate||MD.cur||!M||!M.deck||M.deck.length!==8||!M.bot||M.bot.length!==8)return false;
+  if(!M.deck.concat(M.bot).every(isCard))return false;
+  try{closeSheet()}catch(e){}
+  heroGate(M.deck,M.bot,function(){if(mode!=='home'||MD.cur)return;mdGo(M)});
+  return true;
+}
+function mdGo(M){
+  var d0=state.deck,ns=F5.noSave,id=M.mod,mod=id?mdMod(id):null;
+  mdOff();MD.cur=M;if(id)mdMut(id);
+  state.deck=M.deck.slice();F5.noSave=1;HL.bot=M.bot.slice(); // the match is dealt from the mode's deck; the stored deck is back before anything is saved
+  try{startMatchH()}finally{state.deck=d0;F5.noSave=ns;HL.bot=null}
+  if(mode!=='play'){mdOff();return}
+  delete state.live; // a mode match that is closed half-way costs nothing
+  if(M.fix){botMul=twMul=1+0.1*(M.fix-1);towers.forEach(function(t){t.tn=0});tuneTowers()}
+  if(mod&&mod.len)clock=mod.len;
+  if(mod&&mod.tw)towers.forEach(function(t){t.hp=t.max=t.vhp=Math.round(t.max*mod.tw)});
+  MD.x2=null;
+  try{mdBadge(true)}catch(e){}
+}
+var goHomeMd=goHome;goHome=function(){mdOff();goHomeMd()};
+var startMatchMd=startMatch;startMatch=function(){if(mode==='home'&&!HL.gate)mdOff();startMatchMd()};
+var startDuelMd=startDuel;startDuel=function(a,b,c,d){mdOff();startDuelMd(a,b,c,d)};
+
+/* ----- the pay-out: no trophies, no ranked statistics. Daily tasks: "play", "win" and "towers" count; card tasks do not ----- */
+function mdSettle(res,left,tw){
+  var M=MD.cur,S=state.md,t=today(),tr=state.tr|0,rw={g:0,xp:0,cs:[]},lines=[],first=false,xl=[],p;
+  dailyNew=[];
+  if(!left){dailyAdd('play',1,null,true);if(res==='w')dailyAdd('win',1,null,true);if(tw>0)dailyAdd('tw',tw,null,true)}
+  played=[];delete state.live;
+  if(M.kind==='day'){
+    S.n.dp++;if(res==='w')S.n.dw++;
+    if(res==='w'&&t>S.wd){
+      first=true;S.sk=S.wd===mdShift(t,-1)?S.sk+1:1;if(S.sk>S.skB)S.skB=S.sk;S.wd=t;
+      rw.g=MD.DAY.g;rw.xp=MD.DAY.xp;rw.cs.push('w');p=mdStreakCase(S.sk);if(p)rw.cs.push(p);
+    }else if(res!=='w'&&!left&&t>S.wd&&t>S.ld){S.ld=t;rw.g=MD.DAY.lg;rw.xp=MD.DAY.lxp}
+  }else{
+    S.n.rp++;
+    if(res==='w'){S.n.rw++;rw.g=MD.DRAFT.g;rw.xp=MD.DRAFT.xp;if(t>S.dw){S.dw=t;first=true;rw.cs.push('w')}}
+    else if(!left)rw.xp=MD.DRAFT.lxp;
+  }
+  state.gold+=rw.g;if(rw.xp)xl=addXp(rw.xp);
+  rw.cs.forEach(function(c){state.cases[c]++});
+  save();try{hiAll()}catch(e){}
+  return {from:tr,to:tr,d:0,duel:false,code:null,done:dailyNew.slice(),lines:lines.concat(xl),
+    md:{kind:M.kind,mod:M.mod,res:res,left:!!left,rw:rw,first:first,sk:S.sk,won:S.wd>=t}};
+}
+var settleMd=settle;settle=function(res,left,tw){if(MD.cur)return mdSettle(res,left,tw);return settleMd(res,left,tw)};
+
+/* ================= screens ================= */
+var MDI={
+  modes:'<svg viewBox="0 0 26 26" aria-hidden="true"><path d="M13 2l3.100 6.500 7.100.900-5.200 4.900 1.400 7L13 17.800 6.600 21.300l1.400-7L2.800 9.400l7.100-.900z" fill="#ffb42e" stroke="#15164f" stroke-width="1.6" stroke-linejoin="round"/></svg>',
+  en2:'<path d="M14 2L5 14h6l-2 8 10-13h-6z"/>',
+  low:'<path d="M19 3C11 4 6 9 5 17l-2 4 2 .500 1.500-3.500C15 17 20 12 19 3zM8.500 15.500C10 11 13 8 16.500 6"/>',
+  nosp:'<path d="M12 3l2.500 5.500 6 .700-4.400 4.100 1.200 5.900L12 16.300 6.700 19.200l1.200-5.900L3.500 9.200l6-.700z"/><path d="M4 21L20 3" stroke="#c8362a" stroke-width="2.6" stroke-linecap="round"/>',
+  sp1:'<path d="M12 2l2.800 6.200 6.700.700-5 4.600 1.400 6.600L12 16.800 6.100 20.100l1.400-6.600-5-4.600 6.700-.700z"/>',
+  rand:'<rect x="3.500" y="3.500" width="17" height="17" rx="4"/><g fill="#15164f"><circle cx="8.500" cy="8.500" r="1.700"/><circle cx="15.500" cy="15.500" r="1.700"/><circle cx="12" cy="12" r="1.700"/><circle cx="15.500" cy="8.500" r="1.700"/><circle cx="8.500" cy="15.500" r="1.700"/></g>',
+  mir:'<path d="M10.500 4v16L3 17V7zM13.500 4v16L21 17V7z"/>',
+  fast:'<path d="M6 3h12v3l-4.500 6 4.500 6v3H6v-3l4.500-6L6 6z"/>',
+  giant:'<circle cx="12" cy="5.500" r="3.500"/><path d="M4 22V14c0-3 3-4.500 8-4.500s8 1.500 8 4.500v8h-4.500v-6h-7v6z"/>',
+  night:'<path d="M20 14.500A8.500 8.500 0 019.500 4 8.500 8.500 0 1020 14.500z"/>',
+  bld:'<path d="M5 22V9H3V4h3.500v2.500h3V4h5v2.500h3V4H21v5h-2v13h-5v-5h-4v5z"/>',
+  draft:'<rect x="3" y="5" width="10" height="15" rx="2" transform="rotate(-10 8 12)"/><rect x="11" y="4" width="10" height="15" rx="2" transform="rotate(10 16 12)" fill="#ffd978" stroke="#15164f" stroke-width="1.200"/>',
+  camp:'<path d="M12 3L2 21h20zM12 11l-4 10h8z" fill-rule="evenodd"/>'
+};
+function mdIco(id,cls){return '<span class="mdi'+(cls?' '+cls:'')+'"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">'+(MDI[id]||MDI.sp1)+'</svg></span>'}
+function mdCaseTx(cs){return cs.map(function(c){return CASE[c]}).join(' + ')}
+function mdRwHtml(rw){
+  var h='';
+  rw.cs.forEach(function(c){h+='<span class="mdr c">'+chestSvg(c)+'<b>'+CASE[c]+'</b></span>'});
+  if(rw.g)h+='<span class="mdr">'+U2I.coin+'<b>+'+rw.g+'</b></span>';
+  if(rw.xp)h+='<span class="mdr x"><i>XP</i><b>+'+rw.xp+'</b></span>';
+  return h?'<div class="mdrw">'+h+'</div>':'';
+}
+function mdTile(k,cls){return '<span class="mdt '+T[k].rar+(cls||'')+'" title="'+T[k].name+'">'+pic(k)+'<i>'+T[k].cost+'</i></span>'}
+function mdDeckHtml(deck,lent){return '<div class="mddk">'+deck.map(function(k){return mdTile(k,lent&&lent.indexOf(k)>=0?' lent':'')}).join('')+'</div>'}
+function mdAvg(deck){var s=0;deck.forEach(function(k){s+=T[k].cost});return deck.length?(s/deck.length).toFixed(1):'0'}
+function mdWeek(sk){
+  var h='<div class="mdwk" aria-hidden="true">',i,p=sk>0?((sk-1)%7)+1:0,c;
+  for(i=1;i<=7;i++){c=mdStreakCase(i);h+='<i class="'+(i<=p?'on':'')+(c?' '+c:'')+'">'+(c?chestSvg(c):i)+'</i>'}
+  return h+'</div>';
+}
+function mdSheetOn(){return !$('shade').hidden&&!!document.getElementById('mdTop')}
+function mdTick(){
+  if(MD.tm)return;
+  MD.tm=setInterval(function(){
+    var l=document.querySelectorAll?document.querySelectorAll('.mdcd'):[],i;
+    if(!l.length||$('shade').hidden){clearInterval(MD.tm);MD.tm=0;return}
+    for(i=0;i<l.length;i++)l[i].textContent=mdLeftTx();
+  },15000);
+}
+function mdModesSheet(){
+  var mod=mdToday(),done=mdDone(),sk=mdStreak(),h='<h3 id="mdTop">რეჟიმები</h3>',open=mdDraftOpen();
+  h+='<button type="button" class="mdc'+(done?' done':'')+'" data-md="day">'+mdIco(mod.id)+'<span class="mdm"><b>დღის გამოწვევა</b><span>დღეს: '+mod.n+'</span>'+
+    '<small>'+(done?'ხვალ ახალი: <em class="mdcd">'+mdLeftTx()+'</em>':'მოგებისთვის: ხის ქეისი, +'+MD.DAY.g+' ოქრო')+(sk>0?' · სერია '+sk:'')+'</small></span>'+
+    '<em class="mds'+(done?' ok':'')+'">'+(done?'შესრულდა':'მზადაა')+'</em></button>';
+  h+='<button type="button" class="mdc'+(MD.B&&open?'':' off')+'" data-md="draft">'+mdIco('draft')+'<span class="mdm"><b>დრაფტი</b><span>აირჩიე 8 ბარათი ორ-ორიდან: მეორე ბოტს რჩება</span>'+
+    '<small>'+(!MD.B?'მალე დაემატება':(open?'მოგება: +'+MD.DRAFT.g+' ოქრო · დღის პირველი: ხის ქეისი':'იხსნება '+MD.DRAFT_TR+' თასზე (რეკორდი)'))+'</small></span>'+
+    '<em class="mds'+(MD.B&&open?'':' lk')+'">'+(!MD.B?'მალე':(open?'უფასო':U2I.cup+MD.DRAFT_TR))+'</em></button>';
+  h+='<div class="mdc off soon">'+mdIco('camp')+'<span class="mdm"><b>ლაშქრობა</b><span>ბრძოლების გზა ძლიერ მტრებთან</span></span><em class="mds lk">მალე</em></div>';
+  h+='<button type="button" class="ghost" data-act="close">დახურვა</button>';
+  sheetKey=null;openSheet(h);mdTick();
+}
+function mdDaySheet(){
+  var mod=mdToday(),P=MD.plan=mdPlan(mod),done=mdDone(),sk=mdStreak(),nx=mdStreakCase(sk+1),h,cs=['w'];
+  if(nx)cs.push(nx);
+  h='<h3 id="mdTop">დღის გამოწვევა</h3><div class="mdhd">'+mdIco(mod.id,'big')+'<div><b>'+mod.n+'</b><p>'+mod.d+'</p></div></div>';
+  if(done)h+='<p class="okmsg">დღევანდელი შესრულებულია: ხვალ ახალი გამოწვევა იქნება. დარჩა <b class="mdcd">'+mdLeftTx()+'</b>.</p>';
+  else h+='<div class="mdbox"><small>პირველი მოგების ჯილდო'+(sk>0?' · სერია '+sk+' დღე':'')+'</small>'+mdRwHtml({g:MD.DAY.g,xp:MD.DAY.xp,cs:cs})+'</div>';
+  h+='<div class="mdbox pre"><small>სერია: '+sk+' დღე'+(done?'':(nx?' · დღეს დამატებით: '+CASE[nx]:''))+'</small>'+mdWeek(sk)+'</div>';
+  if(P.deck.length===8){
+    h+='<div class="mdbox"><small>'+(P.deal===2?'ორივეს დასტა (ყველა ბარათი დონე '+MD.LV+')':(P.deal===1?'ბედის დასტა შენი ბარათებიდან':(P.auto?'წესისთვის აწყობილი დასტა':'შენი დასტა')))+' · საშ. ფასი '+mdAvg(P.deck)+'</small>'+mdDeckHtml(P.deck,P.lent)+
+      (P.auto?'<p class="mdnote">'+P.why+': ამ ბრძოლისთვის ასეთი დასტა აგიწყვე.'+(P.lent.length?' წყვეტილი ჩარჩო: ნათხოვარი ბარათი (დონე 1).':'')+'</p>':'')+'</div>';
+  }else h+='<p class="warn">'+P.why+'</p>';
+  h+='<p class="mdnote pre">თასები არ იცვლება. '+(done?'კიდევ შეგიძლია ითამაშო, ოღონდ ჯილდოს გარეშე.':'წაგებისას შეგიძლია თავიდან სცადო.')+'</p>';
+  h+='<button type="button" class="big" data-md="go"'+(P.ok?'':' disabled')+'>'+(done?'კიდევ ითამაშე':'ბრძოლა')+'</button>';
+  h+='<button type="button" class="ghost" data-act="close">დახურვა</button>';
+  sheetKey=null;openSheet(h);mdTick();
+}
+function mdDayGo(){
+  var P=MD.plan,mod;
+  if(!P||!P.ok||mode!=='home')return;
+  tabSync();if(liveCheck())return;
+  if(!artReady()){toast('თამაში ჯერ იტვირთება.',2);return}
+  mod=mdMod(P.mod);if(mod!==mdToday()){mdDaySheet();return} // midnight passed while the sheet was open
+  if(!P.deal&&!P.auto&&mdNeed(mod,state.deck.filter(isCard))){mdDaySheet();return}
+  MD.plan=null;
+  mdStart({kind:'day',mod:P.mod,deck:P.deck,lv:P.lv,bot:mdBotDeck(mod,P.deck),fix:P.fix});
+}
+function mdOpen(){
+  if(mode!=='home')return;
+  tabSync();
+  if(state.tut===0){toast('ჯერ პირველი ბრძოლა ითამაშე.',3);return}
+  mdModesSheet();
+}
+function mdBadge(on){
+  if(typeof document==='undefined'||!document.body||!document.createElement)return;
+  var el=$('mdBadge'),M=MD.cur,mod;
+  if(!on||!M){if(el&&el.parentNode)el.hidden=true;alBody('mdnight',false);return}
+  if(!el||!el.parentNode){el=document.createElement('div');el.id='mdBadge';document.body.appendChild(el)}
+  mod=M.mod?mdMod(M.mod):null;
+  el.innerHTML=mdIco(M.mod||'draft')+'<b>'+(mod?mod.n:'დრაფტი')+'</b>';
+  el.setAttribute('aria-label',(M.kind==='day'?'დღის გამოწვევა: ':'')+(mod?mod.n+'. '+mod.d:'დრაფტი'));
+  el.hidden=false;alBody('mdnight',M.mod==='night');
+}
+function mdResult(title,lines,R){
+  var m=R.md,mod=m.mod?mdMod(m.mod):null,lv=level(),h,cls=m.res==='w'?'':(m.res==='d'?' draw':' lose'),nx;
+  h='<h3 class="rsb'+cls+'" id="mdTop">'+title+'</h3><p class="mdtag">'+mdIco(m.mod||'draft')+'<b>'+(m.kind==='day'?'დღის გამოწვევა: '+mod.n:'დრაფტი')+'</b></p>';
+  h+=lines.map(function(l){return '<p>'+l+'</p>'}).join('');
+  if(m.rw.g||m.rw.xp||m.rw.cs.length)h+='<div class="mdbox"><small>'+(m.res==='w'?(m.first&&m.kind==='draft'?'ჯილდო (დღის პირველი მოგება)':'ჯილდო'):'ნუგეში')+'</small>'+mdRwHtml(m.rw)+'</div>';
+  if(m.kind==='day'){
+    if(m.res==='w'&&m.first){nx=mdStreakCase(m.sk+1);h+='<div class="mdbox"><small>სერია: '+m.sk+' დღე'+(nx?' · ხვალ დამატებით: '+CASE[nx]:'')+'</small>'+mdWeek(m.sk)+'</div>'}
+    else if(m.res==='w')h+='<p class="mdnote">დღევანდელი ჯილდო უკვე აღებული გაქვს. ხვალ ახალი გამოწვევა იქნება.</p>';
+    else if(m.won)h+='<p class="mdnote">დღევანდელი გამოწვევა უკვე მოგებული გაქვს.</p>';
+    else h+='<p class="mdnote">ჯილდო ისევ გელოდება: სცადე კიდევ ერთხელ.</p>';
+  }
+  R.done.forEach(function(t){h+='<p class="tdone">დავალება შესრულდა: <b>'+t+'</b>. ჯილდო მთავარ გვერდზე აიღე.</p>'});
+  if(m.kind==='day'&&!m.won)h+='<button type="button" class="big" data-md="day">კიდევ სცადე</button><button type="button" class="ghost" data-act="close">მთავარზე</button>';
+  else if(m.kind==='draft')h+='<button type="button" class="big" data-md="draft">ახალი დრაფტი</button><button type="button" class="ghost" data-act="close">მთავარზე</button>';
+  else h+='<button type="button" class="big" data-act="close">გაგრძელება</button>';
+  sheetKey=null;openSheet(h);
+  if(m.rw.cs.length)mfx('claim');
+  if(lv>seenLv&&!mfxAuto('level'))mfx('levelUp');
+  seenLv=lv;
+}
+var resultSheetMd=resultSheet;resultSheet=function(title,lines,R){if(R&&R.md){mdResult(title,lines,R);return}resultSheetMd(title,lines,R)};
+var profileMainMd=profileMain;profileMain=function(){
+  var h=profileMainMd(),S=state.md,n=S.n;
+  return h.replace('<h4>გმირები</h4>','<h4>რეჟიმები</h4><div class="pfg">'+pfTile(n.dw+' / '+n.dp,'გამოწვევა: მოგება')+pfTile(mdStreak(),'სერია ახლა')+pfTile(S.skB,'საუკეთესო სერია')+pfTile(n.rw+' / '+n.rp,'დრაფტი: მოგება')+'</div><h4>გმირები</h4>');
+};
+function mdHomeDraw(){
+  var b=$('mdBtn');if(!b||!b.parentNode)return;
+  var ready=state.tut!==0&&!mdDone();
+  b.className=ready?'new':'';
+  b.setAttribute('aria-label','რეჟიმები'+(ready?': დღის გამოწვევა მზადაა':''));
+  try{var t=U2.daily&&U2.daily.querySelector('.u2dt');if(t&&t.textContent.indexOf('დღის დავალება: ')===0)t.textContent=t.textContent.slice(15)}catch(e){}
+}
+var renderHomeMd=renderHome;renderHome=function(){renderHomeMd();try{mdHomeDraw()}catch(e){}};
+(function(){
+  if(typeof document==='undefined'||!document.body||!document.createElement)return;
+  try{
+    var b=document.createElement('button'),row,d=U2.ok&&U2.built?U2.daily:null,fw;
+    b.type='button';b.id='mdBtn';b.innerHTML=MDI.modes+'<span>რეჟიმები</span><i></i>';
+    if(d&&d.parentNode){row=document.createElement('div');row.id='mdRow';d.parentNode.insertBefore(row,d);row.appendChild(d);row.appendChild(b)}
+    else{fw=$('fight').parentNode;fw.parentNode.insertBefore(b,fw.nextSibling);b.className='plain'}
+    b.addEventListener('click',mdOpen);
+    $('sheet').addEventListener('click',function(ev){
+      var t=ev.target&&ev.target.closest?ev.target.closest('[data-md]'):null,a;if(!t||t.disabled)return;
+      a=t.getAttribute('data-md');
+      if(mode!=='home')return;
+      if(a==='day')mdDaySheet();
+      else if(a==='go')mdDayGo();
+      else if(a==='modes')mdModesSheet();
+      else mdAct(a,t);
+    });
+    mdHomeDraw();
+  }catch(e){}
+})();
+var mdAct=function(a){if(a==='draft')toast('დრაფტი მალე დაემატება.',2)};
+/* ================= B: draft =================
+   Eight rounds. Each round shows two cards of the same kind; the player keeps one and the bot gets the other, so neither deck can come out
+   unplayable: one round is two cards that hit flyers, one is two heavy heroes, one is two cheap fighters, one (sometimes two) is two spells or
+   two buildings, the rest are heroes; two heroes of a round cost the same or differ by one (the few spells may differ more). All cards play at level MD.LV on both sides. */
+MD.B=1;
+function mdUnit(k){return !T[k].spell&&!T[k].bld}
+function mdCheap(k){return mdUnit(k)&&T[k].cost<=3&&T[k].dmg>0}
+function mdBig(k){return mdUnit(k)&&(T[k].hp>=1200||!!T[k].towersOnly)}
+function mdDealOnce(){
+  var used={},pairs=[],U=ALL.filter(mdUnit),X=ALL.filter(function(k){return !mdUnit(k)}),hi=0,lo=0;
+  function same(a,b){return !!T[a].spell===!!T[b].spell}
+  function pair(list,f){
+    var c=shuffle(list.filter(function(k){return !used[k]})),i,j;
+    for(i=0;i<c.length;i++)for(j=i+1;j<c.length;j++)if(f?f(c[i],c[j]):Math.abs(T[c[i]].cost-T[c[j]].cost)<=1){
+      used[c[i]]=used[c[j]]=1;pairs.push(Math.random()<0.5?[c[i],c[j]]:[c[j],c[i]]);return true}
+    return false;
+  }
+  if(!pair(U.filter(hitsAir))||!pair(U.filter(mdBig))||!pair(U.filter(mdCheap))||!pair(X,same))return null;
+  if(Math.random()<0.5)pair(X,same);
+  while(pairs.length<8)if(!pair(U))return null;
+  pairs.forEach(function(p){hi+=Math.max(T[p[0]].cost,T[p[1]].cost);lo+=Math.min(T[p[0]].cost,T[p[1]].cost)});
+  if(hi/8>4.6||lo/8<2.7)return null;
+  return shuffle(pairs);
+}
+function mdDeal(){
+  var p=null,n;
+  for(n=0;n<300&&!p;n++)p=mdDealOnce();
+  return p||[['dali','kaji'],['devi','ochokochi'],['komble','aluda'],['setkva','khorumi'],['chinka','khut'],['ali','qursha'],['tsiqara','pridon'],['aragveli','avtandil']];
+}
+function mdDraftNew(){MD.dr={pairs:mdDeal(),r:0,me:[],foe:[],at:0};return MD.dr}
+function mdPick(i){var D=MD.dr,p;if(!D||D.r>=8)return false;p=D.pairs[D.r];D.me.push(p[i?1:0]);D.foe.push(p[i?0:1]);D.r++;return true}
+function mdDraftGo(){
+  var D=MD.dr,lv={};
+  if(!D||D.r<8||mode!=='home')return false;
+  tabSync();if(liveCheck())return false;
+  if(!artReady()){toast('თამაში ჯერ იტვირთება.',2);return false}
+  D.me.forEach(function(k){lv[k]=MD.LV});
+  if(!mdStart({kind:'draft',mod:null,deck:D.me,lv:lv,bot:D.foe,fix:MD.LV}))return false;
+  MD.dr=null;return true;
+}
+function mdChips(deck){
+  var a=[['ჰაერს წვდება',deck.filter(hitsAir).length],['იაფი',deck.filter(mdCheap).length],['მძიმე',deck.filter(mdBig).length],['შელოცვა',deck.filter(function(k){return !!T[k].spell}).length],['შენობა',deck.filter(function(k){return !!T[k].bld}).length]];
+  return '<div class="mdch">'+a.map(function(x){return '<span'+(x[1]?'':' class="z"')+'>'+x[0]+' <b>'+x[1]+'</b></span>'}).join('')+'</div>';
+}
+function mdSlots(deck){var h='<div class="mddk">',i;for(i=0;i<8;i++)h+=deck[i]?mdTile(deck[i]):'<span class="mdt em"></span>';return h+'</div>'}
+function mdPickHtml(k,i){
+  var d=T[k],t=cardType(k)+(d.fly?' · დაფრინავს':'')+(hitsAir(k)?' · ჰაერსაც წვდება':'');
+  return '<button type="button" class="mdp '+d.rar+'" data-md="p'+i+'" aria-label="'+d.name+', ფასი '+d.cost+'"><i class="co">'+d.cost+'</i>'+pic(k)+'<b>'+d.name+'</b>'+(roleChip(k)||'')+'<small>'+t+'</small></button>';
+}
+function mdDraftSheet(){
+  var D=MD.dr,h,p;if(!D)return;
+  h='<h3 id="mdTop">დრაფტი'+(D.r<8?' <small>რაუნდი '+(D.r+1)+' / 8</small>':'')+'</h3>';
+  if(D.r<8){p=D.pairs[D.r];
+    h+='<p class="mdnote pre">აირჩიე ერთი: მეორე ბოტს რჩება. ყველა ბარათი დონე '+MD.LV+'-ზე თამაშობს.</p><div class="mdpk">'+mdPickHtml(p[0],0)+mdPickHtml(p[1],1)+'</div>';
+  }else h+='<p class="okmsg">დასტები მზადაა. ჩვეულებრივი წესები, თასები არ იცვლება.</p>';
+  h+='<div class="mdbox"><small>შენი დასტა · '+D.me.length+' / 8 · საშ. ფასი '+mdAvg(D.me)+'</small>'+mdSlots(D.me)+mdChips(D.me)+'</div>';
+  h+='<div class="mdbox foe"><small>ბოტის დასტა · საშ. ფასი '+mdAvg(D.foe)+'</small>'+mdSlots(D.foe)+(D.r>=8?mdChips(D.foe):'')+'</div>';
+  if(D.r>=8)h+='<button type="button" class="big" data-md="dgo">ბრძოლა</button>';
+  h+='<button type="button" class="ghost" data-act="close">'+(D.r>=8?'დახურვა':'გაუქმება')+'</button>';
+  sheetKey=null;openSheet(h);D.at=Date.now();
+  try{fitNames($('sheet'),'.mdp>b',14)}catch(e){}
+}
+mdAct=function(a){
+  var D=MD.dr;
+  if(a==='draft'){
+    if(!mdDraftOpen()){toast('დრაფტი '+MD.DRAFT_TR+' თასზე იხსნება (რეკორდით).',3);return}
+    tabSync();mdDraftNew();mdDraftSheet();
+  }else if(a==='p0'||a==='p1'){
+    if(!D||D.r>=8||(D.r>0&&Date.now()-D.at<350))return; // (a second tap of a double tap does not pick in the next round)
+    mdPick(a==='p1'?1:0);mfx('tap');mdDraftSheet();
+  }else if(a==='dgo')mdDraftGo();
+};
+if(window.__modesTest)window.__modesTest({MD:MD,mdDeal:mdDeal,mdDraftNew:mdDraftNew,mdPick:mdPick,mdDraftGo:mdDraftGo,mdCheap:mdCheap,mdBig:mdBig,MODS:MODS,mdModIx:mdModIx,mdDayNo:mdDayNo,mdShift:mdShift,mdPlan:mdPlan,mdBotDeck:mdBotDeck,mdStart:mdStart,mdNeed:mdNeed,mdMod:mdMod,mdNorm:mdNorm,
+  mdStreak:mdStreak,mdDone:mdDone,mdStreakCase:mdStreakCase,mdFixDeck:mdFixDeck,mdRoleDeck:mdRoleDeck,setToday:function(f){today=f},settle:function(a,b,c){return settle(a,b,c)},finish:function(f){finish(f)},
+  enRate:function(){return enRate()},mulOf:function(k){return mulOf(k)},norm:function(s){return norm(s)},clock:function(v){if(v!==undefined)clock=v;return clock},bm:function(){return [botMul,twMul]},goHome:function(){goHome()}});
+/*END-MODES1-JS*/
 requestAnimationFrame(frame);
 booted=true;artStep();try{window.__bzdUp=1}catch(e){}
 liveCheck();
